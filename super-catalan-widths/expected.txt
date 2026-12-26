@@ -1,0 +1,14 @@
+m=31 s=0 Decision(N=145, J=553, difference=-525085646, L=144, Ls=144)
+m=32 s=17 Decision(N=132, J=450, difference=8872, L=132, Ls=132)
+m=30 s=8 d=128 j=425 weights=1,1 differences=(-97543, 14800)
+m=18 s=4 d=58 j=163 weights=1,1 differences=(-60,)
+m=16 s=6 d=42 j=119 weights=1,1 differences=(-22,)
+m=28 s=4 d=120 j=403 weights=25092,25091 differences=(-678740356, 32445)
+m=20 s=6 d=68 j=187 weights=49,48 differences=(-4876, 1120)
+m=20 s=6 d=2 j=159 weights=1000,1 differences=(-2878195,)
+smaller rows, m=19..30: pairs=306 equal widths=163827
+power, m=17..18: pairs=37 rows=1825 ordered=46018
+variance, m=19..179: pairs=16100 rows=16612504 ordered=10446089148
+transition, m=31..269: pairs=36089 at_N=19196 below_N=16893
+transition: centers=103206764 rows=68977288 ordered=80030999885
+sha256(m,s,N,H,L LF): 90e896b53340d3516005852effc642b4f7fca9181303df0639e5dbab40cf0032

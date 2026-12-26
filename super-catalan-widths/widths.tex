@@ -1,0 +1,1512 @@
+% Compile with pdfLaTeX. The bibliography is part of this file.
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage[width=159mm,height=243mm,top=26mm,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{17,65,106}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true,
+ pdfauthor={},pdfcreator={},pdfproducer={},
+ pdftitle={Exact multiplier widths for unimodality of q-super Catalan polynomials}]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\setlist[enumerate]{leftmargin=2.1em,itemsep=2pt,topsep=4pt}
+\setlist[itemize]{leftmargin=1.7em,itemsep=2pt,topsep=4pt}
+\makeatletter
+\def\ps@articlehead{%
+  \let\@evenfoot\@empty\let\@oddfoot\@empty
+  \def\@oddhead{\small\itshape Exact multiplier widths for \(q\)-super Catalan polynomials\hfil\normalfont\small\thepage}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{articlehead}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Ls}{L_{\mathrm{s}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\norm}[2]{\lVert #1\rVert_{#2}}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\isqrt}{isqrt}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Exact multiplier widths for unimodality\\[4pt]
+of \(q\)-super Catalan polynomials\par}
+\end{center}
+\begin{abstract}
+How far apart can the terms of a nonnegative multiplier be if its product
+with a \(q\)-super Catalan polynomial must be unimodal?
+For parameters \(0\le s\le m\) with \(m\ge31\), we determine the
+largest allowed support width by rounding a function of two power sums
+and comparing two adjacent coefficients of one equal-weight sum of
+translates. The comparison also decides when every product is unimodal
+with at most two maximizing indices. The proof locates a change of sign to within
+half a lattice step and shows why a central comparison controls
+asymmetric weights. We obtain the sufficient bound
+\(2\sqrt{\Var(T_{m,s})+1/12}\) for \(m\ge19\) and the optimal constant multiple \(\sqrt{(98-7\sqrt7)/162}\,m^{3/2}\) for \(m\ge17\).
+All three starting indices are sharp. The finite parts use exact integer
+arithmetic.
+\end{abstract}
+
+\section{Which widths preserve unimodality?}\label{sec:results}
+Fix integers \(0\le s\le m\). With \([n]!=\prod_{i=1}^n(1+q+\cdots+q^{i-1})\),
+write
+\[
+ T=T_{m,s}(q)=\frac{[2m]!\,[2s]!}{[m]!\,[s]!\,[m+s]!}
+   =\sum_{j=0}^{D}a_jq^j,\qquad D=m^2-ms+s^2 .
+\]
+Warnaar and Zudilin \cite[Proposition~2]{wz} proved that \(T\) has
+nonnegative integer coefficients. Its endpoints are 1 and
+\(a_{D-j}=a_j\) by the quotient formula. We use the weak part of
+Qin's unimodality theorem \cite[Theorem~1.1]{qin},
+\begin{equation}\label{eq:qin}
+ a_j-a_{j-1}\ge0\qquad (1\le j\le \lfloor D/2\rfloor).
+\end{equation}
+All coefficient sequences are extended by zeros. Put
+\(\Delta_j F=[q^j](1-q)F\).
+
+A \emph{multiplier} is a nonzero real polynomial with nonnegative
+coefficients. Its width is the difference between the largest and
+smallest exponents of positive weight. Removing its lowest monomial
+factor translates all indices by the same amount. We work with the
+normalized multiplier
+\[
+ P(q)=\sum_{i=0}^{d}p_iq^i,\qquad p_0p_d>0,\qquad p_i\ge0.
+\]
+Interior coefficients may vanish. Reciprocity means
+\(P(q)=q^dP(q^{-1})\). A sequence is unimodal if it is nondecreasing
+up to some index and nonincreasing thereafter. Each index attaining
+its global maximum counts as a mode.
+
+Our question concerns \emph{all} multipliers of a prescribed width.
+For instance, at \((m,s)=(20,6)\), every \(1+q^d\) with \(0\le d\le69\)
+gives a unimodal product. Yet \((49+48q^{68})T\) has differences
+\(-4876,1120\) at ranks \(187,188\). Thus the restriction to equal
+weights can change the answer. We prove that this obstruction disappears
+and that eventually only one adjacent comparison is needed, irrespective
+of how many widths are queried.
+
+\subsection{The exact test}
+For \(r\ge1\), set \(S_r(n)=\sum_{i=1}^n i^r\) and define
+\begin{align}
+ B_r&=S_r(2m)+S_r(2s)-S_r(m)-S_r(s)-S_r(m+s)+1,\notag\\
+ A&=B_2=2m^3+2s^3-ms(m+s)+D+1,\notag\\
+ W&=M^2=A/12,\qquad h=B_4/(20A^2), \qquad M>0,\label{eq:scales}\\
+ Y&=2M(1+8h),\qquad N=\lfloor Y+\half\rfloor .\label{eq:candidate}
+\end{align}
+Here \(W=\Var(T)+1/12\), where \(\Var(T)\) is the variance of the
+random index with probabilities \(a_j/T(1)\). The extra 1 in \(B_r\)
+comes from the first-difference operator. For \(d\ge0\) integer write
+\begin{equation}\label{eq:cd}
+ J_d=\left\lfloor\frac{D+d}{2}\right\rfloor,\qquad
+ c_d=\Delta_{J_d}\bigl((1+q^d)T\bigr)
+     =a_{J_d}+a_{J_d-d}-a_{J_d-1}-a_{J_d-d-1}.
+\end{equation}
+
+\begin{theorem}[One comparison]\label{thm:one}
+For \(m\ge31\), put
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle L=N-1+\one_{\{c_N\ge0\}},\qquad
+                 \Ls=N-1+\one_{\{c_N>0\}}.}
+\end{equation}
+For each integer \(d\ge0\) the following statements hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Every multiplier of width \(d\) gives a unimodal product \(TP\)
+ if and only if \(d\le L\). The criterion is the same for all reciprocal
+ multipliers of width \(d\), and even for \(P=1+q^d\) alone.
+ \item Every multiplier of width \(d\) gives a unimodal product with at
+ most two modes if and only if \(d\le\Ls\). Equivalently, every reciprocal
+ multiplier of width \(d\) gives a unimodal product satisfying
+ \begin{equation}\label{eq:band}
+        \Delta_j(TP)>0\qquad (D/2<j\le J_d).
+ \end{equation}
+ \item For \(0\le d\le3M\), the tests \(d\le L\) and \(d\le\Ls\)
+ are equivalent to \(c_d\ge0\) and \(c_d>0\), respectively.
+ Every \(d>3M\) gives a nonunimodal \((1+q^d)T\).
+\end{enumerate}
+The universal assertions are unchanged if all widths up to \(d\)
+are allowed, using the actual width in \eqref{eq:band}.
+If \(c_N=0\), the only width-\(N\) multipliers producing more than two
+modes are positive multiples of \(1+q^N\) after normalization.
+There are then three modes for \(D+N\) even and four for \(D+N\) odd.
+\end{theorem}
+
+The last statement is conditional. We do not know whether \(c_N=0\)
+occurs for \(m\ge31\). Also, for large separations the middle may
+lie inside a zero gap. In particular \(c_d=0\) for \(d\ge D+4\).
+This is why part (iii) has a separate assertion for large widths.
+
+All quantities in the test can be calculated with integers. Indeed
+\[
+ S_4(n)=\frac{n(n+1)(2n+1)(3n^2+3n-1)}{30},\qquad
+ Y^2=\frac{(5A^2+2B_4)^2}{75A^3}.
+\]
+If \(u=\isqrt(\lfloor4Y^2\rfloor)\), where \(\isqrt\) denotes the
+integer square root, then \(N=\lfloor(u+1)/2\rfloor\).
+For example,
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+\(m\)&\(s\)&\(N\)&\(J_N\)&\(c_N\)&\(L\)&\(\Ls\)\\
+\midrule
+31&0 &145&553&\(-525\,085\,646\)&144&144\\
+32&17&132&450&\(8\,872\)&132&132\\
+\bottomrule
+\end{tabular}
+\end{center}
+At \(m=30,\ s=8\) the rule would give \(N=L=128\).
+The differences of \((1+q^{128})T\) at \(425\) and \(426=J_N\)
+are \(-97\,543\) and \(14\,800\). The descent just before the lower
+middle makes the rule fail. Thus 31 is the least uniform starting
+index for \eqref{eq:answer}.
+
+The size bounds in \eqref{eq:size} below imply that both widths are
+\(2M+16Mh+O(1)\) uniformly in \(s\), with \(16Mh\) of order
+\(\sqrt m\). Thus rounding \(2M\) alone loses a growing number of
+admissible shifts. Above \(L\) the guarantee fails, but individual
+multipliers can still succeed. For instance, \(P=1+q+\cdots+q^d\)
+works at every width. Indeed \(\Delta_j(TP)=a_j-a_{j-d-1}\ge0\)
+for \(j\le J_d\), since \(j\) is closer to \(D/2\) than \(j-d-1\)
+is. Symmetry gives the other half.
+
+\newpage
+\subsection{Bounds requiring no coefficient extraction}
+\begin{theorem}[Uniform bounds]\label{thm:uniform}
+Each of the two conditions
+\begin{align}
+ &m\ge19,\qquad d\le 2\sqrt W, \label{eq:variance}\\
+ &m\ge17,\qquad d\le c_*m^{3/2},\qquad
+ c_*=\sqrt{(98-7\sqrt7)/162} \label{eq:power}
+\end{align}
+ensures that \(TP\) is unimodal with at most two modes for every
+multiplier of width \(d\). Reciprocal multipliers also satisfy
+\eqref{eq:band}. The starting indices are best possible even for weak
+unimodality with \(P=1+q^d\). For every fixed \(c>c_*\), the choice
+\[
+ s=\left\lfloor\frac{1+\sqrt7}{6}m\right\rfloor,\qquad
+ d=\lfloor cm^{3/2}\rfloor
+\]
+gives \(c_d<0\) for all sufficiently large \(m\).
+\end{theorem}
+
+An integral endpoint in \eqref{eq:variance} occurs at
+\((m,s)=(224,195)\), where \(2M=2520\). In \eqref{eq:power},
+\(c_*m^{3/2}\) is irrational for every positive integer \(m\).
+Each bound fails one row before its stated starting point.
+The differences are for \((1+q^d)T\), with \(j\le J_d\).
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Bound & \(m\)& \(s\)& integer cap & \(d\)& \(j\)& \(\Delta_j\)\\
+\midrule
+\(2\sqrt W\)&18&4&59&58&163&\(-60\)\\
+\(c_*m^{3/2}\)&16&6&44&42&119&\(-22\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Equal weights at smaller parameters]\label{thm:early}
+The widths \(d\ge0\) for which \((1+q^d)T\) is unimodal form an
+initial interval for every \(m\ge23\). For every \(m\ge29\) this
+set coincides with the widths at which \emph{every} multiplier
+preserves unimodality. Both starting indices are sharp.
+\end{theorem}
+
+\subsection{Related work and proof strategy}
+At \(s=0\) or \(s=m\), our kernel is the Gaussian polynomial of
+an \(m\times m\) rectangle. At \(m=2s\) the rectangle is \(s\times3s\).
+Smara \cite[Lemma~2.6 and \S5]{smara} reduces equal shifts to the
+interval in \eqref{eq:band} and uses Fourier estimates there.
+The triangle note \cite{davis} treats shifts simultaneously and
+gives unimodality through the longer side plus one when the shorter
+side is at least 9. These results cover part of the equal-weight
+question for the Gaussian specializations.
+
+For ordinary binomial rows, Handelman \cite[Theorem~1(b),(d)]{handelman}
+states that for \(n,d\ge2\), \((1+q)^n(1+q^d)\) is unimodal if and only
+if \(n\ge d^2-3\). He notes on p.~2 that the four middle coefficients
+are equal at the threshold. The ProveIt report
+\cite[Theorem~7.1, Lemma~7.4 and Corollary~7.6]{proveit} proves the
+criterion for \(n\ge0,\ d\ge2\), exhibits a square term in the ratio
+test and shows that these four indices are the only modes at equality.
+Section~\ref{sec:mixtures} extends the criterion to arbitrary weights.
+A central comparison can miss a gap.
+For \(n=2,d=6\), the coefficients at 3 and 4 both vanish, so
+the comparison in \cite[Theorem~1(c)]{handelman} holds despite the
+gap. We give a separate argument for large widths in our problem.
+
+The reduction of universal unimodality to mixtures of two components
+goes back to Kemperman \cite{kem}, as stated for discrete laws by
+Choi \cite[Theorem~2.1]{choi}.
+Do\v{s}l\'a \cite[Theorem~1 and p.~282]{dosla} recalls
+Kemperman's derivative-ratio criterion for two continuous densities
+with distinct unique modes and explicitly credits him with a discrete
+analogue. Choi's adjacent first-difference
+ratio \cite[(2.2)]{choi} has the same algebraic form as our weak
+test wherever the denominators are positive. That theorem treats
+a discrete exponential family with common support and log-concave
+base weights. Here the support moves, and already \(a_0=a_1=1<a_2\)
+can preclude log-concavity. We give a direct argument including
+zero differences, strict inequalities and the length of the top plateau.
+
+For two translates of a symmetric density, Kakiuchi
+\cite[Lemma~A, Theorem~1A and the corollary on p.~321]{kakiuchi}
+tests arbitrary weights via a derivative ratio and a reflected sum
+of logarithmic derivatives. Under the additional shape and
+nonvanishing hypotheses of his corollary the critical separation
+is \(2x_0\), where \(x_0\) is the outermost point of steepest
+descent to the right of the mode at zero.
+
+For normal translates the scale \(2\sigma\) is classical.
+See Ray and Lindsay \cite[Corollary~3]{ray} for two components,
+and Pinelis \cite{pin,pinmo} for the differential method and the
+sharp diameter for arbitrary normal location mixtures.
+Shmalo \cite[Theorem~6.2]{shmalo} states a related continuous test
+in terms of \(-(\log|p'|)'\) for a smooth positive even density
+\(p\) with \(p'<0\) on \((0,\infty)\). We prove our sign inequalities
+directly for a local interpolation of the discrete differences.
+The \(q\)-factorial note \cite{factorial} allows arbitrary nonnegative multipliers
+and obtains an asymptotic transition at \(2\sigma\) with fixed
+relative slack on each side.
+
+The power sums in \eqref{eq:scales} are related to the cumulant
+formulas of Hwang and Zacharovas \cite[\S4.1]{hz} and
+Billey and Swanson \cite[Theorem~9]{bs}. The variance of \(T\)
+and the minimum of its leading term appear in
+Eriksson's note \cite[Theorem~3]{eriksson}.
+Even in a continuous model, closeness to a Gaussian can leave the
+critical case unsettled. Xie \cite[Proposition~1]{xie} constructs
+even analytic densities \(\ee^{-V}\) with \(V''\) uniformly close to 1
+whose equal mixtures at shifts \(\pm1\) have arbitrarily many
+local maxima. For our integer question we need a sign estimate
+at lattice resolution.
+We absorb a sinc factor into the Fourier transform, retain a quartic
+correction and bound the error in the location of the transition
+on the scale of half a lattice step. A convexity argument then
+selects a balanced pair of lattice points among all pairs of translates.
+The two resulting parity cases both lead to \eqref{eq:cd}.
+
+Sections~\ref{sec:mixtures}--\ref{sec:balance} give the discrete
+argument and the analytic proofs. The transform estimates are proved
+in Appendices~\ref{app:arcs} and~\ref{app:norms}.
+The analytic ranges begin at \(m=180\) for the uniform bound
+and \(m=270\) for the exact test. Section~\ref{sec:finite}
+gives the finite proofs for the remaining ranges.
+
+\section{From arbitrary weights to adjacent differences}\label{sec:mixtures}
+In this section \(T\) can be any symmetric unimodal polynomial of
+degree \(D\) with nonnegative coefficients and positive endpoints.
+Define
+\begin{equation}\label{eq:lattice}
+ \mu=(D+1)/2,\quad
+ \Lambda=(\mu+\Z)\cap(0,\infty),\quad
+ t_0=\min\Lambda,\qquad g(t)=\Delta_{\mu-t}T\quad(t\in\mu+\Z).
+\end{equation}
+Thus \(t_0=1/2\) for \(D\) even and \(t_0=1\) for \(D\) odd.
+The function \(g\) is odd and nonnegative on \(\Lambda\).
+At the integer rank \(j=\mu+x\) the difference is
+\begin{equation}\label{eq:mixed}
+ b(x)=\Delta_j(TP)=\sum_{i=0}^d p_i g(i-x).
+\end{equation}
+It is nonnegative for \(x\le0\) and nonpositive for \(x\ge d\).
+Only \(0<x<d\) allows both signs among the summands. We call these
+the mixed ranks.
+
+\begin{proposition}[Adjacent test]\label{prop:test}
+For an integer \(l\ge0\), every multiplier of width at most \(l\)
+preserves unimodality if and only if
+\begin{equation}\label{eq:adj}
+ g(t+1)g(u+1)\ \ge\ g(t)g(u)
+ \qquad (t,u\in\Lambda,\ t+u+1\le l).
+\end{equation}
+The same criterion holds for every multiplier of width exactly \(l\).
+\end{proposition}
+\begin{proof}
+Suppose \eqref{eq:adj} fails at \(t,u\).
+Let \(e=t+u+1\), \(j=\mu+t\), both integers, and write
+\[
+ A_0=g(t),\quad B_0=g(t+1),\quad C_0=g(u+1),\quad F_0=g(u).
+\]
+Then \(v=A_0F_0-B_0C_0>0\).
+The multiplier \((C_0+F_0)+(A_0+B_0)q^e\) has positive endpoints
+and gives the two differences \(-v,v\) at \(j,j+1\).
+If \(e<l\), adding \(\ve q^l\) for sufficiently small \(\ve>0\)
+preserves these signs.
+
+Conversely, assume \eqref{eq:adj}. For \(k\ge1\) integer and
+\(t+u+k\le l\) we claim
+\begin{equation}\label{eq:spacing}
+ g(t+k)g(u+k)\ge g(t)g(u).
+\end{equation}
+This is immediate if the right side vanishes.
+Otherwise the tests at \((t+a,u)\) and \((t,u+a)\),
+\(a=0,\ldots,k-1\), inductively give positivity along both
+strings through \(t+k,u+k\). Multiply the tests at
+\((t+a,u+k-1-a)\) over the same \(a\). All intermediate
+factors can now be cancelled, giving \eqref{eq:spacing}.
+
+Failure of unimodality would give \(b(x)<0<b(x+k)\).
+At these two ranks the terms \(x\le i\le x+k\) contribute
+nonnegatively to the first and nonpositively to the second.
+Omitting them preserves the two strict signs.
+For the remaining columns use
+\[
+\begin{array}{lll}
+ i<x: & A_i=g(x-i),& B_i=g(x+k-i),\\
+ r>x+k: & C_r=g(r-x),& F_r=g(r-x-k).
+\end{array}
+\]
+Bars denote sums with the corresponding weights \(p_i,p_r\).
+We have \(\bar A>\bar C\) and \(\bar F>\bar B\), so
+\(\bar A\bar F>\bar B\bar C\).
+But \(t=x-i,\ u=r-x-k\) give \(t+u+k=r-i\le d\le l\).
+Thus \eqref{eq:spacing} implies \(A_i F_r\le B_i C_r\)
+for each pair, a contradiction after summation.
+\end{proof}
+
+\begin{lemma}[Propagation and modes]\label{lem:strict}
+Suppose \(l\ge1\), \(g(t)>0\) for \(t\in\Lambda\) up to \(l\),
+and \eqref{eq:adj} holds. For \(d\le l\), a negative difference
+at a mixed rank forces every later mixed difference to be negative.
+A nonpositive difference likewise forces nonpositivity.
+In particular any zero difference there joins two modes.
+
+If every comparison in \eqref{eq:adj} is strict, a nonpositive
+mixed difference forces all later mixed differences to be strictly
+negative. Then \(TP\) has at most two modes and, for reciprocal
+\(P\), satisfies \eqref{eq:band}.
+\end{lemma}
+\begin{proof}
+For \(d>0\) the closest exterior ranks have strictly positive
+difference on the left and strictly negative difference on the right.
+If \(D\) is odd these have \(x=0,d\), and we use
+\(p_dg(d)>0\) and \(-p_0g(d)<0\), respectively.
+If \(D\) is even use \(x=-1/2,d+1/2\) and the terms
+\(p_0g(1/2),-p_dg(1/2)\).
+The width restriction here ensures the required positivity.
+For \(d=0\), \(g(t_0)>0\) and symmetry give the mode assertion
+directly, and \eqref{eq:band} is empty.
+
+Take two successive mixed ranks. In the preceding proof set \(k=1\).
+The outer groups include \(0,d\), so all four sums are positive.
+The omitted middle terms still have the indicated signs. Hence
+\[
+ b(x)\le0\ \Longrightarrow\ \bar A\ge\bar C
+ \ \Longrightarrow\ \bar F\le\bar B\bar C/\bar A
+       \le\bar B\ \Longrightarrow\ b(x+1)\le0.
+\]
+The last sign is strict if \(b(x)<0\) or if a strict comparison
+between two positive-weight outer columns makes
+\(\bar A\bar F<\bar B\bar C\).
+A mixed zero therefore has no negative difference before it or
+positive difference after it. Under strict tests at most one such
+zero can occur. The exterior signs then imply the mode bound.
+
+For reciprocal \(P\), reflection sends \(b(x)\) to \(-b(d-x)\).
+A rank in \eqref{eq:band} either has \(x=0\) or satisfies
+\(0<x<d-x<d\). The former case has positive difference,
+and the latter must also, since strict propagation from a
+nonpositive value would contradict reflection.
+\end{proof}
+
+\paragraph{The ordinary binomial example.}
+For \(U_n=(1+q)^n\), \(n\ge0\), the equal-weight threshold and the
+ratio calculation of \cite[\S7]{proveit} have a useful consequence.
+Every multiplier of width \(d\) gives a unimodal product exactly when
+\(d^2\le n+3\). Requiring unimodality with at most two modes changes
+the bound to \(d^2\le n+1\). Both statements hold equally for all
+widths up to \(d\).
+
+Indeed, apply \eqref{eq:lattice} to \(U_n\), so \(\mu=(n+1)/2\) and
+\(g(t)=2t\binom{n+1}{\mu-t}/(n+1)\).
+For \(d=0,1\), Lemma~\ref{lem:strict} applies with \(l=1\)
+since \(g(t_0)>0\) and the tests are empty.
+Suppose \(d\ge2\) and \(d^2\le n+3\).
+In \eqref{eq:adj} put \(e=t+u+1\le d,\ a=2t+1,\ b=2u+1\).
+Here \(t,u<d-1\le\mu\). With \(H=n+2\), the ratio identity
+\cite[Lemma~7.4]{proveit} in the outward direction reads
+\[
+ R(a)=\frac{g(t+1)}{g(t)}
+     =\frac{(a+1)(H-a)}{(a-1)(H+a)},\qquad
+ R(a)R(b)-1=
+ \frac{2(a+b)(H-1)(H-ab)}{(a-1)(b-1)(H+a)(H+b)}.
+\]
+Indeed, both formulas follow by direct division and subtraction.
+Now \(ab=e^2-(a-e)^2\le e^2\), which suffices if \(e^2\le H\).
+In the remaining case \(e^2=n+3\), the parity constraint
+\(a\equiv n\not\equiv e\pmod2\) gives \(ab\le e^2-1\).
+Thus \(ab\le H\) in either case, giving unimodality by
+Proposition~\ref{prop:test}. For \(d^2\le n+1\) the tests are strict,
+and \(d\le\mu\) ensures the positivity in Lemma~\ref{lem:strict}.
+
+For necessity take equal endpoints, as in
+\cite[Theorem~7.1, Corollary~7.6 and (7.23)]{proveit}.
+To see the obstruction directly, let \(d\ge3\).
+For \(n=d^2-4\) the central difference is
+\(g((d+1)/2)-g((d-1)/2)<0\) since \(R(d)<1\).
+Failure persists for smaller \(n\) because multiplication by
+\(1+q\) preserves unimodality by adding consecutive differences.
+At \(n=d^2-3\) we have \(R(d-1)R(d+1)=1\), so
+\(g(d/2+1)=g(d/2-1)\). Thus the lower middle difference
+vanishes in odd total degree, giving at least four modes by symmetry.
+At \(n=d^2-2\) we have \(R(d)=1\), giving at least three modes
+in even total degree. For \(d=2\) the cases \(n=0,1,2\)
+follow by expansion. In particular \(n=1,d=2\) gives four equal
+coefficients. The adjacent tests are empty here and \(g(2)=0\),
+so the positivity hypothesis of Lemma~\ref{lem:strict} matters.
+The explicit factor \(H-ab\) explains why balanced sites suffice here.
+For \(T_{m,s}\) we will need uniform estimates for the differences.
+
+\paragraph{Connection with continuous tests.}
+There is a direct way to see the derivative ratios behind
+\eqref{eq:adj}. Let \(B=\one_{[-1/2,1/2]}\) and denote convolution
+powers by \(B^{*k}\). The spline
+\[
+ f(x)=\sum_j a_j B^{*3}(x-j)
+ \quad\text{has}\quad
+ f'(x)=\sum_j(a_j-a_{j-1})B^{*2}(x-j+1/2).
+\]
+Indeed \(B^{*2}(x)=\max(1-|x|,0)\), and differentiating its
+moving average gives the formula. Thus \(f'\) linearly interpolates
+the differences at \(j-1/2\). This construction commutes with
+integer translates and mixtures, and the derivative has a negative
+value followed by a positive one exactly when the differences do.
+If the base sequence has one or two adjacent maximizing indices,
+\(f\) has a unique maximum. For two translates, comparing the
+magnitudes of their opposing derivatives by a ratio at successive
+nodes gives \eqref{eq:adj} after cross-multiplication.
+
+The global shape hypotheses of Kakiuchi's threshold need care
+even in a square example. For \(T_{m,0}\) with \(m\ge2\) the
+differences at \(0,1,2\) are \(1,0,1\), directly from the
+factorial quotient. By reflection the spline derivative on the
+right of the center cannot first be nonincreasing and then
+nondecreasing. We will control a different interpolant only on
+the central interval needed for the discrete tests.
+
+\section{An interpolation of the first differences}\label{sec:transform}
+Return to \(T_{m,s}\). Let
+\[
+ I=\sqrt{\pi/2},\qquad
+ \phi(\theta)=\ee^{-\ii D\theta/2}T(\ee^{\ii\theta})/T(1).
+\]
+This is a real even function. Write \(\sinc u=\sin(u)/u\)
+with value 1 at zero and define, on the positive half-line,
+\begin{equation}\label{eq:interp}
+ R(x)=\sinc(x/(2M))\,\phi(x/M)\,\one_{\{x\le\pi M\}},
+ \qquad
+ G(z)=\frac1I\int_0^\infty x\sin(zx)R(x)\dd x.
+\end{equation}
+We use \(G\) for all real \(z\). Fourier inversion gives
+\begin{equation}\label{eq:invert}
+ g(t)=\frac{I\,T(1)}{\pi M^2}\,G(t/M)\qquad(t\in\mu+\Z).
+\end{equation}
+Indeed the difference of the two centered cosines is
+\(2\sin(t\theta)\sin(\theta/2)\). Substitute \(x=M\theta\).
+The sinc factor in \(R\) is essential to this normalization.
+
+\subsection{Power sums and local expansion}
+Cancellation of the factorials leaves
+\begin{equation}\label{eq:UV}
+ T(q)=\frac{\prod_{u\in U}(1-q^u)}{\prod_{v\in V}(1-q^v)},\qquad
+ \begin{aligned}
+ U&=(m+s,2m]\cup(m,2s],\\
+ V&=(0,s]\cup(2s,m].
+ \end{aligned}
+\end{equation}
+The intervals contain integers and reversed intervals are empty.
+Indeed the exponent of \(1-q^i\) is
+\(\one_{i\le2m}+\one_{i\le2s}-\one_{i\le m}
+ -\one_{i\le s}-\one_{i\le m+s}\).
+There are \(\max(s,m-s)\) elements on each side. For~\(m\ge1\),
+\(1\in V\). Replace this 1 by 0 to obtain \(V'\), absorbing
+the extra sinc in \eqref{eq:interp}. Pair \(U,V'\) in any order.
+Every pair satisfies \(0\le v\le m<u\le2m\). For \(0\le x<\pi M/m\),
+\begin{equation}\label{eq:product}
+ R(x)=\prod_{(u,v)}
+     \frac{\sinc(ux/(2M))}{\sinc(vx/(2M))},\qquad
+ B_r=\sum_{(u,v)}(u^r-v^r).
+\end{equation}
+The quadratic term of \(\log\phi\) is
+\(-\theta^2(B_2-1)/24\), proving the variance statement.
+
+For \(m\ge180\) we will use
+\begin{equation}\label{eq:size}
+ \frac{49}{400}m^3<M^2<\frac15m^3,\qquad
+ \frac1{20m}\le h=\frac{B_4}{2880M^4}<\frac1{6m}.
+\end{equation}
+In fact, writing \(\alpha=s/m\), we have
+\begin{equation}\label{eq:vstar}
+ \begin{split}
+ W&=m^3v(\alpha)+(D+1)/12,\qquad
+ v(\alpha)=(2-\alpha-\alpha^2+2\alpha^3)/12,\\
+ \min_{[0,1]}v&=v(\tau)=(98-7\sqrt7)/648>49/400,
+ \qquad \tau=(1+\sqrt7)/6.
+ \end{split}
+\end{equation}
+This follows by differentiation, as in \cite{eriksson}.
+Also \(12W\le\sum_Uu^2\le7m^3/3+3m^2/2+m/6<12m^3/5\).
+Cauchy--Schwarz gives
+\(B_4\ge\sum(u^2-v^2)^2\ge(12W)^2/m\), and
+\(B_4\le\sum_Uu^4\le(2m+1)^5/5<7m^5\).
+These imply \eqref{eq:size}.
+
+Set \(\kappa=B_6/(181440M^6)\), \(p=h x^4,\ \omega=\kappa x^6\),
+and \(\rho=m^2x^2/(\pi^2 M^2)\).
+For each pair in \eqref{eq:product}, Euler's sine product gives a
+contribution to \(-\log R\) of
+\[
+ \sum_{r\ge1}\frac{\zeta(2r)}{r}(a^r-b^r),
+ \qquad a=(ux/(2\pi M))^2,\quad b=(vx/(2\pi M))^2.
+\]
+The first three coefficients follow from the values
+\(\pi^2/6,\pi^4/90,\pi^6/945\) of \(\zeta(2),\zeta(4),\zeta(6)\).
+For \(r\ge3\) integrate \(t^{r-1}\le a^{r-2}t\) on \([b,a]\).
+Since \(a\le\rho\) and \(\zeta(2r)\le\zeta(4)\), the total
+term of order \(2r\) is at most \(p\rho^{r-2}\).
+In particular
+\[
+ 0<\kappa\le5h/(6m),\qquad
+ \rho\le5x^2/(6m)
+\]
+by \eqref{eq:size} and \(\pi>3.14\).
+All terms are nonnegative, so \(0\le R(x)\le\ee^{-x^2/2}\)
+through the endpoint \(\pi M/m\), by continuity.
+For \(0\le x\le\sqrt{m/3}\) we have \(\rho\le5/18\) and
+\begin{equation}\label{eq:remainder}
+ -\log R(x)=x^2/2+p+\omega+r(x),\quad
+ 0\le r(x)\le\frac{p\rho^2}{1-\rho}\le\frac{h x^8}{m^2},
+ \quad \omega+r(x)\le\frac{3h x^6}{2m}.
+\end{equation}
+
+\subsection{Bounds in weighted integrals}
+Write
+\[
+ R_1=\ee^{-x^2/2}(1-p),\quad
+ R_2=\ee^{-x^2/2}(1-p-\omega+p^2/2),\qquad
+ \norm{U}{j}=\frac1I\int_0^\infty x^j|U(x)|\dd x.
+\]
+The following estimates separate the two analytic starting points.
+\begin{lemma}\label{lem:norms}
+For \(m\ge180\), \(\norm{R-R_1}{2}<5h/2\).
+For \(m\ge270\) we also have
+\begin{equation}\label{eq:norms}
+ \norm{R-R_1}{4}<20h,\qquad
+ \norm{R-R_2}{2}<2/m^2,\qquad \norm{R}{4}<4.
+\end{equation}
+\end{lemma}
+The proof in Appendices~\ref{app:arcs}--\ref{app:norms} uses
+\eqref{eq:remainder} near zero and two uniform exponential estimates
+on the rest of the circle.
+
+Differentiate
+\(I^{-1}\int_0^\infty\ee^{-x^2/2}\cos(zx)\dd x=\ee^{-z^2/2}\).
+With \(w(z)=z\ee^{-z^2/2}\), \(H(z)=15-10z^2+z^4\), the first
+and fifth derivatives give, for \(m\ge180\),
+\begin{equation}\label{eq:quartic}
+ G(z)=w(z)(1-hH(z))+E(z),\qquad E(0)=0,\qquad |E'(z)|<5h/2 .
+\end{equation}
+Indeed \(E\) uses \(R-R_1\) in \eqref{eq:interp}. Derivatives
+of order \(j\) of this error are bounded by \(\norm{R-R_1}{j+1}\).
+These differentiations are justified by the Gaussian moments and
+the compact support of \(R\).
+
+\section{Including the variance endpoint}\label{sec:variance}
+For \(m\ge180\), \(h<1/1000\).
+On \(0<z\le2.02\) we have \(H(z)\le15\),
+\(\ee^{-z^2/2}>1/8\), and \(|E(z)|\le5hz/2\). Thus
+\begin{equation}\label{eq:positive}
+ G(z)>z/9 .
+\end{equation}
+Define \(\lambda=G'/G\) on this interval.
+The sign of the quartic contribution is especially useful after
+subtracting the Gaussian logarithmic derivative,
+\begin{equation}\label{eq:subtract}
+ G'-(1/z-z)G
+ =4hz^2(5-z^2)\ee^{-z^2/2}+E'-(1/z-z)E .
+\end{equation}
+The explicit term is positive. The error has modulus at most
+\(5h(1+|1-z^2|)/2\).
+Since \(9\cdot 5(2.02)^2/2000<0.1\), we get
+\begin{equation}\label{eq:rough}
+ \lambda(z)>0.9/z-z\qquad(0<z\le2.02).
+\end{equation}
+On \(2/3\le z\le1\), the first term in \eqref{eq:subtract}
+is at least \(4h(4/9)\cdot4\cdot(3/5)=64h/15\), while the
+error is at most \(35h/9\).
+On \(1\le z\le4/3\) the first term exceeds
+\(4hz^2(29/9)/3\) and the error is at most \(5hz^2/2\).
+Consequently
+\begin{equation}\label{eq:fine}
+ \lambda(z)>1/z-z\qquad(2/3\le z\le4/3).
+\end{equation}
+
+If \(a,b>0\) and \(a+b\le2\), then \(\lambda(a)+\lambda(b)>0\).
+Indeed \(ab\le1\) and
+\(1/a+1/b-a-b=(1/a+1/b)(1-ab)\), so \eqref{eq:fine}
+suffices when both arguments are in its interval. Otherwise
+\(ab\le8/9<0.9\) and \eqref{eq:rough} suffices.
+This includes \(a=b=1\), where the Gaussian term alone vanishes.
+
+For \(t,u\in\Lambda\) and \(e=t+u+1\le2.02M\), define
+\[
+ \psi(t)=\log\frac{G((t+1)/M)}{G(t/M)}.
+\]
+Integrating in opposite directions keeps the sum of the arguments
+constant at \(e/M\),
+\begin{equation}\label{eq:opposite}
+ \log\frac{g(t+1)g(u+1)}{g(t)g(u)}
+ =\psi(t)+\psi(u)
+ =\frac1M\int_0^1
+ \left[\lambda\left(\frac{t+y}{M}\right)
+     +\lambda\left(\frac{u+1-y}{M}\right)\right]\dd y .
+\end{equation}
+Here we used \eqref{eq:invert} and \eqref{eq:positive}.
+The integral is strictly positive for \(e\le2M\).
+Proposition~\ref{prop:test} and Lemma~\ref{lem:strict}, with
+\(l=\lfloor2M\rfloor\), prove \eqref{eq:variance} for \(m\ge180\).
+By \eqref{eq:vstar}, \(2M\ge c_*m^{3/2}\), so the same argument
+also gives \eqref{eq:power} in this range.
+
+\section{Locating the change of sign}\label{sec:location}
+Put
+\[
+ \eta_d=\frac{D+d+1}{2}-J_d\in\{1/2,1\},\qquad
+ z=\frac{d}{2M}.
+\]
+Oddness of \(g\) gives
+\(c_d=g(d/2+\eta_d)-g(d/2-\eta_d)\).
+By \eqref{eq:invert}, \(c_d\) has the sign of the symmetric average
+\begin{equation}\label{eq:average}
+ Q_\eta(z)=\frac{G(z+\eta/M)-G(z-\eta/M)}{2\eta/M}
+          =\frac{M}{2\eta}\int_{z-\eta/M}^{z+\eta/M}G'(x)\dd x,
+ \qquad \eta=\eta_d .
+\end{equation}
+Define \(\Pi_0(z)=1-z^2\) and \(\Pi_{i+1}=\Pi_i'-z\Pi_i\).
+Then \(\Pi_i\ee^{-z^2/2}\) is the \(i\)-th derivative of
+\((1-z^2)\ee^{-z^2/2}\), the negative second derivative of
+\(\ee^{-z^2/2}\). From \eqref{eq:quartic},
+\begin{equation}\label{eq:roughder}
+ \big|G'(z)-\ee^{-z^2/2}(\Pi_0(z)-h\Pi_4(z))\big|<5h/2,\qquad
+ \Pi_4(z)=15-45z^2+15z^4-z^6.
+\end{equation}
+
+This already proves the optimality assertion of
+Theorem~\ref{thm:uniform}. For \(s=\lfloor\tau m\rfloor\) and
+\(d=\lfloor cm^{3/2}\rfloor\), \eqref{eq:vstar} gives
+\(z\to c/c_*\), while \(h\to0\) and \(\eta/M\to0\).
+Thus \eqref{eq:average} tends to
+\((1-(c/c_*)^2)\ee^{-(c/c_*)^2/2}<0\) for fixed \(c>c_*\).
+This is a descent in the lower half of a reciprocal product.
+
+\begin{proposition}[Localization]\label{prop:location}
+Suppose \(m\ge270\). Then \(3<N<2.02M\) and
+\begin{equation}\label{eq:signs}
+ c_d>0\quad(0\le d<N),\qquad c_d<0\quad(N<d\le3M).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Throughout the proof \(M>1500\) and \(h<1/1600\)
+by \eqref{eq:size}. The bound on \(N\) follows directly.
+As \(|G'''|\le\norm{R}{4}<4\), integrating Taylor's formula
+for \(G'\) in \eqref{eq:average} gives
+\begin{equation}\label{eq:avgerr}
+ |Q_\eta(z)-G'(z)|\le 2/(3M^2).
+\end{equation}
+The sharper approximation in Lemma~\ref{lem:norms} gives
+\begin{align}
+ |G'(z)-\ee^{-z^2/2}\mathcal P(z)|&<2/m^2,\label{eq:sharper}\\
+ \mathcal P&=\Pi_0-h\Pi_4+\kappa\Pi_6+(h^2/2)\Pi_8.\notag
+\end{align}
+Indeed \(G'\) integrates \(x^2\cos(zx)R(x)\) with normalization \(1/I\).
+For \(R_2\) the term \(-\kappa x^6\) contributes \(+\kappa\Pi_6\)
+since the sixth derivative of the cosine introduces a minus sign.
+
+\smallskip
+\noindent\emph{The central interval.}
+Let \(0.99\le z\le1.01\), and set \(z_*=1+8h=Y/(2M)\).
+The recurrence for \(\Pi_i\) gives
+\[
+ \Pi_4(1)=-16,\quad \Pi_4'(1)=-36,\quad
+ \Pi_6(1)=132,\quad \Pi_8(1)=-1216,
+\]
+\[
+ |\Pi_4'|<40,\quad |\Pi_4''|<65,\quad
+ |\Pi_6'|<200,\quad |\Pi_8'|<500.
+\]
+For the last line, expand each polynomial at 1 and sum the
+absolute coefficients of degree \(j\) times \(100^{-j}\).
+It follows that
+\(\mathcal P'\le-1.98+40h+200\kappa+250h^2<-39/20\).
+At \(z_*\), the terms of order \(h\) cancel.
+The quadratic contribution of \(\Pi_0-h\Pi_4\) is
+\((-64+288)h^2\), so Taylor's theorem gives
+\[
+ |\mathcal P(z_*)-(132\kappa-384h^2)|
+ \le4080h^3+1600h\kappa<1/m^2 .
+\]
+Here \(4080=65\cdot 8^2/2+500\cdot8/2\).
+Since \(0<\kappa\le5h/(6m)\),
+\[
+ -\frac{384}{36m^2}\le132\kappa-384h^2
+ \le110h/m-384h^2\le\frac{110^2}{1536m^2}.
+\]
+Thus \(|\mathcal P(z_*)|<12/m^2\).
+On this interval \(\ee^{z^2/2}<5/3\) and
+\(2/m^2+2/(3M^2)<2.1/m^2\), whence
+\[
+ |\ee^{z^2/2}Q_\eta(z)-\mathcal P(z)|<4/m^2.
+\]
+Moving by at least \(1/(4M)\) from \(z_*\) changes \(\mathcal P\)
+by at least
+\[
+ \frac{39}{80M}>\frac{39\sqrt{5m}}{80m^2}>\frac{17}{m^2}.
+\]
+Since \(17>12+4\), \(Q_\eta(z)\) has the sign of \(z_*-z\)
+whenever \(|z-z_*|\ge1/(4M)\) in the central interval.
+The displacement \(1/(4M)\) here is half of one unit in \(d\).
+
+\smallskip
+\noindent\emph{The two sides.}
+For \(0\le z\le0.99\) the arguments \(x\) of \(G'\) in
+\eqref{eq:average} satisfy \(|x|\le0.991\).
+Since \(\Pi_4(x)\le15\), estimate \eqref{eq:roughder} gives
+\(G'(x)>0\) by
+\[
+ (1-0.991^2-15/1600)\cdot3/5>5/3200.
+\]
+For \(1.01\le z\le1.5\) the same arguments are in
+\([1.009,1.501]\). Write \(v=x^2-1>0.018\).
+Then \(\Pi_4(x)=-16-18v+12v^2-v^3\), so
+\[
+ \Pi_0(x)-h\Pi_4(x)\le16h-(1-18h)v<-10h.
+\]
+Using \(\ee^{-x^2/2}>1/4\) gives \(G'(x)<0\).
+Finally \(d\ne N\) implies \(|d-Y|\ge1/2\). Combining the
+three intervals proves \eqref{eq:signs}.
+\end{proof}
+
+\section{Why the central pair suffices}\label{sec:balance}
+Assume \(m\ge270\) until Section~\ref{sec:finite}.
+We will show that an off-center failure of \eqref{eq:adj} at separation
+\(e\le N\) would force \(c_e<0\).
+It suffices to prove strict convexity on a short interval around~1.
+
+\begin{lemma}\label{lem:convex}
+The function \(\lambda=(\log G)'\) is strictly convex on
+\([0.6,1.4]\).
+\end{lemma}
+\begin{proof}
+In \eqref{eq:quartic}, \(|E'|<5h/2\) and \(|E'''|<20h\).
+Cauchy--Schwarz gives
+\[
+ |E''|^2\le\norm{R-R_1}{3}^2
+ \le\norm{R-R_1}{2}\norm{R-R_1}{4}<50h^2 .
+\]
+On the given interval put \(V_0=1/w\) and
+\(F=V_0G=1-hH+V_0E\).
+Bounds for the functions and their first three derivatives are
+\[
+\renewcommand{\arraystretch}{1.12}\begin{array}{crrrr}
+ &0&1&2&3\\ \midrule
+ |V_0^{(j)}| &2.1&2.5&11&52\\
+ |H^{(j)}|   &15&30&20&34\\
+ |E^{(j)}|/h &3.5&2.5&8&20
+\end{array}
+\]
+Indeed \(V_0\) attains its maximum at an endpoint and
+\(v=V_0'/V_0=z-1/z\) satisfies
+\(|v|<1.1,\ |v'|<4,\ |v''|<10\).
+Use \(V_0'''=V_0(v^3+3vv'+v'')\).
+The second row follows from the polynomial and the third from the
+derivative bounds and \(E(0)=0\).
+By the product rule,
+\[
+ |F-1|<23h,\quad |F'|<45h,\quad
+ |F''|<90h,\quad |F'''|<410h .
+\]
+Since \(F>0.98\), putting \(u=1/(1600\cdot0.98)\) gives
+\[
+ |(\log F)'''|\le410u+3\cdot90\cdot45u^2+2(45u)^3<0.3.
+\]
+Hence \(\lambda''=2/z^3+(\log F)'''>0\).
+\end{proof}
+
+\begin{proposition}[Balanced sites]\label{prop:balanced}
+Let \(t,u\in\Lambda\), \(e=t+u+1\le N\).
+If \(c_e\ge0\), the adjacent test \eqref{eq:adj} holds at \(t,u\).
+It is strict unless \(c_e=0\) and \(t,u\) are as close to one another
+as the lattice permits at this sum.
+\end{proposition}
+\begin{proof}
+The arguments \(a=(t+y)/M,\ b=(u+1-y)/M\) in \eqref{eq:opposite}
+are positive with \(a+b=e/M<2.02\).
+If either argument interval is not contained in \([0.6,1.4]\),
+its length \(1/M\) implies that at every \(y\) one argument is
+at most \(0.61\) or at least \(1.39\).
+Consequently
+\[
+ ab\le\max(0.61\cdot1.41,\ 1.39\cdot0.63)<0.9.
+\]
+By \eqref{eq:rough} the integrand is then strictly positive.
+
+Otherwise the same containment holds for the argument intervals at all
+real sites between \(t\) and \(u\).
+The function
+\(\psi(r)=M^{-1}\int_0^1\lambda((r+y)/M)\dd y\)
+is strictly convex there by Lemma~\ref{lem:convex}.
+Take \(t\le u\) by symmetry. For \(u-t\ge2\), replacing \(t,u\) by \(t+1,u-1\) strictly
+decreases the sum of the two \(\psi\)'s.
+Thus it suffices to examine the closest sites, up to interchange.
+By \eqref{eq:invert} the exponential of the resulting sum is
+\[
+ \renewcommand{\arraystretch}{1.13}\begin{array}{ccc}
+ D+e & (t,u)\ \text{after balancing} & \exp(\psi(t)+\psi(u))\\ \midrule
+ \text{even}& ((e-1)/2,(e-1)/2)&
+ \bigl(g((e+1)/2)/g((e-1)/2)\bigr)^2\\[2pt]
+ \text{odd}& (e/2-1,e/2)&g(e/2+1)/g(e/2-1).
+ \end{array}
+\]
+In the second case the intermediate value cancels.
+All entries of \(g\) used here are positive by \eqref{eq:positive}.
+In either case the logarithm has the sign of
+\(g(e/2+\eta_e)-g(e/2-\eta_e)=c_e\).
+This proves the claim.
+\end{proof}
+
+\subsection{Universal bounds and ties}
+For \(e<N\) all adjacent tests are strict by
+Propositions~\ref{prop:location} and~\ref{prop:balanced}.
+At \(e=N\) they pass if \(c_N\ge0\) and are strict if \(c_N>0\).
+As \(N<2.02M\), \eqref{eq:positive} ensures that
+\(g(t)>0\) through \(N\). Proposition~\ref{prop:test} gives
+unimodality through \(L\). Lemma~\ref{lem:strict} gives at most two
+modes and the reciprocal assertion through \(\Ls\).
+In particular its strict exterior signs apply for \(0<d\le L\),
+and strict propagation applies for \(0<d\le\Ls\).
+
+Suppose \(c_N=0\) and \(d=N\). More than two modes would require
+two successive zero differences at mixed ranks, since the nearest
+exterior differences have strict signs. In the proof of
+Lemma~\ref{lem:strict} every pair of positive-weight outer columns
+must then give equality. A positive interior weight in either
+outer group would give a strict test with the opposite endpoint,
+as their distance is less than \(N\).
+A weight in the middle group contributes a nonnegative first value
+and a nonpositive second value, at least one strictly so by positivity
+of \(g\). This would also preclude simultaneous zeros.
+Thus only the two endpoints may occur.
+
+For \(D+N\) even, the neighboring zero pair has to start at
+\(x=(N-1)/2\) by Proposition~\ref{prop:balanced}.
+There \(g((N+1)/2)=g((N-1)/2)>0\), forcing equal endpoint weights.
+For \(D+N\) odd the pair must start at \(N/2-1\) or \(N/2\).
+Either pair contains \(x=N/2\), again forcing equal weights.
+Conversely \(c_N=0\) and reflection give consecutive zeros at
+\(J_N,J_N+1\) in even degree and at \(J_N,J_N+1,J_N+2\)
+in odd degree, the middle zero in the latter case being automatic.
+The list of allowed starting sites precludes any further consecutive
+zero. These are exactly three or four modes, respectively.
+The zero at \(J_N\) also violates \eqref{eq:band}.
+
+\subsection{Failure at every larger width}
+For \(L<d\le3M\), \eqref{eq:signs} or the test at \(N\)
+gives \(c_d<0\). A reciprocal product cannot be unimodal with
+a descent up to its lower middle.
+
+Now take \(d>3M\). We first record \(|E(z)|<3h\) for \emph{all}
+real \(z\). In \(\norm{R-R_1}{1}\), the part \(x\ge1\)
+is at most \(\norm{R-R_1}{2}<5h/2\). For \(0\le x\le1\),
+\eqref{eq:remainder} and
+\(|\ee^{-p-v}-1+p|\le p^2/2+v\) for \(p,v\ge0\)
+bound the remaining part by \((h^2/2+3h/(2m))/(2I)<h/2\).
+
+Choose \(t\in\Lambda\) nearest to \(M\). Then \(|t-M|\le1/2\)
+and \(j=\mu+t\le J_d\).
+For \(x=t/M\in[0.999,1.001]\), \eqref{eq:quartic} and
+\(\ee^{-x^2/2}>3/5\) give \(G(x)>1/2\).
+
+For the second term, \(y=(d-t)/M>1.9\). Thus
+\(H(y)=(y^2-5)^2-10\ge-10\) and \(w(y)\le1.9\ee^{-1.805}<1.9/5\).
+Consequently \(G(y)\le(1+10h)1.9/5+3h<1/2\). By \eqref{eq:invert}
+\[
+ \Delta_j\bigl((1+q^d)T\bigr)=g(d-t)-g(t)<0 .
+\]
+The equal-weight endpoints therefore witness failure at every
+\(d>L\). Together with the conditional tie analysis, this proves all
+equivalences in Theorem~\ref{thm:one} for \(m\ge270\).
+
+\section{Exact finite verification}\label{sec:finite}
+The remaining ranges are small enough to use ordinary integer lists.
+We describe the calculations completely. The accompanying
+\texttt{widths.py} implements them with arbitrary-precision integers
+and no input table of coefficients.
+
+\subsection{Coefficients and the triangle of tests}
+Starting with \(T_{0,0}=1\), generate the square \(T_{m,0}\)
+from \(T_{m-1,0}\) with \((p,\ell)=(m,m)\).
+In each row generate \(T_{m,s}\) from \(T_{m,s-1}\) for \(s\ge1\)
+with \((p,\ell)=(s,m+s)\). In both cases the old polynomial
+is multiplied by
+\[
+ \frac{(1+q^p)(1-q^{2p-1})}{1-q^\ell}.
+\]
+This follows by division of the defining factorials,
+as in the coefficient recurrence of Qin \cite[\S5]{qin}.
+With \(a'_j\) the old coefficients and \(b=\lfloor D/2\rfloor\),
+compute
+\[
+ a_j=a'_j+a'_{j-p}-a'_{j-2p+1}-a'_{j-3p+1}+a_{j-\ell}
+ \quad(0\le j\le b)
+\]
+in increasing order. Reflect by \(a_{D-j}=a_j\).
+The upper half of the old list is retained since the degree may
+increase. The diagonal \(T_{m,m}\) is checked against the square.
+
+Given a cap \(l\), put
+\[
+ g_i=a_{b-i}-a_{b-i-1}=g(t_0+i),\qquad K=l-2-(D\bmod2).
+\]
+All caps used below have \(0\le K\) and \(l<b\).
+Check \(g_i>0\) for \(0\le i\le l\). Since \(2t_0+1=2+(D\bmod2)\),
+the strict tests through \(l\) are precisely
+\begin{equation}\label{eq:triangle}
+ g_{i+1}g_{r+1}>g_i g_r\qquad(i,r\ge0,\ i+r\le K).
+\end{equation}
+For each \(i\), it suffices to check the smallest ratio
+\(g_{r+1}/g_r\) over \(0\le r\le K-i\).
+The following loop uses only cross-products.
+\begin{center}
+\begin{tabular}{@{}l@{}}
+Set \(p=0\). For \(r=0,\ldots,K\) in order, do both steps.\\
+\quad 1. If \(g_{r+1}g_p<g_{p+1}g_r\), set \(p=r\).\\
+\quad 2. Set \(i=K-r\) and check \(g_{i+1}g_{p+1}>g_i g_p\).
+\end{tabular}
+\end{center}
+Step 1 maintains a minimizing index on \(0,\ldots,r\).
+Thus \(K+1\) row tests certify \((K+1)(K+2)/2\) ordered pairs.
+
+\subsection{Finite proof of the exact transition}
+For \(31\le m\le269\) and every \(0\le s\le m\), compute \(N\) by integer square root
+and \(H_0=\lfloor3M\rfloor=\isqrt(\lfloor3A/4\rfloor)\).
+The program checks the floor inequalities by squaring and verifies
+\(3<N<H_0<b-2\). The following tests all pass.
+\begin{enumerate}
+ \item Compute \(c_N\) by \eqref{eq:cd}. It is nonzero throughout this
+ finite range. Put \(l=N\) if positive and \(l=N-1\) otherwise.
+ \item Check positivity and \eqref{eq:triangle} through \(l\).
+ This proves the guarantees through \(l\) by
+ Proposition~\ref{prop:test} and Lemma~\ref{lem:strict}.
+ \item For every \(d=0,\ldots,H_0\), check \(c_d>0\) through \(l\)
+ and \(c_d<0\) thereafter.
+ \item With \(d=H_0+1\), check
+ \begin{equation}\label{eq:height}
+ a_{\lfloor(D+d)/2\rfloor}+a_{\lceil(D+d)/2\rceil}<a_b.
+ \end{equation}
+\end{enumerate}
+The left side in \eqref{eq:height} is the lower-middle coefficient of
+\((1+q^d)T\) by symmetry. Both indices lie on the nonincreasing side,
+so the inequality persists at every larger width by \eqref{eq:qin}
+and zero extension. The coefficient of the product at \(b\) is at
+least \(a_b\). Thus symmetry rules out unimodality at all these widths.
+
+There are \(36\,089\) parameter pairs. The candidate \(N\) is
+admissible in \(19\,196\) and inadmissible in \(16\,893\).
+The sign test in step 3 covers \(103\,206\,764\) widths, including
+width zero in every row. This finishes Theorem~\ref{thm:one}
+together with the counterexample at \((30,8)\).
+
+\subsection{Uniform caps and earlier starting indices}
+For \(19\le m\le179\) take \(l=\isqrt(\lfloor A/3\rfloor)\).
+For \(m=17,18\), take \(l=\lfloor c_*m^{3/2}\rfloor=49,53\),
+respectively. For integer \(d\ge0\) the latter cap is checked by
+\[
+ d\le c_*m^{3/2}\ \Longleftrightarrow\
+ u=98m^3-162d^2\ge0\ \text{ and }\ u^2\ge343m^6 .
+\]
+The positive-grid and strict triangle tests pass for these caps.
+For \(31\le m\le179\) the program checks that the variance cap is
+at most the already tested \(L\), so the corresponding triangles
+are included. The counts in the table describe each range separately.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cap & \(m\) & Pairs & Rows & Ordered pairs in \eqref{eq:triangle}\\
+\midrule
+\(L\)& \(31\)--\(269\)&\(36\,089\)&\(68\,977\,288\)&\(80\,030\,999\,885\)\\
+\(\lfloor2M\rfloor\)& \(19\)--\(179\)&\(16\,100\)&\(16\,612\,504\)&\(10\,446\,089\,148\)\\
+\(\lfloor c_*m^{3/2}\rfloor\)& \(17\)--\(18\)&37&\(1\,825\)&\(46\,018\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The ordered-pair counts include the full overlapping triangles. The
+row counts measure the work after compression for each cap separately.
+By \eqref{eq:vstar}, the variance cap suffices for the power bound
+when \(m\ge19\). The same recurrence verifies the negative differences
+following Theorem~\ref{thm:uniform}. This completes its proof.
+Reciprocity in \eqref{eq:band} matters even at short widths.
+For \((1000+q^2)T_{20,6}\) the difference at \(159=J_2\) is
+\(-2\,878\,195\), although \eqref{eq:variance} applies.
+
+For completeness, the smaller equal-weight calculation takes
+\(19\le m\le30,\ 0\le s\le m,\ 0\le d\le D+1\).
+There are 306 parameter pairs and \(163\,827\) widths in total.
+For each width check
+\[
+ \Delta_j T+\Delta_{j-d} T\ge0 \qquad (b<j\le J_d).
+\]
+This is sufficient and necessary by \eqref{eq:qin} and symmetry
+\cite[Lemma~2.6]{smara}. A negative difference rejects a width
+immediately. At \(d\ge D+2\) there is a gap in the support.
+For \(23\le m\le30\) the accepted widths form an initial interval.
+At \((22,8)\), width 78 fails with \(c_{78}=-250\), but 79 passes.
+Even the center signs away from \(N\) satisfy \eqref{eq:signs}
+for \(23\le m\le30\), by direct comparison through \(H_0\).
+For \((22,8)\), \(N=79\) and \(c_{80}=399\), so both sides of
+\eqref{eq:signs} fail. The example \((30,8)\) explains why the
+signs away from \(N\) alone do not prove \eqref{eq:answer}.
+
+For \(m=29,30\), positivity and \eqref{eq:triangle} hold through
+the last accepted width. At \((28,4)\) the last accepted width
+is 120, yet
+\[
+ (25092+25091q^{120})T_{28,4}
+\]
+has differences \(-678\,740\,356,\ 32\,445\) at \(403,404\).
+Together with Theorem~\ref{thm:one} these checks prove
+Theorem~\ref{thm:early}.
+
+\paragraph{Reproduction.}
+Run \texttt{python -B widths.py -{}-verify} for all finite cases and
+\texttt{python -B bounds.py} for rational comparisons in the proof.
+The former checks its totals and a digest of the ordered
+\((m,s,N,H_0,L)\) rows against \texttt{expected.txt}.
+Every inequality is verified before the summary is compared.
+For a single query, \texttt{python -B widths.py 32 17 132}
+computes \eqref{eq:answer} and tests both guarantees at width~132.
+The query interface requires \(m\ge31\).
+
+\appendix
+\section{Bounds off the first lobe}\label{app:arcs}
+This appendix and the next prove Lemma~\ref{lem:norms}.
+For \(m\ge180\) we show
+\begin{equation}\label{eq:arcs}
+ |\phi(\theta)|\le
+ \begin{cases}
+ \exp(-13m/100),&\pi/m\le\theta\le\pi/20,\\
+ \exp(-9m/50),&\pi/20\le\theta\le\pi .
+ \end{cases}
+\end{equation}
+We use \(3.14<\pi<22/7\).
+The small exponential comparisons here and in the main text
+can all be made rationally. For \(0\le x\le7\) truncate the series
+for \(\ee^x\) after degree 20. The remaining sum is at most
+\(x^{21}/(21!(1-x/22))\). For larger arguments take out powers
+of \(\ee^3>20\).
+
+\subsection{Radial comparison}
+All roots of \(T\) lie on the unit circle by \eqref{eq:UV}
+and polynomiality. For any root \(\ee^{\ii\alpha}\), the squared
+modulus of the corresponding linear factor at
+\(z=\ee^{-\sigma+\ii\theta}\), times \(\ee^\sigma\), equals
+\(2(\cosh\sigma-\cos(\theta-\alpha))\).
+Thus for \(\sigma>0\),
+\begin{equation}\label{eq:radial}
+ |\phi(\theta)|\le
+ \frac{\ee^{D\sigma/2}|T(z)|}{T(1)}
+ =\frac1{T(1)}
+  \frac{\prod_U|\sinh(u(\sigma-\ii\theta)/2)|}
+       {\prod_V|\sinh(v(\sigma-\ii\theta)/2)|}.
+\end{equation}
+We also have
+\begin{equation}\label{eq:mass}
+ T(1)=\frac{\binom{2m}m\binom{2s}s}{\binom{m+s}s}
+ \ge\frac{3^m}{4m},\qquad \log T(1)>21m/20.
+\end{equation}
+Indeed \(\binom{2n}n\ge4^n/(2\sqrt n)\) for \(n\ge1\)
+by induction, and \(\binom{m+s}s(1/4)^s(3/4)^m\le1\).
+At \(s=0\) use just the central binomial bound.
+Now \(\log3>1.09\) and \(\log(4m)/m\le\log(720)/180<7/180\).
+
+\subsection{The middle arc}
+Assume \(\pi/m\le\theta\le\pi/20\).
+Choose \(\sigma=1/(5m)\). Since
+\(|\sinh(a+\ii b)|^2=\sinh^2a+\sin^2 b\le\cosh^2 a\)
+and \(\log\cosh a\le a^2/2\), the log of the numerator product in
+\eqref{eq:radial} is bounded by
+\(\sigma^2\sum_Uu^2/8<3m/250\).
+Let \(\xi=\theta/(2\pi),\ H=m\xi\) and \(f(y)=-\log|\sin(\pi y)|\),
+with \(f=+\infty\) at integers. Then \(1/2\le H\le m/40\).
+The negative logarithm of the denominator product is at most
+\[
+ S=\sum_{v=1}^m\min\{f(v\xi),\log(10m/v)\}.
+\]
+This uses \(\sinh(v/(10m))\ge v/(10m)\) and the nonnegativity
+of the upper bounds, allowing the extension from \(V\).
+
+We claim
+\begin{equation}\label{eq:layer}
+ S\le \frac1{\xi}\int_0^H f(y)\dd y+(H+1/2)\log(10\ee).
+\end{equation}
+For each level \(t>0\), the set \(f>t\) consists of intervals
+of radius less than \(1/2\) about the integers.
+Count the grid points \(v\xi\) in each interval cut to \([0,H]\).
+The count in the first interval is at most its length divided
+by \(\xi\), since \(v\ge1\). Each interval about \(n\ge1\)
+costs at most one extra point. Its grid points have
+\(v\xi>n-1/2\), so the truncated summands there cannot exceed
+\(\log(10H/(n-1/2))\).
+Integrating the counts in \(t\), we bound the excess over the
+integral term by
+\[
+ \sum_{n=1}^{K}\log\frac{10H}{n-1/2}
+ \le K\log\frac{10\ee H}{K}
+ \le(H+1/2)\log(10\ee),\qquad K=\lfloor H+1/2\rfloor .
+\]
+For the first inequality use concavity,
+\(\log(n-1/2)\ge\int_{n-1}^n\log y\dd y\).
+For the second, the function \(v\log(10\ee H/v)\) increases
+up to \(10H\ge H+1/2\). This proves \eqref{eq:layer}.
+
+The integral of \(f-\log2\) over each half-period with endpoints
+in \(\tfrac12\Z\) is zero by symmetry and the double-angle formula.
+Its integral from zero to \(H\) is nonpositive for \(1/2\le H\le1\),
+and its global maximum occurs at \(H=1/6\) modulo 1.
+Since \(2\sin(\pi y)\ge6y\) on \([0,1/6]\), this maximum is at most
+\(\int_0^{1/6}-\log(6y)\dd y=1/6\).
+For \(H\le2\) the average of \(f\) is thus at most \(\log2+1/6\),
+and for \(H\ge2\) at most \(\log2+1/12\).
+Using \(\log2<0.694,\ \log(10\ee)<3.31\), we get
+\[
+ \frac{S}{m}\le
+ \max\left\{0.694+\frac16+\frac{5(3.31)}{360},
+  \ 0.694+\frac1{12}+\left(\frac1{40}+\frac1{360}\right)3.31\right\}
+ =\frac{32639}{36000}.
+\]
+The decay rate in \eqref{eq:radial} is at least
+\(21/20-3/250-32639/36000=4729/36000>13/100\).
+
+\subsection{The outer arc}
+Now let \(\pi/20\le\theta\le\pi\).
+Set \(\beta=3/5,\ \sigma=\beta/m,\ z=\ee^{-\sigma+\ii\theta}\).
+The analytic logarithm vanishing at zero has the Lambert expansion
+used in \cite[\S3.3]{qin},
+\begin{equation}\label{eq:Lambert}
+ \log T(z)=\sum_{\ell\ge1}
+ \frac{Q(z^{s\ell},z^{m\ell})}{\ell(z^{-\ell}-1)},
+ \qquad Q(A,B)=1-A-B-AB+A^2+B^2 .
+\end{equation}
+Expanding \(\log(1-z^i)\) in each factorial and summing the
+geometric series gives this absolutely convergent identity.
+For \(|A|\le1,\ |B|=r\le11/20\) we have
+\begin{equation}\label{eq:kernel}
+ |Q(A,B)|\le3+5r^2/4 .
+\end{equation}
+By the maximum modulus principle it suffices to take \(|A|=1\).
+With \(t=|1+A|\), we have \(|1-A+A^2|=|t^2-3|\).
+For \(t^2\le3\) bound \(tr-t^2\le r^2/4\).
+Otherwise use \(1+2r+r^2<3\).
+Here \(r=\ee^{-3\ell/5}<(11/20)^\ell\).
+
+Choose a nearest reduced fraction \(a/k\) to \(\theta/(2\pi)\)
+among fractions of denominator at most 20 in \([0,1]\).
+At \(1/40\) choose \(1/20\). Then \(2\le k\le20\).
+In \eqref{eq:Lambert} the terms with \(k\mid\ell\) sum to
+\(k^{-1}\log T(z^k)\). By coefficient nonnegativity their real
+part is bounded by \(k^{-1}\log T(\ee^{-k\sigma})\).
+We can bound \(T(\ee^{-k\sigma})\) by \(T(1)\), or use
+\[
+ \log\left(\frac{\ee^{Dk\sigma/2}T(\ee^{-k\sigma})}{T(1)}\right)
+ \le\frac{k^2\sigma^2}{24}\sum_U u^2\le k^2\beta^2m/10 .
+\]
+For this last inequality, use \eqref{eq:UV} and
+\(1\le\sinh t/t\le\ee^{t^2/6}\), which follows by the power series.
+Thus the log of the normalizing factor in \eqref{eq:radial}
+plus the real part of the multiple terms, divided by \(m\), is at most
+\begin{equation}\label{eq:multiples}
+ -\frac{21}{20}(1-1/k)+\min\{9k/250,3/10\}
+\end{equation}
+by \eqref{eq:mass} and \(D\le m^2\).
+
+For \(1\le\ell\le20,\ k\nmid\ell\), let
+\(r_\ell=\min_{n\in\Z}|a\ell-nk|\).
+If \(n\) is nearest to \(\ell\theta/(2\pi)\), then
+\(n/\ell\) is an admissible competitor after reduction.
+The triangle inequality gives
+\(\operatorname{dist}(\ell\theta,2\pi\Z)\ge\pi|a\ell-nk|/k
+ \ge\pi r_\ell/k\).
+Hence
+\[
+ |z^{-\ell}-1|\ge2|\sin(\ell\theta/2)|
+ \ge 2\sqrt2\, r_\ell/k
+\]
+by concavity of sine on \([0,\pi/4]\).
+Coprimality implies that the sorted \(r_\ell\) for \(1\le\ell<k\)
+are \(\lceil\ell/2\rceil\). Rearrangement on this first block
+and the bound \(1/(\ell r_\ell)\le1/k\) after it give
+\[
+ \sum_{\substack{\ell\le20\\k\nmid\ell}}\frac1{\ell r_\ell}
+ \le\sum_{\ell=1}^{20}\frac1{\ell\lceil\ell/2\rceil}+\frac{20-k}k
+ <\frac{53}{25}+\frac{20-k}k .
+\]
+The correction in \eqref{eq:kernel} contributes at most
+\((5/4)\sum_{\ell\ge1}(11/20)^{2\ell}=605/1116<11/20\)
+to the corresponding weighted sum. Using
+\(1/(2\sqrt2)<71/200,\ m\ge180\), the absolute sum of
+these nonmultiple terms divided by \(m\) is bounded by
+\begin{equation}\label{eq:near}
+ \frac{71k}{36000}
+ \left(3\left(\frac{53}{25}+\frac{20-k}k\right)+\frac{11}{20}\right)
+ =\frac{71}{36000}\left(\frac{391k}{100}+60\right).
+\end{equation}
+
+For \(\ell>20\) we have \(|Q|<301/100\) and
+\(|z^{-\ell}-1|\ge\beta\ell/m\). The remaining nonmultiple terms
+divided by \(m\) therefore have absolute sum at most
+\[
+ \frac{301}{60}\left(\frac1{20}-
+ \frac1{k^2(\lfloor20/k\rfloor+1)}\right)
+ <C_*(k)=
+ \begin{cases}0.137,&k=2,\\0.2446,&3\le k\le20.\end{cases}
+\]
+Indeed \(\sum_{\ell>20}\ell^{-2}\le1/20\), and the omitted multiples
+contribute at least \(1/[k^2(\lfloor20/k\rfloor+1)]\)
+to this sum. Use \(k^2(\lfloor20/k\rfloor+1)\le800\).
+
+Subtract \eqref{eq:near} and \(C_*(k)\) from the negative of
+\eqref{eq:multiples}. The resulting lower bound for the decay rate
+is concave on \([3,8]\) and \([9,20]\), since the minimum in
+\eqref{eq:multiples} uses a fixed branch on each. At
+\(k=2,3,8,9,20\) its values are, respectively,
+\[
+ \frac{328039}{1800000},\quad
+ \frac{82373}{400000},\quad
+ \frac{185513}{900000},\quad
+ \frac{80399}{400000},\quad
+ \frac{32461}{180000}.
+\]
+All exceed \(9/50\), proving \eqref{eq:arcs}.
+
+\section{Weighted errors in the Gaussian approximations}\label{app:norms}
+Let \(R_0=R\) on \([0,\pi M/m]\) and zero thereafter.
+Write \(X=\sqrt{m/3}\).
+For even \(j\ge0\), the normalized moments
+\[
+ I^{-1}\int_0^\infty x^j\ee^{-x^2/2}\dd x=(j-1)!!
+\]
+follow by integration by parts, with \((-1)!!=1\).
+For the weight \(\ee^{-x^2/4}\) the moments become
+\(2^{(j+1)/2}(j-1)!!\).
+
+\subsection{The central integral}
+By \eqref{eq:remainder}, for \(0\le x\le X\),
+\begin{align}
+ \ee^{x^2/2}|R_0-R_1|&\le p^2/2+3h x^6/(2m),\label{eq:err1}\\
+ \ee^{x^2/2}|R_0-R_2|&\le p^3/6+p\omega+\omega^2/2+h x^8/m^2.\label{eq:err2}
+\end{align}
+Removing the remainder in the exponent costs at most its magnitude.
+For \eqref{eq:err2} expand \(\ee^{-\omega}\) to first order
+and use \(\omega(1-\ee^{-p})\le p\omega\) and the second-order Taylor
+formula for \(\ee^{-p}\) with absolute error at most \(p^3/6\).
+
+Integrating these bounds with the respective weights yields the
+following upper bounds on the portions of the norms through \(X\).
+For \(m\ge180\), the portion of \(\norm{R_0-R_1}{2}\) is at most
+\[
+ \frac{945}{2}h^2+\frac{315}{2m}h<\frac{21}{16}h.
+\]
+For \(m\ge270\), the corresponding bounds for
+\(\norm{R_0-R_1}{4}\) and \(\norm{R_0-R_2}{2}\) are
+\begin{align*}
+ &\frac{10395}{2}h^2+\frac{3\cdot945}{2m}h<9h,\\
+ &\frac{135135}{6}h^3+10395h\kappa+
+ \frac{135135}{2}\kappa^2+\frac{945h}{m^2}<\frac{1.9}{m^2}.
+\end{align*}
+These use \(h<1/(6m)\) and \(\kappa\le5h/(6m)\).
+
+\subsection{Gaussian tails}
+Since \(0\le R_0\ee^{x^2/2}\le1\), the errors after multiplying
+by \(\ee^{x^2/2}\) are bounded by \(1+p\) for the first
+approximation and \(1+p+\omega+p^2/2\) for the second.
+For \(x\ge X\) take out one factor
+\(\ee^{-x^2/4}\le\ee^{-m/12}\). Integrating the other over the
+full half-line with the indicated polynomials gives
+\[
+\renewcommand{\arraystretch}{1.13}\begin{array}{ccc}
+ \text{norm}&\text{range}&\text{tail bound}\\ \midrule
+ \norm{R_0-R_1}{2} & m\ge180 &4\ee^{-m/12}\\
+ \norm{R_0-R_1}{4} & m\ge270 &20\ee^{-m/12}\\
+ \norm{R_0-R_2}{2} & m\ge270 &4\ee^{-m/12}
+\end{array}
+\]
+by the moments above. For example, the first multiplier is at most
+\(2^{3/2}+15h\,2^{7/2}<4\).
+Also \(4\ee^{-m/12}<h/100\) for \(m\ge180\), since
+\(m\ee^{-m/12}\) decreases there, \(\ee^{15}>20^5\), and
+\(h\ge1/(20m)\).
+
+\subsection{The other lobes}
+By \eqref{eq:arcs} and \(|\sinc|\le1\),
+\[
+ \norm{R-R_0}{j}\le
+ C_j=\frac{M^{j+1}}{I(j+1)}
+ \left[(\pi/20)^{j+1}\ee^{-13m/100}+
+        \pi^{j+1}\ee^{-9m/50}\right].
+\]
+For \(m\ge180\), \(C_2<h\).
+Indeed \(M^3/I<3m^{9/2}/40\),
+\((\pi/20)^3/3<1/750,\ \pi^3/3<11\).
+The bound for \(20m C_2\) decreases for \(m\ge180\).
+Using \(180^{9/2}<15\cdot10^9,\ \ee^3>20,\ \ee^{1.2}>3\)
+gives
+\[
+ 20m C_2<
+ 3600\cdot\frac3{40}\cdot15\cdot10^9
+ \left(\frac1{750\cdot9\cdot20^7}+\frac{11}{9\cdot20^{10}}\right)
+ =\frac{975}{1024}.
+\]
+The three bounds for \(\norm{R-R_1}{2}\) now add to less than
+\((21/16+1/100+1)h<5h/2\).
+
+For \(m\ge270\), use \(M<m^{3/2}/\sqrt5\) to obtain
+\begin{equation}\label{eq:smalltails}
+ 20m(C_4+20\ee^{-m/12})<9.18,\qquad
+ m^2(C_2+4\ee^{-m/12})<0.00045.
+\end{equation}
+After this substitution the two angular terms are constant multiples
+of \(m^a\ee^{-cm}\) with \(a\le17/2,\ c\ge13/100\).
+Both decrease from \(m=270\) onward, as do the Gaussian terms.
+At 270, bound \(270^{3/2}/\sqrt5<2000,\ I>6/5,\ \pi<22/7\) and use
+\[
+ \ee^{35.1}>20^{11}\cdot8,\qquad
+ \ee^{48.6}>20^{16}\cdot9/5,\qquad
+ \ee^{22.5}>20^7\cdot4 .
+\]
+This gives \eqref{eq:smalltails} by rational arithmetic.
+In the fourth moment the tail is thus less than \(10h\), and
+in the second it is less than \(0.001/m^2\).
+Finally \(\norm{R}{4}\le3+C_4<4\).
+Combining the three ranges proves Lemma~\ref{lem:norms}.
+\hfill\(\square\)
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+
+\bibitem{bs}
+S.~C. Billey and J.~P. Swanson,
+\emph{Cyclotomic generating functions}.
+\href{https://arxiv.org/pdf/2305.07620v3}{arXiv:2305.07620v3}.
+
+\bibitem{choi}
+D. Choi,
+\href{https://koreascience.kr/article/JAKO199511920529789.pdf}{\emph{Criterion of discrete unimodal mixtures}}.
+Korean J. Appl. Statist. \textbf{8} (1995), no.~1, 159--167.
+
+\bibitem{davis}
+\href{https://itsdavis.com/}{C. Davis} and GPT-6.2 Astra (collection curators),
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/6fc7b596e9ea06cc94b8a5b98a78d5a5e3253f07/research/bressoud-goulden/triangle.md}{\emph{Unimodality for every directed triangle, with arbitrary multiplicities}},
+section \emph{A uniform shift bound}. In
+\href{https://itsdavis.com/solved-conjectures/}{Solved conjectures in combinatorics and number theory},
+revision \texttt{6fc7b59}.
+
+\bibitem{dosla}
+\v{S}. Do\v{s}l\'a,
+\href{https://dml.cz/bitstream/handle/10338.dmlcz/140075/Kybernetika_45-2009-2_6.pdf}{\emph{Conditions for bimodality and multimodality of a mixture of two unimodal densities}}.
+Kybernetika \textbf{45} (2009), 279--292.
+
+\bibitem{eriksson}
+L. Eriksson,
+\emph{\(q\)-Super Catalan polynomials: optimal strict-unimodality threshold,
+complete log-concavity dichotomy, exact cumulants, and signed \(q=-1\) identity}.
+\href{https://github.com/lluiseriksson/frontier-knowledge-hub/blob/8922bd4ee210b51d029e22c23532199e44dc65fb/contributions/2026-12-01_q-super-catalan-strict-unimodality-log-concavity-and-exact-moments/NOTE.md}{Research note, revision \texttt{8922bd4}}.
+
+\bibitem{handelman}
+D. Handelman,
+\emph{Log concavity of \((1+x)^m(1+x^k)\)}.
+\href{https://arxiv.org/pdf/1102.2961v2}{arXiv:1102.2961v2}.
+
+\bibitem{hz}
+H.-K. Hwang and V. Zacharovas,
+\emph{Limit laws of the coefficients of polynomials with only unit roots}.
+\href{https://arxiv.org/pdf/1301.2021v1}{arXiv:1301.2021v1}.
+
+\bibitem{kakiuchi}
+I. Kakiuchi,
+\href{https://da.lib.kobe-u.ac.jp/da/kernel/E0001611/E0001611.pdf}{\emph{Unimodality conditions of the distribution of a mixture of two distributions}}.
+Math. Sem. Notes Kobe Univ. \textbf{9} (1981), 315--325.
+
+\bibitem{kem}
+J.~H.~B. Kemperman,
+\href{https://doi.org/10.1214/aos/1176348389}{\emph{Mixtures with a limited number of modal intervals}}.
+Ann. Statist. \textbf{19} (1991), 2120--2144.
+
+\bibitem{factorial}
+\texttt{mz309328410-hash},
+\emph{Growing delays and the smoothing width of the \(q\)-factorial}.
+\href{https://github.com/mz309328410-hash/o-/blob/987216e0174014a38192a56060116f100b6c8bf5/bounded-delay-plucking/growing-delays.md}{Research note, revision \texttt{987216e}}.
+
+\bibitem{pin}
+I. Pinelis,
+\href{https://doi.org/10.7153/mia-19-29}{\emph{Unimodality of certain parametric integrals}}.
+Math. Inequal. Appl. \textbf{19} (2016), 381--384.
+
+\bibitem{pinmo}
+I. Pinelis,
+\href{https://mathoverflow.net/questions/301753/maximum-number-of-modes-of-v-uz-where-z-standard-normal-and-u-le-a}{Answer to \emph{Maximum number of modes of \(V=U+Z\) where \(Z\)
+standard normal and \(|U|\le a\)}}.
+MathOverflow, question 301753 (2018).
+
+\bibitem{proveit}
+\href{https://raw.githubusercontent.com/VladimirReshetnikov/ProveIt/8374aaa798efabe19f469d7b42dff648db365012/docs/reports/log-concavity-and-unimodality/q-integer-product-unimodality/report.pdf}{\emph{A counterexample, exact spacing criteria, and a sharp smoothing threshold for products of \(q\)-integers}}.
+Research note prepared with ChatGPT, ProveIt repository, revision \texttt{8374aaa}.
+
+\bibitem{qin}
+C. Qin,
+\emph{Unimodality of the \(q\)-super Catalan polynomials}.
+\href{https://arxiv.org/pdf/2611.38062v1}{arXiv:2611.38062v1}.
+
+\bibitem{ray}
+S. Ray and B.~G. Lindsay,
+\href{https://arxiv.org/pdf/math/0602238v1}{\emph{The topography of multivariate normal mixtures}}.
+Ann. Statist. \textbf{33} (2005), 2042--2065.
+
+\bibitem{shmalo}
+Y. Shmalo,
+\emph{The sharp diameter threshold for unimodality of free Brownian motion}.
+\href{https://zenodo.org/records/23329734/files/free-brownian-unimodality-sharp-constant.pdf}{Zenodo, record 23329734}.
+
+\bibitem{smara}
+Y. Smara,
+\emph{Unimodality of \((1+q^n)\) times a Gaussian binomial coefficient:
+a proof of the Jin--Nebel conjecture}.
+\href{https://zenodo.org/records/24805344/files/note.pdf}{Zenodo, record 24805344}.
+
+\bibitem{wz}
+S.~O. Warnaar and W. Zudilin,
+\emph{A \(q\)-rious positivity}.
+\href{https://arxiv.org/pdf/1003.1999}{arXiv:1003.1999}.
+
+\bibitem{xie}
+W. Xie,
+\emph{Modes of location mixtures with strongly log-concave kernels}.
+\href{https://zenodo.org/records/25310834/files/240.1.1.2_Modes_of_Location_Mixtures_v02.pdf}{Zenodo, record 25310834}.
+
+\end{thebibliography}
+\end{document}

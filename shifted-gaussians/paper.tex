@@ -1,0 +1,1135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[left=25mm,right=25mm,top=24mm,bottom=24mm,headheight=23pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{xcolor,microtype,fancyhdr}
+\definecolor{ink}{RGB}{21,49,73}
+\definecolor{accent}{RGB}{0,98,94}
+\definecolor{muted}{RGB}{72,92,109}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  bookmarksnumbered=true,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={Two central comparisons for unimodality of shifted Gaussian sums},
+  pdfsubject={Reciprocal unimodal multipliers and coefficient differences},
+  pdfauthor={},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\linespread{1.045}
+\setlength\parindent{1.15em}
+\setlength\parskip{2pt plus .5pt}
+\setlength\emergencystretch{1.2em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-9pt}{7pt}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{muted}Shifted Gaussian sums}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{muted}\leaders\hrule height .35pt\hfill}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\newcounter{claim}
+\newcommand{\claim}[3]{\par\medskip\refstepcounter{claim}\label{#2}%
+  \noindent{\bfseries\color{ink}#1 \theclaim\ \textnormal{\textit{(#3)}}.}\enspace}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\finish}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\gq}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{q}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\step}{\Delta}
+\newcommand{\tagline}[1]{\noindent{\sffamily\small\bfseries\color{accent}#1}\par\nobreak}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{9pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt}
+
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}ENUMERATIVE COMBINATORICS\hfill 27 December 2026}
+\par\smallskip\hrule\medskip
+\noindent{\LARGE\bfseries\color{ink}Two central comparisons for unimodality\\[3pt]
+of shifted Gaussian sums\par}
+\medskip
+\noindent\textbf{Abstract.}
+Add a Gaussian polynomial to its translate and multiply by any nonzero
+reciprocal unimodal polynomial with nonnegative real coefficients.
+For shifts from one to the longer side plus one, two adjacent comparisons
+at the lower midpoint decide unimodality. On the lower half, the offsets
+of the decreases, if any, form a progression of step two starting at zero
+or one. Their sizes weakly decrease outwards. In four rows we classify
+the decreases for every even shift and determine which survive multiplication
+by an interval of odd length. We use Smara's estimates, difference formulas
+of Krattenthaler, Kronholm and Marsh, interval products as in Cheng et al.\
+and Pak, Panova and Swanson, and comparisons in the \texttt{solved-conjectures}
+project and in Caleshu's research notes. Two-row interval products follow
+from results of Connelly et al., Schubr and the ProveIt report. For five
+or more rows we tabulate the nonpositive steps before multiplication from
+degree two to the lower midpoint. The project's equal-multiplicity verifier
+already evaluates 85 of the 93 decreases and 28 of the 31 equalities.
+
+\section{The two comparisons}\label{sec:statement}
+Throughout, \(1\le h\le w\) and \(1\le d\le w+1\) are integers. Write
+\[
+ G=G(h,w)=\gq{h+w}{h}=\prod_{\ell=1}^h\frac{1-q^{w+\ell}}{1-q^\ell},
+ \quad P=(1+q^d)G,\quad D=hw,\quad K=\floor{(D+d)/2}.
+\]
+We also use \(G\) for nonnegative sides in either order.
+For any polynomial \(A\), set \(A_j=[q^j]A\), extended by zero, and
+\(\step A_j=A_j-A_{j-1}\). A \emph{drop} is a step \(\step A_j<0\)
+with \(1\le j\le\floor{\deg A/2}\). Its size is \(-\step A_j\).
+Reciprocity means \(A_j=A_{\deg A-j}\). For such a polynomial the absence
+of drops is equivalent to weak unimodality.
+
+\claim{Theorem}{thm:main}{arbitrary multipliers}
+Let \(Q\ne0\) be reciprocal and unimodal with nonnegative real coefficients.
+Put \(R=PQ\) and \(H=\floor{\deg R/2}\). Then
+\begin{equation}\label{eq:test}
+ R\text{ is unimodal}\quad\Longleftrightarrow\quad R_H\ge R_{H-1}\ge R_{H-2}.
+\end{equation}
+If there are drops, \(D,d,\deg Q\) are all even. Their offsets \(z=H-j\) form
+\[
+ \{\epsilon,\epsilon+2,\ldots,\epsilon+2(k-1)\},\qquad
+ \epsilon\in\{0,1\},\qquad k\ge1,
+\]
+and their sizes are weakly decreasing in \(z\). At \(h=2\) all offsets are
+less than \(d/2\), with no uniform bound on \(k\). At \(h=4\) the possible
+nonempty sets are \(\{0\},\{1\},\{0,2\},\{1,3\}\). Only \(\{0\}\) is possible
+at \(h=3\) or \(5\le h\le8\). There are no drops at \(h=1\) or \(h\ge9\).
+
+\lead{Both comparisons matter}
+Keep \((h,w,d)=(4,27,28)\) fixed and take \(Q=1+(1+t)q+q^2\)
+with \(t\ge0\). At \(K=68\), the steps \((\step P_{K-u})_{u=0}^4\)
+are \((6,-3,9,-1,12)\). Hence at \(H=69\),
+\[
+ (\step R_{H-z})_{z=0}^3=(6t-3,\ 12-3t,\ 5+9t,\ 20-t).
+\]
+Each end of the unimodality range depends on a different comparison.
+\begin{center}
+\setlength\tabcolsep{10pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Parameter \(t\)&\([0,1/2)\)&\([1/2,4]\)&\((4,20]\)&\((20,\infty)\)\\
+\midrule
+Drop offsets&\(\{0\}\)&none&\(\{1\}\)&\(\{1,3\}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Prior results and scope}\label{sec:prior}
+The coefficients of \(G\) count partitions in an \(h\) by \(w\) rectangle
+by size. Adding the translate preserves reciprocity but can introduce drops.
+Multiplication can remove a drop or move it to another rank.
+
+\lead{Where the shifts occur}
+For \(m\ge n\ge1\), Jin and Nebel \cite[\S7]{jin} consider \((1+q^n)\gq{m}{n-1}\), multiplied by an interval of positive
+even length for even \(n\). The case \(n=1\) gives \(1+q\).
+For \(n\ge2\), ordering \(n-1,m-n+1\)
+gives \(h,w\) and makes \(n\) either \(h+1\) or \(w+1\).
+Smara \cite[Theorems 1.2--1.3 and Proposition 2.4]{smara} proved the
+conjecture. At those shifts his rectangle theorem includes the factor
+\(1+q\) when \(D,d\) are even. His analytic estimates already give strict
+inequalities for \(P\) itself at every shift in the ranges used in
+Section~\ref{sec:large}. In a different setting, work on tournament
+major indices in the \texttt{solved-conjectures} notes \cite{triangle,common}
+and Caleshu's repository \cite{directed,threefour,five,equal} uses the
+same sums. Centered differences also give exact cases (Section~\ref{sec:diffs}).
+
+\lead{Two and three rows}
+In \cite[lines 81--110]{directed}, take \(a\in\{3,4\}\), \(a\le b<c\).
+With \(h=a-1,\ w=b+c,\ d=c-b\), an intermediate factor is \(q^bP\).
+The two-row alternating differences and the possible three-row central
+unit drop with a compensating rise are treated for \(d\equiv w\pmod2\)
+and \(d\le w-2(h+1)\). At height three the residue test
+\eqref{eq:three} follows there by substituting \(w+b=(3w-d)/2\).
+The remaining even boundary cases use the same elementary bounds.
+The note \cite{threefour} also treats the relevant multiples of four.
+For \(h=2,\ w=4k-1,\ d=4k\), the central unit drop appears
+in \cite[lines 26--33]{fixed} after a monomial shift.
+
+\lead{Larger widths}
+For \(h=4\), Smara \cite[Proposition 3.1, pp.~5--6]{smara}
+gives the parity-adjusted result for every shift from \(w=134\).
+The bound \((134-w)/24\) per summand on p.~6 yields strict comparisons
+of the relevant interval multiplicities from \(w=135\). Even shifts
+there retain the extra factor \(1+q\).
+
+At heights \(5,6,7,8\) the cycle-index estimates in
+\cite[lines 17--55]{equal} already give strict steps past \(\floor{D/2}\)
+through \(K\) for \(d\le w\) once \(w+1\) reaches \(247,204,169,235\),
+respectively. Their pairing uses \(d/(w+1)\le1\), allowing \(d=w+1\)
+as well. The size-six drop for \((6,14,14)\) is explicit there.
+
+\lead{Other subfamilies}
+Write \([s]=1+q+\cdots+q^{s-1}\) for \(s\ge1\).
+For \(w=3h+3\) and \(d=h+1\), Reiner and Stanton
+\cite[Theorem 1]{reiner} imply unimodality, since with \(N=4h+3\)
+\[
+ \gq{N}{h+1}-\gq{N}{h}
+ =q^{h+1}\frac{[2h+2]}{[h+1]}G=q^{h+1}P .
+\]
+For fixed \(h\ge5\) and \(d=w+1\), Jiang \cite[Theorem 6.1]{jiang}
+implies eventual unimodality and strict growth from exponent \(w+2\)
+to \(K\). Indeed the numerator lengths are \(2w+2,w+2,\ldots,w+h\)
+over denominator lengths \(1,\ldots,h\). With scale \(w\) his balance
+and multiplicity conditions reduce to \(4<h+1\) and
+\(\floor{h/2}\le h-3\). Polynomiality follows from \(P\).
+
+\lead{Central tests}
+For \((1+x)^m(1+x^k)\), Handelman \cite[Theorem 1(b),(d)]{handelman}
+states the unimodality threshold \(m\ge k^2-3\) for \(m,k\ge2\).
+Part (c) uses one central comparison. An internal gap matters here.
+At \(m=2,k=6\) the comparison reads \(0=0\), yet the coefficients are
+\(1,2,1,0,0,0,1,2,1\). The ProveIt report \cite[Theorem 7.1]{proveit}
+proves the threshold for \(m\ge0,\ k\ge2\).
+
+\lead{Interval comparisons}
+The notes in \cite{nine,ten} compare differences for individual
+intervals and then combine them with nonnegative weights to prove
+that certain tournament polynomials remain unimodal. Here \(P\) can already have drops.
+We compare offsets two apart to locate the drops that remain and order
+their sizes. The four-row argument also needs sums of three consecutive steps.
+\newpage
+\section{What an interval preserves}\label{sec:intervals}
+For integers \(L\ge1\) let \([L]_{q^s}=\sum_{i=0}^{L-1}q^{si}\), with
+\([L]=[L]_q\) and \([0]_{q^s}=0\). For \(Q\) as in Theorem~\ref{thm:main}
+of degree \(N\), the interval expansion \cite[Theorem 3.1]{sun} is
+\begin{equation}\label{eq:decomp}
+ Q=\sum_{i=0}^{\floor{N/2}}(\step Q_i)\,q^i[N-2i+1].
+\end{equation}
+The coefficients telescope. The intervals have nonnegative weights and
+a common center. Products of two intervals are triangular or trapezoidal,
+so reciprocal unimodal polynomials with nonnegative coefficients are
+closed under multiplication \cite[Proposition 1.5]{cheng},
+\cite[Lemmas 2.1--2.2]{smara}. Thus only a \(P\) with drops needs analysis.
+The uniform shift bound in \cite{triangle} already settles \(h\ge9\).
+
+For \(L\ge d\), use \([L](1+q^d)=[L+d]+q^d[L-d]\).
+At \((m,s)=(w+1,h),(h+1,w)\) use
+\([s](1+q^m)G(m-1,s)=[2m]G(m,s-1)\) from \cite[line 39]{fixed}.
+
+\claim{Lemma}{lem:signs}{differences before multiplication}
+A drop of \(P\) requires \(D,d\) even and \(2\le h\le8\). When \(D,d\)
+are even put \(a_u=\step P_{K-u}\) for \(u\ge0\), so \(a_K=1\)
+and \(a_u=0\) for \(u>K\).
+\begin{itemize}\setlength\itemsep{1pt}\setlength\parskip{0pt}
+ \item All adjacent pairs of the \(a_u\) have nonnegative sum.
+ For \(h\ge3\) this also holds for adjacent triples.
+ \item At \(h=2\), put \(b=d/2\). Then \(a_u=(-1)^{w-b-u}\) for \(0\le u<b\).
+ Any consecutive sum ending at an index at least \(b\) is nonnegative.
+ \item At \(h=4\), put \(m=d/2-1\). If \(a_u<0\), then
+ \(u\le\min(3,m)\) and \(u\equiv m\pmod2\). Moreover
+ \(a_{u+2}\ge a_u\) for \(0\le u\le m-2\), and \(a_3<0\) requires \(m\ge5\).
+ \item For \(h=3\) or \(h\ge5\), only \(a_0\) can be negative.
+\end{itemize}
+Sections \ref{sec:small}--\ref{sec:certificate} prove the lemma and give the
+exact signs needed to identify the drops. We first deduce the multiplier results.
+
+\claim{Corollary}{cor:interval}{intervals}
+For \(L=1\) use the ordinary classification below. For \(L\ge2\),
+\([L]P\) is unimodal except possibly when \(d=2b\), \(L=2r+1\) and
+\(h=2\) or \(4\). In these cases the following rules are exact.
+At \(h=2\) there is a unit drop at \(K+r-z\) for each
+\(0\le z<b-r\) with \(w-b-r-z\) odd, and nowhere else.
+At \(h=4\) only the center \(K+r\) can have a drop. It occurs precisely
+when \(P\) drops at \(K-r\), with the same size.
+
+\lead{Sharp length}
+For all \(h\ge3\), every \(L\ge8\) works. For \((h,w,d)=(4,27,28)\)
+and \(L=7\) the coefficients at \(70,71\) are \(7379,7378\).
+In two rows failure is equivalent to odd \(L\), even \(d\), and either
+\(d\ge L+3\) or \(d=L+1\) with \(w\) even.
+
+\lead{Products of ordinary intervals}
+In two rows one may use Connelly et al.\ \cite[Lemma 4.4 and Proposition 4.5]{connelly}
+for one interval, with the residue formula in \cite[(3)]{schubr} or
+\cite[Lemma 4.1]{proveit}. Schubr \cite[Theorem 1.1]{schubr} and the ProveIt
+report \cite[Theorem 5.1]{proveit} allow any number of ordinary factors.
+Section~\ref{sec:products} derives this case and explains the difficulty with mixtures.
+
+\lead{Four rows at shift two}
+In Stucky \cite[(1) and Theorem 1.2]{stucky}, take
+\(k=w,\ a=w+2,\ b=w+3\). The last two integers are coprime, and
+\[
+ C(w,2,3;q)=\frac{[w+4]!}{[w]![2]![3]!}=(1+q^2)G(4,w),
+ \qquad [s]!=\prod_{i=1}^{s}[i].
+\]
+Thus each parity is unimodal, also clear from \([2](1+q^2)=[4]\).
+For the drop see Section~\ref{sec:four}.
+
+\newpage
+\section{Proof of the multiplier results}\label{sec:proof}
+Assume Lemma~\ref{lem:signs}. We can take \(P\) to have a drop, so that
+\(\deg P=2K\). At \(j=K+s\) in the lower half of \([L]P\), reflection gives
+\begin{equation}\label{eq:window}
+ \step([L]P)_{K+s}=P_{K+s}-P_{K+s-L}
+ =\sum_{u=|s|}^{L-s-1}a_u .
+\end{equation}
+If \(L\) is even this sum has even length, so pairs suffice. If \(L=2r+1\),
+put \(s=r-z\). The sum has length \(2\min(r,z)+1\). At \(h\ge3\) every sum of length
+at least two is nonnegative, since its length is a sum of twos and threes. For \(r\ge1\)
+only \(z=0\) can then give a drop, with difference \(a_r\).
+At \(h=2\) the last index is \(r+z\). Before \(b\) an odd sum of
+alternating signs equals its last sign, and from \(b\) on the sum is
+nonnegative. This proves Corollary~\ref{cor:interval}. In particular for \(h\ge3\),
+odd \(L\ge9\) gives \(r\ge4\), beyond every possible drop of \(P\).
+
+\lead{The two linear forms}
+For odd \(\deg Q\), \eqref{eq:decomp} uses only even lengths, so the
+summands of \(PQ\) are unimodal with a common center.
+In four rows this follows already from \cite[lines 8--33]{five}
+for odd \(d\) or \(d\le w\). For even \(d=w+1\),
+\cite[Theorem 1.3 and proof of Proposition 2.4]{smara} gives
+unimodality of every \([2r]P\), \(r\ge1\).
+Take \(\deg Q=2V\) and set \(b_r=\step Q_{V-r}\) for \(0\le r\le V\).
+By \eqref{eq:decomp} and \eqref{eq:window}, with \(H=K+V\),
+\begin{equation}\label{eq:triangle}
+ B_z:=\step R_{H-z}=\sum_{r=0}^V b_r S_{rz},
+ \qquad S_{rz}=\sum_{u=|r-z|}^{r+z}a_u\quad(z\ge0).
+\end{equation}
+For unimodal factors and \(0\le z\le H\), use \(k=H-z,\ i=K-u,\ j=V-r\)
+in Pak, Panova and Swanson \cite[Lemma 4.1, (11)]{pps}.
+See also \cite[(1.1), \(\nu=1\)]{zhou}. Linearity allows signed \(a_u\).
+The two tests use
+\[
+ B_0=\sum_{r=0}^V b_ra_r,\qquad
+ B_1=b_0a_1+\sum_{r=1}^V b_r(a_{r-1}+a_r+a_{r+1}).
+\]
+Since \([2]P\) and \(Q\) are unimodal, so is \([2]R\), giving
+\(B_0+B_1=R_H-R_{H-2}\ge0\). Thus at most one of these steps is negative.
+
+\lead{Two rows}
+For \(z\ge b\) every \(S_{rz}\) is nonnegative. For \(0\le z\le b-2\)
+we show \(S_{r,z+2}\ge S_{rz}\). When \(r\ge z+1\), the interval of summation
+gains a pair on the right and, if \(r\ge z+2\), another on the left.
+For \(r\le z\) the difference is
+\[
+ S_{r,z+2}-S_{rz}=(a_{z+r+1}+a_{z+r+2})-(a_{z-r}+a_{z-r+1}).
+\]
+The second pair cancels by alternation, including when \(r=0\).
+Thus \(B_{z+2}\ge B_z\) throughout this range.
+In each parity the drops form an initial segment with sizes weakly
+decreasing outwards. Since \(B_0+B_1\ge0\), only one can be nonempty.
+Taking \(w=d=4t\), \(t\ge1\), and \(Q=1\) gives \(t\) drops.
+
+\lead{Three or more rows}
+For \(r,z\ge1\) all \(S_{rz}\ge0\), so \(B_z<0\) at \(z>0\)
+requires \(a_z<0\). Only four rows need more work. Suppose
+\(a_{v+2}<0\), \(v=0,1\). Then \(S_{r,v+2}\ge S_{rv}\) for \(r=0\)
+by the lemma, and for \(r\ge v+1\) by adding pairs. If \(r=v=1\)
+then \(m\ge5\), so \(a_3\ge a_1\) and \(a_4\ge a_2\ge a_0\).
+Thus \(S_{1,3}-S_{1,1}=a_3+a_4-a_0-a_1\ge0\).
+The nonnegative real weights give \(B_{v+2}\ge B_v\).
+Thus a drop at offset \(2\) or \(3\) forces one at \(0\) or \(1\), respectively,
+of at least that size. Since \(B_0+B_1\ge0\), only one parity can occur.
+This proves Theorem~\ref{thm:main}, including \eqref{eq:test}.
+When \(H=1\), the second comparison is simply \(R_0\ge0\).
+For \(Q=1\) the four listed sets occur in order at
+\((w,d)=(4,2),(4,4),(6,6),(27,28)\).\finish
+
+\newpage
+\section{Reflection and the first three heights}\label{sec:small}
+Write \(D=2M+e\), \(e\in\{0,1\}\), \(n=w-e\), and
+\(c_i=\step G_{M-i}\) for \(i\ge0\).
+By classical Gaussian unimodality and reciprocity \cite[Lemma 2.3]{smara},
+\(c_i\ge0\). Up to \(M\) both contributions to \(\step P_j\) are nonnegative.
+If \(e=1\), the step at \(M+1\) is \(c_{d-1}\). On the rest of the lower
+half, Smara's reflection \cite[Lemmas 2.5--2.6]{smara} reads
+\begin{equation}\label{eq:reflect}
+ j=M+e+1+i,\quad t=d-e-1-i,\qquad \step P_j=c_t-c_i.
+\end{equation}
+The constraints \(j\le K\), \(d\le w+1\) give exactly \(0\le i<t\),
+\(i+t\le n\), with inverse \(d=1+e+i+t\). The odd-shift version at the
+original parameters appears in the earlier project note \cite{odd}.
+
+\lead{One and two rows}
+The following computations use \cite[Proposition 3.1]{smara}
+and the two-row argument of \cite[line 87]{directed}. At \(h=1\) we have
+\(P=[w+1+d]+q^d[w+1-d]\). At \(h=2\), cancellation of \(1-q\)
+in the product gives \(c_i=\ind_{2\mid w-i}\) for \(0\le i\le w\),
+as in Krattenthaler, Kronholm and Marsh \cite[Proposition 4.2]{kkm}.
+In \eqref{eq:reflect} odd \(d\) gives zero, while for \(d=2b\) the
+indices are \(i=b-1-u,\ t=b+u\) at \(j=K-u\). Hence
+\[
+ a_u=(-1)^{w-b-u}\quad(0\le u<b),\qquad a_u\ge0\quad(u\ge b).
+\]
+Every negative term is a unit drop. A negative sum ending at \(b-1\)
+must equal \(-1\) and end in \(-1\), which forces even \(w\).
+Then \(a_b=c_0+c_{2b}\ge1\), proving the assertion on longer sums.
+
+\lead{Three rows}
+The argument of \cite[lines 104--108]{directed} uses the same
+partition count as \cite[p.~6]{smara} and \cite{threefour}.
+For the three central differences see also \cite[Proposition 4.3]{kkm}.
+We include the boundary shifts. For \(0\le k\le M\),
+\[
+ \step G_k=p(k)-\max(0,\floor{(k-w+1)/2}),\qquad
+ p(k)=\floor{k/6}+1-\ind_{k\equiv1\pmod6} .
+\]
+Indeed \(p(k)\) counts solutions of \(2x+3y=k\) in nonnegative integers.
+The three numerator subtractions combine to give
+\(q^{w+1}/((1-q)(1-q^2))\), and no double subtraction contributes.
+Put \(A=M-i=w+x,\ C=M-t=w+y\) in \eqref{eq:reflect}. Then
+\(\ell=x-y>0\) and \(x+y=w+1-d\ge0\).
+Since \(-1\le6p(k)-k\le6\), we have
+\[
+ \step G_A-\step G_C\ \le\
+ \begin{cases}
+  (\ell+7)/6-x/2\le(7-x)/6<1,&y\le-2,\\
+  (\ell+7)/6-\floor{\ell/2}<1,&y\ge-1,\ \ell\ge2.
+ \end{cases}
+\]
+In the first case \(x\ge2\) and \(\ell\le2x\).
+In the second, the correction increases by at least \(\floor{\ell/2}\).
+Integrality excludes a drop in either case.
+For \(\ell=1\), necessarily \(y\ge0\). The correction stays fixed exactly
+for odd \(y\), and \(p\) rises by one exactly for \(C\equiv1,5\pmod6\).
+Together these force even \(w\), hence \(d=2i+2\), \(j=K\).
+Conversely, for even \(w,d\) this gives a unit drop at \(K\) precisely when
+\begin{equation}\label{eq:three}
+ (3w-d)/2\equiv1,5\pmod6 .
+\end{equation}
+Here \(C=M-t=(3w-d)/2\) and \(y=(w-d)/2\ge0\) is odd
+when the residue test holds. At a drop, \(d\le w\). Both neighboring shifts are odd, so
+\begin{equation}\label{eq:neighbors}
+ [2]P=(1+q^{d+1})G+q(1+q^{d-1})G
+\end{equation}
+is a sum of unimodal polynomials with a common center. Thus \(a_0+a_1\ge0\),
+enough for every pair and triple since \(a_0\) is the only possible negative.
+
+\newpage
+\section{Even shifts in four rows}\label{sec:four}
+Here \(M=2w\). The formula for \(c_i\), including \(i=w+1\), appears in
+Krattenthaler, Kronholm and Marsh \cite[Proposition 4.4, (4.9)--(4.10)]{kkm}.
+The note \cite[lines 8--30]{five} gives it through \(i=w\), the rounding
+bound and the same-parity comparison. For \(d\le w\) it gives unimodality
+for odd shifts and within each parity for even shifts. Its bound for
+\(i+t\le w\) covers odd \(d=w+1\). See also \cite{common} for steps of
+length two. A drop of size two at \(w=d=10\) appears in \cite{five}.
+The cases \((w,d)=(7,8),(12,6)\) are in \cite{sz,kuw} via Section~\ref{sec:diffs}.
+For integers \(x\ge-2\) and \(0\le i\le w+1\), put
+\begin{equation}\label{eq:B}
+ B(x)=\floor{\frac{(x+3)^2+6}{12}},\qquad
+ C_i=B\left(w-\frac{i+3(i\bmod2)}{2}\right)-B(w-i-1).
+\end{equation}
+
+\claim{Theorem}{thm:four}{four rows}
+Let \(h=4\). Odd shifts give no drops. For \(d=2m+2\)
+there is a drop if and only if \(d\ne4\) or \(w\) is even.
+For each \(0\le u\le\min(3,m)\) with \(u\equiv m\pmod2\), take a drop
+at \(K-u\) of size \(C_{m-u}-C_{m+u+1}\) if this number is positive.
+These are all the drops. Their sizes are unbounded even at \(d=2\).
+
+\lead{The partition formula}
+For \(x\ge0\), \(B(x)\) counts solutions of \(a+2b+3c=x\)
+in nonnegative integers. Both expressions start with \(1,1,2,3,4,5\)
+and satisfy \(B(x)-B(x-6)=x\) for \(x\ge6\), as is seen for the count
+by multiplying its series by \(1-q^6\). Take \(B(-1)=B(-2)=0\).
+With \(\Delta_a p(x,3)=B(x)-B(x-a)\) as in \cite[Definition 3.1]{kkm},
+their two formulas at \(N=w\) give \(c_{2r}=\Delta_{r+1}p(w-r,3)\)
+and \(c_{2r+1}=\Delta_r p(w-r-2,3)\). Thus \(c_i=C_i\). The chain minima
+in \cite[Theorem 5.15(2) and Corollary 5.16]{ossz} give the same counts.
+
+With \(V(r)=r(2w+2-3r)\) and \(A_0=2w+5\), the bound
+\(-4\le12B(x)-(x+3)^2\le3\) from squares modulo \(12\) gives
+\[
+ |12C_{2r}-V(r)-A_0|\le7,\qquad |12C_{2r+1}-V(r)|\le7.
+\]
+For odd shifts allow also \(d=w+2\) if it is odd.
+The indices \(i,t\) in \eqref{eq:reflect} then have the same parity and
+\(i+t\le w+1\). For \(r=\floor{i/2}\), \(s=\floor{t/2}\),
+\[
+ 12(C_t-C_i)\ge(s-r)(2w+2-3(s+r))-14\ge(w+1)/2-14>-12 .
+\]
+Since this is a multiple of \(12\), no drop occurs.
+
+\lead{Opposite parities}
+At \(d=2m+2\), \(j=K-u\), we have \(i=m-u,\ t=m+u+1\)
+for \(0\le u\le m\). Now \(r+s=m\). Put \(A_1=2w+2-3m\ge(w+7)/2\).
+Up to absolute error \(14\), the value of \(12a_u=12(C_t-C_i)\) is
+\begin{equation}\label{eq:mainfour}
+ \begin{cases}
+ (u+1)A_1+A_0,&m-u\text{ odd},\\
+ uA_1-A_0,&m-u\text{ even}.
+ \end{cases}
+\end{equation}
+The first expression exceeds \(14\). In the second, \(u\ge4\) gives
+\(4A_1-A_0\ge9\) as a lower bound. Even with the error, a negative
+multiple of \(12\) is impossible. This leaves exactly the stated candidates.
+
+At \(d=2\), \cite[Corollary 4.5]{kkm} gives \(C_0=p(w)\), \(C_1=0\),
+so the drop size is positive for \(w\ge4\) and unbounded.
+For even \(m\ge2\), \(w\ge5\) and \(A_0>14\), giving a drop at \(u=0\).
+For odd \(m=2r+1\), use \(B(x)-B(x-3)=\floor{x/2}+1\) to obtain
+\[
+ -a_1=C_{2r}-C_{2r+3}=\floor{\frac{w-r}{2}}-\floor{\frac{w-2r-1}{2}} .
+\]
+This is positive for \(r\ge1\). For \(r=0\) we have \(d=4\),
+only one candidate, and positivity precisely at even \(w\).
+This proves Theorem~\ref{thm:four}.\finish
+
+
+\newpage
+\section{Sums and order in four rows}\label{sec:four-sums}
+We finish the four-row part of Lemma~\ref{lem:signs}.
+
+\lead{Adjacent pairs and triples}
+For even \(d\), \eqref{eq:neighbors} applies even at \(d=w+1\)
+by the auxiliary odd shift \(w+2\) above. Hence \(a_u+a_{u+1}\ge0\)
+for all \(u\), by taking the step of \([2]P\) at \(K-u\).
+A negative triple would require both endpoints negative, so its first
+index is \(u=0\) or \(1\), with \(m=2p+u,\ p\ge1,\ w\ge4p+2u+1\).
+Set \(X=w-2p,\ Y=w-p\) and \(T(z)=B(z-1)+B(z)+B(z+1)\).
+Substitution in \eqref{eq:B} gives
+\begin{align*}
+ \sum_{\ell=0}^{2}a_{u+\ell}
+ &=\sum_{\ell=0}^2(C_{2p+2u+1+\ell}-C_{2p-\ell})\\
+ &=T(X)-T(X-2u-3)-T(Y)+T(Y-u-2)\\
+ &=\sum_{x=X-2u-1}^{X+1}F(x)-\sum_{x=Y-u}^{Y+1}F(x),
+ \quad F(x)=\floor{x/2}+1,
+\end{align*}
+since \(T(z)-T(z-1)=B(z+1)-B(z-2)=F(z+1)\).
+Using \((x+1)/2\le F(x)\le(x+2)/2\) gives lower bounds
+\[
+ \frac{w-4p-2}{2}\ge-\tfrac12\quad(u=0),\qquad
+ \frac{2w-7p-6}{2}\ge\tfrac p2\quad(u=1).
+\]
+Integrality excludes both negative triples. Thus the central step is the
+only one that can be negative after multiplication by an odd interval
+of length at least three.
+
+\lead{Comparison at distance two}
+For \(0\le u\le m-2\) take \(i=m+u+1,\ i'=m-u-2\), so \(i+i'=d-3\).
+Put \(\Phi(k)=[q^k](1-q)(1-q^2)G\).
+The derivation of Smara's bound \(\Phi(k)\le(4w-3k+70)/12\)
+for \(0\le k\le2w\) in \cite[p.~6]{smara} works at every width. Thus
+\[
+ a_{u+2}-a_u=-\Phi(2w-i)-\Phi(2w-i')
+ \ \ge\ \frac{4w-3d-131}{12}\ \ge\ \frac{w-134}{12}.
+\]
+By integrality this suffices for \(w\ge123\).
+The two arguments sum to \(4w+3-d\). For even \(d=w+1\) and \(w\ge140\)
+this pair is also covered by \cite[\texttt{phi\_pair}]{lean}.
+
+For all widths, combine the four single numerator subtractions in \(\Phi\) exactly.
+For \(0\le i\le w-2\) put \(\eta=i\bmod2\), \(x=w-(i+3\eta)/2\).
+Since \(B(x)-B(x-1)=p(x)\) and
+\(B(y)-B(y-2)=\floor{y/3}+1\), formula \eqref{eq:B} gives
+\[
+ -\Phi(2w-i)=C_{i+2}-C_i=\floor{\frac{w-i-1}{3}}+1-p(x)
+ \ \ge\ \frac w6-\frac i4+\frac{\eta}{4}-1.
+\]
+Here \(p(x)\le x/6+1\) and the floor loses at most \(2/3\).
+Both \(i,i'\) are in range and have opposite parity. Thus
+\[
+ a_{u+2}-a_u=(C_{i+2}-C_i)+(C_{i'+2}-C_{i'})
+ \ \ge\ \frac{2w-3m-9}{6}\ \ge\ \frac{w-15}{12}>-1.
+\]
+The left side is an integer, so \(a_{u+2}\ge a_u\).
+All uses of integrality concern the coefficients of \(P\) or \(G\)
+and their partition formulas. No discretization of \(Q\) is needed.
+
+Finally \(a_3<0\) requires odd \(m\ge3\). If \(m=3\), then \(w\ge7\) and
+\[
+ a_3=C_7-C_0=\floor{\frac{w-5}{2}}+1-p(w)
+ \ge\frac{w-9}{3}>-1,
+\]
+a contradiction. This proves the last boundary condition used in
+Section~\ref{sec:proof}.
+
+\newpage
+\section{Strictness from height five onwards}\label{sec:large}
+The triangle note \cite[uniform shift bound]{triangle} proves weak
+unimodality for all \(h\ge9\) and all shifts in our range. The comparisons
+in \cite[lines 49--82]{common} also imply it at \(5\le h\le8\)
+when \(D\) is even, \(w>100\) and \(d\le w\).
+We determine which steps are strictly positive, including the two
+ends of the shift range and rectangles of odd area.
+
+\claim{Theorem}{thm:large}{complete signs in at least five rows}
+For \(5\le h\le w\) and \(1\le d\le w+1\), all \(\step P_j\)
+for \(2\le j\le K\) are positive except for the 93 drops in
+Table~\ref{tab:drops} and 31 ties in Table~\ref{tab:ties}.
+Every drop has \(D,d\) even, occurs at \(j=K\) and satisfies
+\(P_K-P_{K-2}\ge3\). At \(j=1\) the step is \(\ind_{d=1}\).
+The tables include 85 drops and 28 ties already evaluated in the
+base cells of the equal-multiplicity verifier \cite{common}.
+
+Two ties reduce to individual Gaussians. The product formula gives
+\[
+ P(h,2h+2,h+1)=G(h+1,2h+1),\qquad P(h,h+1,h+1)=G(h+1,h+1),
+\]
+where \(P(h,w,d)=(1+q^d)G(h,w)\). At \(h=5\) these give the ties at
+\((w,d,j)=(12,6,33)\) and \((6,6,17)\), respectively.
+
+\lead{Analytic input}
+With his \(a=w,\ b=h\), the written proofs of Smara
+\cite[Table 1, Propositions 4.3 and 5.1, Remark 8.2]{smara} give
+\begin{equation}\label{eq:analytic}
+ \step P_j>0\qquad(M<j\le K,\ 1\le d\le w+1,\ w\ge T_h).
+\end{equation}
+The thresholds are inclusive. The estimate is for \(P\) itself.
+\begin{center}
+\small
+\setlength\tabcolsep{4.0pt}
+\begin{tabular}{@{}r*{13}{c}@{}}
+\toprule
+\(h\)&5&6&7&8&9&10&11&12&13&14&15--17&18--35&\(\ge36\)\\
+\midrule
+\(T_h\)&1394&1998&134&182&161&237&1089&756&624&490&\(24h\)&\(15h\)&\(h\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At heights 5 through 10, strict negativity of the second difference at
+the midpoint gives \(\step P_K>0\) when the band is nonempty.
+Indeed \(P_{K+1}-2P_K+P_{K-1}\) equals \(-2\step P_K\) or
+\(-\step P_K\) according as \(D+d\) is even or odd.
+The same strict curvature propagates the sign to the left.
+For \(h\ge11\) the positive integral estimate holds throughout
+\(1/2\le (D+d+1)/2-j\le d/2\), including \(j=M+1\) for odd \(D\).
+Smara's Section~7 describes weaker signs in the formalization.
+Here we use his written estimates, including the strict signs.
+
+\lead{Earlier steps}
+Let \(\mathcal F=\{(h,w):5\le h\le35,\ h\le w<T_h\}\).
+The computation in Section~\ref{sec:certificate} proves the theorem there
+and gives \(\step G_j>0\) for \(2\le j<M\), except at \((h,w,j)=(6,6,17)\).
+We extend this latter fact by induction on \(h+w\). Outside \(\mathcal F\),
+take \(i=0,\ 1\le t\le w-e\) in \eqref{eq:reflect}. By \eqref{eq:analytic},
+\(c_t>c_0\ge0\), covering \(M-w+e\le j<M\).
+It suffices to consider \(2\le j\le M-w\).
+
+For \(j\le w\), the step counts partitions with parts \(2,\ldots,h\),
+and twos and threes suffice. If \(w=h,\ j=h+1\), the numerator
+subtracts one, but \(2+(h-1)\) and \(3+(h-2)\) are distinct partitions.
+Otherwise \(j>w\) implies \(j\ge h+2\). Use
+\[
+ G(h,w)=G(h-1,w)+q^h G(h,w-1),\qquad
+ 2\le j-h\le\floor{h(w-1)/2}-w .
+\]
+The first summand has nonnegative step since \(j\le(h-1)w/2\).
+The smaller side of the second rectangle is at least five after reordering,
+as \((5,5)\in\mathcal F\). Its indicated step precedes any exceptional
+rank, so it is positive by induction.
+
+Thus \(\step P_j>0\) outside \(\mathcal F\) for \(2\le j<M\).
+At \(M\) use the positive shifted step since \(2\le M-d<M\).
+At \(1\) use \(G_0=G_1=1\).
+This reduces the proof to the exact checks in \(\mathcal F\).
+The earlier finite computation in \cite[Proposition 6.1]{smara}
+uses the two specified shifts with a parity-dependent factor.
+
+\newpage
+\section{The finite certificate}\label{sec:certificate}
+The calculation for \(\mathcal F\) uses only integers.
+We give the tests in full so that the tables can be reconstructed
+without a prior list of exceptional rectangles or shifts.
+
+\lead{Reduction from the triangle note}
+For \(1\le t\le n\) set \(p_t=\min(t-1,n-t)\). Strict positivity at
+every step in \eqref{eq:reflect} for all shifts together is equivalent to
+\begin{equation}\label{eq:cover}
+ c_t>c_{p_t}\qquad(1\le t\le n).
+\end{equation}
+In fact \(p_t\) is the largest eligible \(i\). The tests include the
+strictly increasing chain from \(c_0\) to \(c_{\lceil n/2\rceil}\)
+and \(p_t\le\lceil n/2\rceil\). Thus \(c_t>c_{p_t}\ge c_i\).
+The converse follows by taking \(i=p_t\). This is the strict version
+of \cite[equation (1)]{triangle}. At rank \(p=M-t\) the comparison
+rank there is \(\max(p+1,D-w-p)=M-p_t\). For odd \(D\) we treat
+\(j=M+1\) separately. The verifier in \cite{triangle} for \(h\ge9\) accepts ties.
+
+\lead{Reconstruction}
+For this recurrence use the product for \(G(h,w)\) at every integer
+width \(w\ge0\), with \(G(h,0)=1\). Put \(f^{(w)}=(1-q)G(h,w)\).
+Start at \(f^{(0)}=1-q\) and compute coefficients through \(hw+1\)
+in increasing order by
+\begin{equation}\label{eq:rec}
+ f^{(w)}_j=f^{(w-1)}_j-f^{(w-1)}_{j-w-h}+f^{(w)}_{j-w}.
+\end{equation}
+Prefix sums recover \(G\). For each rectangle check reciprocity,
+\(G(1)=\binom{h+w}{h}\), and nonnegative steps up to \(M\).
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\parskip{0pt}
+\item For \(2\le j\le M\) a positive Gaussian step suffices. At each zero,
+check \(f^{(w)}_{j-d}>0\) for every allowed \(d\). All 95 tests pass.
+The only zeros are at \(M-1\) in \((6,6)\), and at \(M\) in
+\[
+ (5,6),(5,10),(5,14),(6,7),(6,9),(6,11),(6,13),(7,10).
+\]
+\item If \(e=1\), check \(c_0,\ldots,c_w>0\) for \(j=M+1\).
+\item Test \eqref{eq:cover}. If any comparison fails, discard the reduction
+for this rectangle and compute \(f^{(w)}_j+f^{(w)}_{j-d}\) for
+\emph{every} shift and \emph{every} \(M<j\le K\). Record all nonpositive
+values and the coefficients \(P_{j-2},P_{j-1},P_j\).
+\end{enumerate}
+The nine Gaussian rectangles agree with Pak and Panova
+\cite[Theorem 6]{pak}. For \((6,6)\) the coefficients at \(16,17,18\)
+are \(55,55,58\), as corrected in \cite[Theorem 1.4 and footnote 1]{cheng}.
+
+\lead{Totals}
+The 14,752 rectangles give 5,925,930 shifts, 38,406,100 early
+Gaussian steps and 1,346,696 odd-area steps at \(M+1\).
+The 5,907,428 comparisons in \eqref{eq:cover} represent
+1,186,331,356 pairs, counting \(\floor{(n+1)^2/4}\) per rectangle.
+Expanding 51 rectangles requires 5,712 direct steps. The output is
+Tables~\ref{tab:drops}--\ref{tab:ties}. The smallest \(P_K-P_{K-2}\)
+at a drop is three. This proves Theorem~\ref{thm:large}
+and completes Lemma~\ref{lem:signs}, since \(a_0\) alone can be negative
+here and \(a_0+a_1\ge3\) whenever it is.\finish
+
+\noindent The command \verb|python -B check.py --verify| recomputes the
+certificate and compares every field of \texttt{results.json}.
+The additional bounded product tests are separate from the proof.
+
+\lead{Overlap with an earlier computation}
+For \(5\le h\le8\) and even \(D\), put \(v=j-M-1,\ \eta=h\bmod2\).
+The two base-cell families in \cite{common} have
+\[
+ w=2v+1+2t+\eta+(1+\eta)z,\qquad
+ 0\le v,z<\operatorname{lcm}(1,\ldots,h),\quad t=0,1.
+\]
+They compare \(c_{w-1-v}-c_v\) for \(t=0\) and \(c_{v+1}-c_v\)
+for \(t=1\), hence evaluate the shifts \(w\) and \(2v+2\), respectively.
+The program here solves for \(z\) to identify those entries in the tables.
+
+\newpage
+\section{The nonpositive steps}\label{sec:tables}
+Both tables use \(5\le h\le w,\ 1\le d\le w+1,\ 2\le j\le K\).
+Stars mark only positions outside the base cells in \cite{common}, which
+evaluate \textbf{85 of 93 drops} and \textbf{28 of 31 ties}.
+The starred \((6,11,12)\) is an exception in \cite[proof of Theorem 12]{kuw}
+(Section~\ref{sec:diffs}). The earlier \texttt{probe.py} \cite{odd} forms arrays
+for all eight starred drops but tests these shifts only after smoothing.
+
+\refstepcounter{table}\label{tab:drops}
+\medskip\tagline{Table \thetable.\quad Drops at \(j=K\)}
+\noindent Each entry \(w_s\) gives width \(w\) and drop size \(s\) at the indicated \(h,d\).
+\begin{center}
+\renewcommand\arraystretch{1.08}
+\setlength\tabcolsep{5pt}
+\begin{tabular}[t]{@{}rrl@{}}
+\toprule
+\(h\)&\(d\)&\(w_s\)\\
+\midrule
+5&2&\(8_1,\,12_1\)\\
+5&4&\(6_1,\,10_1\)\\
+5&6&\(8_1\)\\
+5&8&\(10_1,\,14_1\)\\
+5&10&\(12_1\)\\
+5&12&\(14_1\)\\
+5&14&\(16_1\)\\
+5&16&\(18_1\)\\
+5&18&\(20_1\)\\
+5&22&\(24_1\)\\
+\midrule
+7&2&\(8_1\)\\
+7&6&\(8_1\)\\
+\midrule
+8&2&\(8_3,\,10_2\)\\
+8&6&\(8_3,\,10_2\)\\
+8&10&\(9^{\ast}_2,\,10_3,\,12_1\)\\
+\bottomrule
+\end{tabular}\hspace{9mm}
+\begin{tabular}[t]{@{}rrl@{}}
+\toprule
+\(h\)&\(d\)&\(w_s\)\\
+\midrule
+6&2&\(6_3,\,8_3,\,10_4,\,12_4,\,14_4,\,16_4,\,18_3,\,20_2\)\\
+6&4&\(7_2,\,9_2,\,11_2,\,13_2,\,15_2,\,17_1\)\\
+6&6&\(6_1,\,8_2,\,10_2,\,12_2,\,14_2,\,16_1\)\\
+6&8&\(7^{\ast}_2,\,9_3,\,11_3,\,13_3,\,15_3,\,17_2,\,19_1\)\\
+6&10&\(10_4,\,12_5,\,14_5,\,16_5,\,18_5,\,20_3,\,22_2\)\\
+6&12&\(11^{\ast}_2,\,13_1,\,15_1\)\\
+6&14&\(14_6,\,16_6,\,18_6,\,20_5,\,22_4,\,24_2\)\\
+6&16&\(15^{\ast}_5,\,17_5,\,19_4,\,21_3,\,23_1\)\\
+6&18&\(18_4,\,20_4,\,22_2\)\\
+6&20&\(19^{\ast}_6,\,21_5,\,23_4,\,25_1\)\\
+6&22&\(22_8,\,24_7,\,26_5,\,28_2\)\\
+6&24&\(23^{\ast}_3,\,25_1\)\\
+6&26&\(26_8,\,28_6,\,30_3\)\\
+6&28&\(27^{\ast}_6,\,29_3\)\\
+6&30&\(30_2\)\\
+6&32&\(31^{\ast}_5,\,33_1\)\\
+6&34&\(34_5\)\\
+6&38&\(38_1\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\refstepcounter{table}\label{tab:ties}
+\tagline{Table \thetable.\quad Ties at \(j=K-z\)}
+\begin{center}
+\small\setlength\tabcolsep{7pt}\renewcommand\arraystretch{1.08}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+\(h\)&\(z\)&\((w,d)\)\\
+\midrule
+5&0&\((5,3)^{\ast}, (9,7)^{\ast}, (12,6), (14,4), (16,2), (16,6), (16,10), (18,4)\)\\
+5&0&\((18,8), (18,12), (20,14), (22,16), (22,20), (26,24), (28,26), (30,28)\)\\
+5&1&\((6,6)\)\\
+6&0&\((17,12), (18,6), (19,4), (21,8), (22,2), (24,10), (24,18), (31,28), (36,34)\)\\
+6&1&\((6,4)^{\ast}, (8,8)\)\\
+6&2&\((6,6)\)\\
+7&0&\((10,8)\)\\
+8&0&\((9,2)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The triple \((6,6,6)\) belongs to both tables. For \(h=5,6,7,8\),
+let \(W_h\) be the least width that guarantees the stated property for
+all \(w\ge W_h\) and all shifts. In height order the values are
+\(25,39,9,13\) for weak unimodality and \(31,39,11,13\) for strict
+growth from degree two. At \((8,12,10)\) the step at 53 is
+\(7063\) to \(7062\), so the uniform height bound nine is sharp.
+
+\newpage
+\section{Centered differences and known drops}\label{sec:diffs}
+Write \(P(h,w,d)=(1+q^d)G(h,w)\). For \(h\ge2\) two families in our
+range admit a second description. In each difference the centers agree.
+\begin{align}
+ P(h,2h-1,2h)&=G(h,2h+1)-q^{2h+1}G(h-2,2h+1),\tag{A}\label{eq:A}\\
+ P(h,2h+4,h+2)&=G(h+2,2h+1)-q^{h+1}G(h,2h+3).\tag{B}\label{eq:Bcenter}
+\end{align}
+
+\lead{The first substitution}
+In Ji \cite[(1.5)--(1.8)]{ji} set \(n=2h+1,\ m=h\) in \(F_{n,m}\).
+The two \(q\)-Pascal recurrences there give the right side of \eqref{eq:A} as
+\[
+ K_q(3h,h)=\frac{[4h]}{[3h]}\gq{3h}{h}
+ =\frac{[4h]}{[2h]}G(h,2h-1)=P(h,2h-1,2h).
+\]
+Ji's Theorem 1.5 requires an odd difference of the arguments of \(K_q\).
+Here the difference is \(2h\). Ji gives \(K_q(6,2)=P(2,3,4)\) as a
+nonunimodal example on p.~4.
+
+\lead{The second substitution}
+Putting the two terms over a common denominator gives
+\[
+ \gq{n}{k}-q^{n-2k+2}\gq{n}{k-2}
+ =\gq{n}{k-2}\frac{[n-2k+2][n+1]}{[k][k-1]}
+ \qquad(2\le k,\ 2k\le n+1).
+\]
+For \(n=3h+3,\ k=h+2\), the right side becomes
+\(G(h,2h+3)[3h+4]/[h+2]=P(h,2h+4,h+2)\), proving \eqref{eq:Bcenter}.
+If \(h\) is odd, Reiner and Stanton \cite[(2.1) and Theorem 1]{reiner}
+give unimodality, with \emph{their} \(n=3h+4,\ k=h+2\).
+
+\lead{Three exact overlaps}
+Each pair lists coefficients at \(j-1,j\).
+The last pair is the difference of the two preceding pairs, with the shift already included.
+\[
+\setlength\arraycolsep{8pt}\renewcommand\arraystretch{1.10}
+\begin{array}{@{}lcrrrr@{}}
+\toprule
+(h,w,d)&\text{Identity}&j&\text{First term}&\text{Second term}&P\\
+\midrule
+(4,7,8)&\text{(A)}&17&(41,41)&(4,5)&(37,36)\\
+(4,12,6)&\text{(B)}&27&(227,227)&(67,69)&(160,158)\\
+(6,11,12)&\text{(A)}&39&(920,920)&(102,104)&(818,816)\\
+\bottomrule
+\end{array}
+\]
+Stanley and Zanello \cite[Conjecture 1.1(iii), Theorem 2.2 and (5)]{sz}
+give the first failure at \(k=4,\ m=13,\ b=11\).
+Their plateau in \(G(4,9)\) meets a unit rise in the subtracted term.
+The other two failures occur at \(k=3\ell-1\) in the exception table
+at the end of the proof of Theorem~12 in Koutschan, Uncu and Wong
+\cite[(10), p.~7]{kuw}. Take \((\ell,b)=(9,11),(13,13)\), respectively.
+The theorem statement assumes \(\ell>25\). The table gives the failures,
+and the coefficients above give their sizes. In particular a star in
+Table~\ref{tab:drops} carries no implication of novelty.
+
+\lead{Positive cases}
+Wu \cite[Theorem 10 and Table 1]{wu} also gives unimodality in
+\eqref{eq:A} for \(8\le h\le12\) and in \eqref{eq:Bcenter} for \(6\le h\le10\).
+Use \((k,L,b)=(h,2h+1,2h+1)\) and \((h+2,2h+1,2h+3)\), respectively.
+The centering shifts in Wu's notation are \(2h+1\) and \(h+1\), both
+greater than one.
+
+\lead{Two further identities}
+The Gaussian factors in each difference have ratio
+\([3h+3]/[h+1]=1+q^{h+1}+q^{2h+2}\), giving
+\[
+\begin{aligned}
+ P(h,2h+2,2h+2)&=G(h+1,2h+2)-q^{h+1}G(h,2h+2),\\
+ P(h,3h+3,2h+2)&=G(h+1,3h+2)-q^{h+1}G(h,3h+3).
+\end{aligned}
+\]
+The first line at \(h=4\) recovers the example in \cite[line 10]{five}.
+
+\newpage
+\section{Interval products and mixtures}\label{sec:products}
+\lead{Two rows with any number of ordinary factors}
+Take \(h=2,\ d=2b\) and \(Q=\prod_i[L_i]\), \(L_i\ge1\). Write
+\(\{w+1,w+2\}=\{u,2v\}\) with \(u\) odd, so \(b\le v\).
+Let \(F=[u]Q\), \(N=\deg Q\), \(S=\deg F=N+u-1\) and \(M'=v+b\).
+Since \(G(2,w)=[u][v]_{q^2}\),
+\[
+ R=F[M']_{q^2}+q^{2b}F[v-b]_{q^2}.
+\]
+The nonzero terms have the same center. If any \(L_i\) is even or
+\(2M'\le S+2\), both are unimodal or zero by Schubr
+\cite[Theorem 1.1]{schubr} or the ProveIt report \cite[Theorem 5.1]{proveit}.
+
+Suppose all lengths are odd and \(M'\ge S/2+2\). In the first term,
+substituting \(S/2+1\) for \(M'\) preserves the coefficients through \(S\).
+The substitute is unimodal with center \(S\) by the same results.
+For \(S\le j\le H=S/2+M'-1<2M'\), the original coefficient is the
+sum of the coefficients of \(F\) with index congruent to \(j\) modulo two
+\cite[(3)]{schubr}, \cite[Lemma 4.1]{proveit}. Since \(F(-1)=1\),
+the odd steps after \(S\) are unit drops.
+
+If \(v>b\), the second term has difference series
+\(q^{2b}(1-q^u)Q[v-b]_{q^2}\). Its positive summand ends at
+\(N+2v-2\le S\). Its negative summand starts at \(2b+u\), where
+\(2b+u-H\ge u-2v+3\ge2\). Thus no earlier drop is introduced
+and none is canceled. All drops are exactly at \(S+1,S+3,\ldots\le H\).
+This deduces the product case from the cited criteria and includes \(Q=1\).
+
+\lead{Why the drops for single intervals do not suffice}
+Return to \((h,w,d)=(4,27,28)\) in Section~\ref{sec:statement} and change the base to
+\[
+ A=G(4,27)+51q^{40}[29],\qquad P'=(1+q^{28})A.
+\]
+The summands in \(A\) are unimodal about 54, so \(A\) is reciprocal
+and unimodal of degree 108. It is outside the Gaussian family. Indeed the
+coefficients first fall short of the unrestricted partition numbers at
+degree five, forcing the shorter side of any such rectangle to be four.
+The degree would then force width 27.
+
+At \(K=68\) the steps \(a'_u=\step P'_{K-u}\) increase over \(a_u\)
+only at \(u=0,28\), by 51 each. They begin \((57,-3,9,-1,12)\).
+By \eqref{eq:window}, every step on the lower half after multiplying by
+\([L]\) can only increase or stay fixed. The negative steps of \([L]P\)
+are singletons \(a_1,a_3\) in that formula. They stay fixed. Thus for
+both bases \(L=1\) gives drops of sizes 3 and 1 at offsets 1 and 3,
+\(L=3,7\) give central drops of sizes 3 and 1, respectively, and all
+other lengths give none.
+
+Each multiplier \(Q=x+yq+xq^2=x[3]+(y-x)q\), \(y\ge x>0\),
+combines two concentric intervals. With \(B'_z=\step(P'Q)_{69-z}\),
+formula \eqref{eq:triangle} gives the following values.
+\[
+\setlength\arraycolsep{6pt}\renewcommand\arraystretch{1.1}
+ B'_z=(y-x)a'_z+x\sum_{u=|1-z|}^{1+z}a'_u
+\qquad
+\begin{array}{@{}rrrrr@{}}
+\toprule
+ Q&B'_0&B'_1&B'_2&B'_3\\
+\midrule
+ 1+22q+q^2&1194&0&194&-1\\
+ 4+89q+4q^2&4833&-3&785&-5\\
+\bottomrule
+\end{array}
+\]
+The first product passes both tests yet drops at offset three. In the second,
+the outer drop is larger. The comparison in Section~\ref{sec:proof} changes from
+\[
+ S_{1,3}-S_{1,1}=a_3+a_4-a_0-a_1=8
+ \quad\text{to}\quad a'_3+a'_4-a'_0-a'_1=-43 .
+\]
+The proof for the Gaussian base needs control of positive steps as well.
+The example shows the limitation of recording only the drops. With the
+full interval differences, \eqref{eq:triangle} always determines the mixture.
+\newpage
+\markright{References}
+\fancyhead[R]{\sffamily\footnotesize\color{accent}References}
+\pdfbookmark[1]{References}{references}
+\begingroup
+\linespread{1.025}\normalsize
+\renewcommand{\refname}{References and source versions}
+\begin{thebibliography}{99}
+\setlength\itemsep{7pt plus .2pt}
+\setlength\parskip{0pt}
+\bibitem{cheng}
+Z. Cheng, S. Mukherjee, J. H. Przytycki, X. Wang and S. Y. Yang.
+\emph{Strict unimodality of \(q\)-polynomials of rooted trees}.
+\href{https://arxiv.org/pdf/1601.03465v1\#page=5}{arXiv 1601.03465v1},
+Theorem 1.4, footnote 1 and
+\href{https://arxiv.org/pdf/1601.03465v1\#page=6}{Proposition 1.5}, pp.~5--6.
+
+\bibitem{connelly}
+B. B. Connelly, E. Ito, T. C. Martinez, O. Shevchenko and K. Yang.
+\emph{Unimodality of \(q\)-Fibonomial coefficients for small cases}.
+\href{https://arxiv.org/pdf/2605.12822v1\#page=10}{arXiv 2605.12822v1},
+Lemma 4.4 and Proposition 4.5, pp.~10--12.
+
+\par\medskip\noindent\textbf{Project credits for [3]--[5].}
+The cited versions of the \href{https://itsdavis.com/solved-conjectures/}{\texttt{solved-conjectures} collection}
+credit \href{https://itsdavis.com/}{Cinna Davis} and GPT-6.2 Astra (an AI model) at the
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/6fc7b596e9ea06cc94b8a5b98a78d5a5e3253f07/README.md\#L109-L131}{repository level}.
+See the citation files at
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/CITATION.cff}{54e5c55},
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/6fc7b596e9ea06cc94b8a5b98a78d5a5e3253f07/CITATION.cff}{6fc7b59} and
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/0f6b4011112334b0585ec94b3427da9fb4ca5376/CITATION.cff}{0f6b401}.
+
+\bibitem{odd}
+The \texttt{solved-conjectures} project. \emph{Jin--Nebel conjecture}. Research note, 20 Nov 2026,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/jin-nebel/README.md\#L34-L97}{54e5c55, lines 34--97}.
+See \href{https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/jin-nebel/probe.py\#L29-L46}{\texttt{probe.py}, lines 29--46}.
+
+\bibitem{triangle}
+The \texttt{solved-conjectures} project. \emph{Unimodality for every directed triangle, with arbitrary multiplicities}.
+Research note, 12 Dec 2026,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/6fc7b596e9ea06cc94b8a5b98a78d5a5e3253f07/research/bressoud-goulden/triangle.md\#L9-L51}{6fc7b59, lines 9--51},
+including (1). See the
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/6fc7b596e9ea06cc94b8a5b98a78d5a5e3253f07/research/bressoud-goulden/check_triangle.py\#L45-L55}{verifier, lines 45--55}.
+
+\bibitem{common}
+The \texttt{solved-conjectures} project. \emph{Unimodality for every tournament with equal multiplicities at least two}.
+Research note, 12 Dec 2026,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/0f6b4011112334b0585ec94b3427da9fb4ca5376/research/bressoud-goulden/repeated-common.md\#L49-L82}{0f6b401, lines 49--82}.
+See \href{https://github.com/1337isnot1337/solved-conjectures/blob/0f6b4011112334b0585ec94b3427da9fb4ca5376/research/bressoud-goulden/check_common.py\#L65-L142}{\texttt{check\_common.py}, lines 65--142}.
+
+\bibitem{handelman}
+D. Handelman. \emph{Log concavity of \((1+x)^m(1+x^k)\)}.
+\href{https://arxiv.org/pdf/1102.2961v2\#page=1}{arXiv 1102.2961v2},
+Theorem 1(b)--(d), p.~1.
+
+\bibitem{jiang}
+S. Jiang. \emph{Unimodality of \(q\)-Fibonomial polynomials and related quotients}.
+\href{https://zenodo.org/records/23260785/files/q_fibonomial_en.pdf\#page=13}{Zenodo 23260785},
+Theorem 6.1, p.~13.
+
+\bibitem{jin}
+E. Y. Jin and M. E. Nebel. \emph{New proofs of two \(q\)-analogues of Koshy's formula}.
+\href{https://doi.org/10.1090/proc/12627}{Proc. Amer. Math. Soc. 143 (2015), 5027--5042}.
+See \href{https://arxiv.org/pdf/1309.0949v3\#page=15}{arXiv 1309.0949v3, \S7, p.~15}.
+
+\bibitem{kkm}
+C. Krattenthaler, B. Kronholm and P. Marsh.
+\emph{An orthogonal view of Gau{\ss}ian polynomials}.
+\href{https://arxiv.org/pdf/2510.14124v2\#page=8}{arXiv 2510.14124v2, Definition 3.1},
+\href{https://arxiv.org/pdf/2510.14124v2\#page=11}{Propositions 4.2--4.3},
+\href{https://arxiv.org/pdf/2510.14124v2\#page=12}{Proposition 4.4 and Corollary 4.5}, pp.~8, 11--12.
+
+\par\medskip\noindent\textbf{Sources for [10]--[16].}
+Research notes in \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/README.md}{Caleshu's \texttt{math-conjectures} repository}.
+The \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/README.md\#L140}{project description} identifies MathResearchLab as a research platform.
+
+\bibitem{directed}
+\emph{Major-index distribution for a directed triangle}.
+Research note, sections dated 10 Dec 2026,
+\href{https://github.com/Caleshu/math-conjectures/blob/c19ef28d72c32e369e687a31e4e52c8afa03e30d/ResearchNotes/BressoudGoulden/DirectedTriangles.md\#L81-L110}{c19ef28, lines 81--110}.
+
+\bibitem{threefour}
+\emph{Three and four copies of each letter}.
+Research note, \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/BressoudGoulden/EqualMultiplicityThreeFour.md\#L26-L38}{72d7d59, lines 26--38}.
+
+\bibitem{five}
+\emph{Five copies of each letter}.
+Research note, \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/BressoudGoulden/EqualMultiplicityFive.md\#L8-L33}{72d7d59, lines 8--33}.
+
+\bibitem{equal}
+\emph{Equal multiplicities of at least two}.
+Research note, \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/BressoudGoulden/EqualMultiplicity.md\#L17-L55}{72d7d59, lines 17--55}.
+
+\bibitem{fixed}
+\emph{Where fixed-prefix induction breaks}.
+Archived research note, \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/SwarmCheckpoints/2026-12-13/BressoudGoulden/FixedPrefixObstructions.md\#L26-L39}{72d7d59, lines 26--39}.
+
+\bibitem{nine}
+\emph{One-singleton cores through nine vertices}.
+Research note, \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/BressoudGoulden/NineVertexSingletonComponents.md\#L3-L11}{72d7d59, lines 3--11}.
+
+\bibitem{ten}
+\emph{One-singleton cores through ten vertices}.
+Research note, \href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/BressoudGoulden/TenVertexSingletonComponents.md\#L36-L46}{72d7d59, lines 36--46}.
+
+\newpage
+\markright{References}
+\noindent\hspace*{-\leftmargin}{\Large\bfseries\color{ink}References and source versions \textnormal{\large(continued)}}\par\smallskip
+\bibitem{ossz}
+R. Orellana, F. Saliola, A. Schilling and M. Zabrocki.
+\emph{From quasi-symmetric to Schur expansions with applications to symmetric chain decompositions and plethysm}.
+\href{https://arxiv.org/pdf/2404.04512v2\#page=20}{arXiv 2404.04512v2},
+Theorem 5.15(2) and Corollary 5.16, p.~20.
+
+\bibitem{pak}
+I. Pak and G. Panova. \emph{Strict unimodality of \(q\)-binomial coefficients}.
+\href{https://math.ucla.edu/~pak/papers/StrictCR.pdf\#page=3}{Corrected author version,
+9 Nov 2013}, Theorem 6, p.~3.
+
+\bibitem{pps}
+I. Pak, G. Panova and J. P. Swanson.
+\emph{A combinatorial interpretation for certain plethysm and Kronecker coefficients}.
+\href{https://arxiv.org/pdf/2511.02312v1\#page=8}{arXiv 2511.02312v1},
+Lemma 4.1, (11), p.~8.
+
+\bibitem{proveit}
+The \texttt{ProveIt} repository. \emph{A counterexample, exact spacing criteria, and a sharp
+smoothing threshold for products of \(q\)-integers}. Research note \href{https://github.com/VladimirReshetnikov/ProveIt/blob/8374aaa798efabe19f469d7b42dff648db365012/docs/reports/log-concavity-and-unimodality/q-integer-product-unimodality/README.md\#L3}{prepared with ChatGPT},
+18--20 Sep 2026, \href{https://github.com/VladimirReshetnikov/ProveIt/blob/8374aaa798efabe19f469d7b42dff648db365012/docs/reports/log-concavity-and-unimodality/q-integer-product-unimodality/report.tex\#L452-L548}{8374aaa, lines 452--548}.
+See \href{https://raw.githubusercontent.com/VladimirReshetnikov/ProveIt/8374aaa798efabe19f469d7b42dff648db365012/docs/reports/log-concavity-and-unimodality/q-integer-product-unimodality/report.pdf\#page=6}{Lemma 4.1 and Theorem 5.1}, pp.~6--7,
+and \href{https://raw.githubusercontent.com/VladimirReshetnikov/ProveIt/8374aaa798efabe19f469d7b42dff648db365012/docs/reports/log-concavity-and-unimodality/q-integer-product-unimodality/report.pdf\#page=11}{Theorem 7.1}, p.~11.
+
+\bibitem{reiner}
+V. Reiner and D. Stanton. \emph{Unimodality of differences of specialized Schur functions}.
+\href{https://www-users.cse.umn.edu/~stant001/PAPERS/vicunim.pdf\#page=2}{Author version, 16 pages},
+Theorem 1 and (2.1), p.~2.
+
+\bibitem{schubr}
+S. Schubr. \emph{Unimodality of products of \(q\)-integers at strides two and three}.
+\href{https://zenodo.org/records/24692464/files/Unimodality_at_Strides_Two_and_Three.pdf\#page=3}{Zenodo 24692464},
+30 Nov 2026, Theorem 1.1 and (3), pp.~1, 3.
+
+\bibitem{smara}
+Y. Smara. \emph{Unimodality of \((1+q^n)\) times a Gaussian binomial coefficient:
+a proof of the Jin--Nebel conjecture}.
+\href{https://doi.org/10.5281/zenodo.24805344}{Zenodo 24805344}, 4 Dec 2026.
+See \href{https://zenodo.org/records/24805344/files/note.pdf\#page=2}{Theorem 1.2},
+\href{https://zenodo.org/records/24805344/files/note.pdf\#page=3}{Theorem 1.3},
+\href{https://zenodo.org/records/24805344/files/note.pdf\#page=4}{Proposition 2.4},
+\href{https://zenodo.org/records/24805344/files/note.pdf\#page=6}{p.~6},
+\href{https://zenodo.org/records/24805344/files/note.pdf\#page=8}{Table 1 and Propositions 4.3 and 5.1},
+and \href{https://zenodo.org/records/24805344/files/note.pdf\#page=14}{\S7 and Remark 8.2}.
+
+\bibitem{lean}
+Y. Smara. \href{https://github.com/Krabs-dev/jin-nebel-lean/blob/4ff979e03e58a094f93f3bf74e23bb071e0d5afc/CITATION.cff}{\emph{JinNebel: Lean 4 formalisation of a proof of the Jin--Nebel unimodality conjecture}}.
+Height 4, \texttt{JinNebel/Height4.lean}.
+See \href{https://github.com/Krabs-dev/jin-nebel-lean/blob/4ff979e03e58a094f93f3bf74e23bb071e0d5afc/JinNebel/Height4.lean\#L19-L25}{4ff979e, lines 19--25},
+\href{https://github.com/Krabs-dev/jin-nebel-lean/blob/4ff979e03e58a094f93f3bf74e23bb071e0d5afc/JinNebel/Height4.lean\#L66-L86}{66--86} and
+\href{https://github.com/Krabs-dev/jin-nebel-lean/blob/4ff979e03e58a094f93f3bf74e23bb071e0d5afc/JinNebel/Height4.lean\#L107-L139}{107--139}.
+
+\bibitem{sun}
+H. Sun, Y. Wang and H.-X. Zhang.
+\emph{Polynomials with palindromic and unimodal coefficients}.
+\href{https://arxiv.org/pdf/1601.05629v1\#page=7}{arXiv 1601.05629v1}, Theorem 3.1, p.~7.
+
+\bibitem{zhou}
+N. H. Zhou.
+\emph{Unimodality and certain bivariate formal Laurent series}.
+\href{https://arxiv.org/pdf/2408.04433v3\#page=2}{arXiv 2408.04433v3},
+Proposition 1 and (1.1), p.~2.
+
+\bibitem{ji}
+K. Q. Ji. \emph{The \(q\)-log-concavity and unimodality of \(q\)-Kaplansky numbers}.
+\href{https://arxiv.org/pdf/2111.03369v2\#page=3}{arXiv 2111.03369v2},
+(1.5)--(1.8), pp.~3--4, and \href{https://arxiv.org/pdf/2111.03369v2\#page=4}{Theorem 1.5 and the next example}, p.~4.
+
+\bibitem{sz}
+R. P. Stanley and F. Zanello.
+\emph{A generalization of a 1998 unimodality conjecture of Reiner and Stanton}.
+\href{https://arxiv.org/pdf/1711.10033v2\#page=2}{arXiv 1711.10033v2}, Conjecture 1.1(iii),
+\href{https://arxiv.org/pdf/1711.10033v2\#page=3}{Theorem 2.2} and
+\href{https://arxiv.org/pdf/1711.10033v2\#page=5}{(5)}, pp.~2--3, 5.
+
+\bibitem{kuw}
+C. Koutschan, A. K. Uncu and E. Wong.
+\emph{A unified approach to unimodality of Gaussian polynomials}.
+\href{https://arxiv.org/pdf/2302.04067v2\#page=7}{arXiv 2302.04067v2}, (10)
+and exception table in the proof of Theorem 12, p.~7.
+
+\bibitem{stucky}
+E. Stucky. \emph{Parity-unimodality and a cyclic sieving phenomenon for necklaces}.
+\href{https://arxiv.org/pdf/1812.04578v3\#page=2}{arXiv 1812.04578v3}, (1)
+and Theorem 1.2, p.~2.
+
+\bibitem{wu}
+H. Wu. \emph{Unimodality and obstructions for centered differences of Gaussian polynomials}.
+\href{https://zenodo.org/records/24150418/files/stanley-zanello-paper4.pdf\#page=13}{Zenodo 24150418}, 12 Nov 2026,
+Theorem 10 and Table 1, p.~13.
+\end{thebibliography}
+\endgroup
+\end{document}

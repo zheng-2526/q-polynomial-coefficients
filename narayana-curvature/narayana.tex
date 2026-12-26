@@ -1,0 +1,1575 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9in,headheight=14pt,
+            headsep=15pt,footskip=27pt,centering]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163B56}
+\definecolor{linkink}{HTML}{154E77}
+\usepackage[unicode,colorlinks,linkcolor=linkink,citecolor=linkink,
+            urlcolor=linkink,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+ pdftitle={Sharp interior log-concavity for individual q-super Narayana polynomials},
+ pdfauthor={},pdfsubject={Uniform endpoint cutoffs and the optimal Turan gap},
+ pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Interior log-concavity for \(q\)-super Narayana polynomials}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.2em}
+\setcounter{secnumdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\phin}{\varphi}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\gbi}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\sqr}{G_m}
+\newcommand{\gap}{\Gamma_j}
+\newcommand{\cond}[2]{\E\left[#1\,\middle|\,#2\right]}
+\newcommand{\normchar}[2]{\Phi_{#1,#2}}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Sharp interior log-concavity for individual\\[4pt]
+\(q\)-super Narayana polynomials\par}
+\end{center}
+\begin{abstract}
+Let \(a\le b\) be the two complementary indices of a \(q\)-Narayana
+number of type \(m\), and let \(f_j\) be its coefficient of \(q^j\).
+After discarding an absolute number of positions at each end, the
+coefficients are strictly log-concave except in two families,
+\((m,a)=(0,2),(2,2)\). Throughout the resulting interval we prove
+\(V(1-f_{j-1}f_{j+1}/f_j^2)>1/24\), where \(V\) is the variance of
+the exponent after exponential tilting to mean \(j\). The same
+optimal constant holds with the original variance. On any
+nonexceptional sequence receding from both ends, either scaled
+gap tends to \(1/24\) exactly when eventually \(m=2,\ a=1\)
+and \(j\) lies one step from the center. We use local limits for
+two differences, a curvature bound for convolutions and discrete
+calculations for \(a=1,2\).
+\end{abstract}
+
+\section{The gap between three consecutive coefficients}\label{sec:intro}
+
+Write \([n]=1+q+\cdots+q^{n-1}\) for \(n\ge1\), \([n]!=\prod_{i=1}^n[i]\) and
+\([0]!=1\). For integers \(m\ge0\), \(0\le a\le b\), put
+\begin{equation}\label{eq:F}
+ F_{m,a,b}(q)=
+ \frac{[2m]![m+a+b]![a+b]!}{[m]![a]![b]![m+a]![m+b]!}
+ =\sum_{j=0}^{D}f_jq^j,\qquad D=m^2+2ab.
+\end{equation}
+This is the \(q\)-Narayana number of type \(m\) in
+Rodelet--Causse and Tevlin \cite[Definition 5, (87)]{RT} at
+\(n=m+a+b,\ k=a\). The symmetry in \(a,b\) permits our ordering.
+Write \(z\) for the row variable in the super \(q\)-Narayana polynomial
+of Krattenthaler and Wachs. At \(s=m\), its coefficient of \(z^a\) is
+\(q^{a(a+1)}F_{m,a,b}(q)\), as seen in the slides of Wachs's 2014 IMA
+lecture reproduced by Reiner and Sommers \cite[pp.~45--46]{RS}.
+We keep the entry fixed and vary \(j\).
+
+For \(1\le j<D\), define the relative Tur\'an gap and the distance to
+the nearer end by
+\[
+ \gap=1-\frac{f_{j-1}f_{j+1}}{f_j^2},\qquad r=\min(j,D-j).
+\]
+Write \(F=F_{m,a,b}\), \(\Lcal(t)=\log F(e^{-t})\). Under the law
+\[
+ \Prob_t(J=i)=\frac{f_i e^{-ti}}{F(e^{-t})}
+\]
+choose \(t\in\R\) so that \(\E_t J=-\Lcal'(t)=j\). Put
+\begin{equation}\label{eq:var}
+ V=\Var_t J=\Lcal''(t),\qquad
+ V_0=\Var_0 J=\frac{m^2(2m+1)+2ab(m+a+b+1)}{12}.
+\end{equation}
+Section~\ref{sec:algebra} verifies positivity, uniqueness of \(t\)
+and the variance formula. Entries of degree at most one have no tests.
+
+\begin{theorem}\label{thm:main}
+There is an absolute integer \(K\ge1\) such that, whenever
+\((m,a)\notin\{(0,2),(2,2)\}\) and \(K\le j\le D-K\),
+\begin{equation}\label{eq:sharp}
+ \boxed{\quad
+ \gap>\frac1{24V}\ \ge\ \frac1{24V_0}
+ =\frac1{2\{m^2(2m+1)+2ab(m+a+b+1)\}} .\quad}
+\end{equation}
+On any sequence outside the two exceptional pairs with \(r\to\infty\),
+the limits \(V\gap\to1/24\) and \(V_0\gap\to1/24\) are equivalent.
+Each holds if and only if, eventually, every term satisfies
+\begin{equation}\label{eq:rigid}
+     m=2,\qquad a=1,\qquad |j-D/2|=1 .
+\end{equation}
+Thus \(1/24\) is best possible with either variance. For each of the
+two exceptional pairs and every odd \(1\le j=2k+1<b\),
+\begin{equation}\label{eq:exception}
+ f_j^2-f_{j-1}f_{j+1}=-\frac{(k+1)(k+2)^2(k+3)}{12}.
+\end{equation}
+In particular neither pair admits an absolute cutoff for log-concavity.
+\end{theorem}
+
+The cutoff is existential. For the strict sign alone one needs a
+cutoff of at least \(32\). Inequality \eqref{eq:sharp} requires
+\(K\ge36\), even if only its weaker bound using \(V_0\) is requested.
+We give the two finite obstructions in Section~\ref{sec:algebra}.
+Neither calculation gives a sufficient cutoff.
+
+There is a complementary upper bound. Define
+\[
+ G(x,y)=\gbi{x+y}{x}=\frac{[x+y]!}{[x]![y]!},\qquad
+ \sqr=G(m,m),\qquad s_m^2=\frac{m^2(2m+1)}{12}.
+\]
+Here \(s_m\) is the standard deviation for the square \(\sqr\) at
+zero tilt.
+
+\begin{theorem}\label{thm:upper}
+With the same exclusions and possibly a larger absolute \(K\), there
+is an absolute \(C>0\) such that for \(r\ge K\),
+\begin{equation}\label{eq:upper}
+ \gap\le \frac C V+
+ \ind_{\{a=1\}}\,\frac{C}{(1+s_m)\sqrt V}.
+\end{equation}
+The second term is necessary. For \(a=1\), even \(m\to\infty\),
+\(b/m^{3/2}\to\infty\) and \(j=D/2\),
+\begin{equation}\label{eq:cusp}
+ \sqrt V\, s_m\gap\longrightarrow\frac1{\sqrt{3\pi}} .
+\end{equation}
+\end{theorem}
+
+\subsection*{Related work}
+The unimodality conjecture for individual entries
+\cite[Conjecture 1]{RT} has a prior solution in the public manuscript
+of Lxy-RRR \cite[Theorem 1]{Lxy}. For \(ab>0\) that work proves
+strict increase through the lower middle except for equality at
+\((m,a,b,j)=(3,1,1,5)\). The supplement
+\cite[Theorems S1 and S3]{LxyS} determines the order of any two
+coefficients and the minimum at each position for a given degree.
+
+Tevlin \cite[Section 4, (28)]{Tev} records the Krattenthaler--Wachs
+expansion of the row polynomial as a sum of products. Zeng
+\cite[p.~2 and Theorem 6.3]{Zeng} gives a proof via Rogers moments.
+For fixed \(n,m\), put \(N_k=F_{m,k,n-m-k}\), allowing either order
+of the last two indices. Tevlin \cite[Corollary 2, (53)]{Tev}
+recovers the Krattenthaler--Wachs inequality
+\(N_{k+1}-N_k\in\mathbb Z_{\ge0}[q]\) for \(0\le 2k<n-m\).
+Zeng \cite[Corollary 6.8]{Zeng} gives a tableau formula for these
+differences through the lower middle. The log-concavity problem in
+\cite[Conjecture 2]{RT}, studied for instance by Vaid \cite{Vaid},
+asks for coefficientwise nonnegativity of \(N_k^2-N_{k-1}N_{k+1}\).
+These products involve convolutions across the row. Our gap uses
+three coefficients of \(N_a\) alone.
+
+Canfield, Janson and Zeilberger \cite[(4.10)--(4.11)]{CJZ} give
+\(V_0\gap\to1\) for \(G(m,m)\) in fixed standard deviation windows.
+
+A proposed theorem for tableau major indices \cite{Davis}
+has an absolute endpoint cutoff. On the hook \((m+1,1^m)\), Stanley's
+\(q\)-hook formula \cite[Theorem 2.11]{BKS} gives \(G(m,m)\) after
+removal of the lowest power of \(q\). Thus the proposed theorem
+includes the sign conclusion for \(a=0,\ m\ge5\).
+That manuscript uses a tilt to an integer mean, a Fourier second
+difference, and partial fractions leading to densities of sums of
+uniforms. A single straight tableau shape cannot cover the family
+in general. For \(0<a<m<b<2m\), the exponent of \(1-q^\ell\) in the
+finite product for \(F\) is two at \(\ell=1+\max(m+a,b)\).
+For a straight shape the corresponding exponent in the hook formula
+is at most one. The finite exponent list is unique by comparing the
+first differing power in the quotient.
+
+Related results on products of Gaussian binomials include
+first difference estimates in \cite{DavisG} and Caleshu's explicit
+first and second difference bounds \cite[(1)]{Cal}. The latter
+apply, for instance, to the central analysis of \(a=0\) and
+\(a+b=m\) for large \(m\), since in the latter case
+\(F=G(a,2m-a)G(b,2m-b)\).
+
+For \(m=0\) or \(m=a\), the coefficients through degree \(b\)
+agree with those of \(\prod_{i=1}^a(1-q^i)^{-2}\). At \(a=2\),
+\eqref{eq:exception} follows at once from the formulas of Choliy and
+Sills \cite{CS}. Gajdzica's criterion \cite[Theorem 5.6 and Corollary 5.8]{Gaj},
+restated in \cite[Corollary 1.2]{Gaj2}, also detects
+failure for the multiset \((1,1,2,2)\) and gives eventual strictness
+for each fixed \(a\ge3\) in this prefix. Indeed fewer than \(2a-2\)
+of the \(2a\) parts are divisible by any given prime.
+Uniform results for restricted partitions, such as
+Min and Kang \cite[Theorem 9.3]{MK}, also give sign results on matching
+prefixes. For example, whenever the first \(J\) weights \(d_i\) of
+\(F=\prod_i(1-q^i)^{-d_i}\) are positive, extend these weights
+by ones beyond \(J\). Since \(d_i\le5\) by \eqref{eq:F}, this gives
+an infinite product with weights between one and five and the same
+coefficients through degree \(J\).
+The sign transfers for \(j<J\) beyond an absolute cutoff. The
+tilted distribution changes.
+
+The issue addressed here is uniformity over \emph{all} three parameters
+and all positions arbitrarily far from both ends, together with the
+optimal variance constant and its full set of approaching sequences.
+The proofs below include the analytic estimates we need.
+
+\subsection*{Outline}
+At large effective size we approximate the tilted coefficients and two
+differences by a normal density and its derivatives. Bounded effective size
+forces \(a\) to stay bounded. A normal variable and \(2a\) truncated
+exponentials then describe the limiting shape. We prove a quantitative
+curvature bound for this convolution at its mean. Two lattice effects
+require separate arguments. At \(a=2\) a pole at \(-1\) can survive
+at the scale of the second difference. At \(a=1\) a missing coefficient
+in a \(q\)-Catalan polynomial produces the sharp constant.
+
+\section{Positive expansions, variance and exact examples}\label{sec:algebra}
+
+\subsection*{Two ways to split the polynomial}
+Direct cancellation gives
+\begin{equation}\label{eq:product}
+ F=\sqr\prod_{w\in\Acal}\frac{1-q^{b+w}}{1-q^w},
+ \qquad \Acal=(1,\ldots,a,\ m+1,\ldots,m+a).
+\end{equation}
+The list keeps repetitions. The square supplies the pairs with
+denominator exponent \(u\) and numerator exponent \(m+u\),
+\(1\le u\le m\). Individual ratios in \eqref{eq:product} need not be
+polynomials. We will also use two positive sums from
+\cite[(117), (86)]{RT}. Set
+\[
+ T_{m,s}=\frac{[2m]![2s]!}{[m]![s]![m+s]!}.
+\]
+Then
+\begin{align}
+ F_{m,a,b}
+ &=\sum_{s=0}^a q^{s(s+m)}
+ G(2s,a+b-2s)\,T_{m,s}\,G(a-s,b-s),\label{eq:posF}\\
+ T_{m,s}
+ &=\sum_{\ell=0}^{m-s}q^{\ell(\ell+s)}F_{s,\ell,m-s-\ell}
+ \qquad(0\le s\le m).\label{eq:posT}
+\end{align}
+In \eqref{eq:posT} interchange the last two indices of \(F\) as
+necessary. There is no restriction \(s\le m\) in \eqref{eq:posF}.
+
+For a direct proof, \(\gbi{L}{k}\) counts \(k\)-subsets of
+\(\{1,\dots,L\}\) by the sum of their elements less \(k(k+1)/2\).
+This follows by splitting at the last element and checking the same
+recurrence on the product. Splitting instead into successive blocks
+of lengths \(Y,X\), with \(s\) elements in the second, gives
+\[
+ \gbi{X+Y}{k}=\sum_s q^{s(Y-k+s)}
+                  \gbi{X}{s}\gbi{Y}{k-s},
+\]
+where terms outside the natural ranges vanish.
+Take \((X,Y,k)=(b,m+a,a)\) and multiply by
+\([2m]![a+b]!/([m]![b]![m+a]!)\) for \eqref{eq:posF}.
+For \eqref{eq:posT} take \((m,m,m-s)\) and multiply by
+\([2s]![m-s]!/([s]![m]!)\).
+
+Nonnegativity of \(T_{m,s}\) is due to Warnaar and Zudilin
+\cite[Proposition 2]{WZ}. It follows here by induction on \(m+s\).
+Use symmetry to take \(s\le m\), then apply \eqref{eq:posF} inside
+\eqref{eq:posT}. The resulting \(T_{s,u}\) have
+\(s+u\le s+(m-s)/2=(m+s)/2\), and \(T_{0,0}=1\).
+This also proves nonnegativity and integrality for \(F\).
+The \(s=0\) term of \eqref{eq:posF} is \(\sqr G(a,b)\), positive
+through degree \(m^2+ab\). Indeed \(G(x,y)\) counts partitions in an
+\(x\) by \(y\) rectangle by size, by taking the displacements of the
+chosen positions from \(1,\ldots,x\) in reverse order. Filling
+successive rows realizes each size. The product \eqref{eq:product}
+gives \(q^DF(q^{-1})=F(q)\), so every \(f_j\) in the stated range
+is positive.
+
+\subsection*{Two variance comparisons}
+For \(D>0\) the derivative of \(\E_t J\) is \(-\Var_t J<0\).
+The mean runs from \(D\) to \(0\) as \(t\) runs from \(-\infty\)
+to \(+\infty\). Reflection \(j\mapsto D-j\) changes \(t\) to \(-t\)
+and preserves both the variance and the gap. We will use
+\begin{equation}\label{eq:sandwich}
+ V_0-(j-D/2)^2\le V\le V_0.
+\end{equation}
+For the lower bound put \(X=J-D/2\). By symmetry,
+\[
+ \E_t X^2=\frac{\E_0[X^2\cosh(tX)]}{\E_0\cosh(tX)}
+ \ge\E_0 X^2=V_0.
+\]
+Both functions of \(|X|\) are nondecreasing. Their covariance is
+one half the expected product of the two differences evaluated on
+independent copies. Subtract \((\E_t X)^2\) to conclude.
+
+The upper bound uses the ordered pairs of \eqref{eq:product}.
+See also Vaid \cite[Lemma 5.2]{Vaid} for monotonicity in a short
+factor range. For exponents \(0<u<w\) and \(t>0\), one pair contributes
+\begin{equation}\label{eq:varpair}
+ A_u(t)-A_w(t),\qquad A_x(t)=\frac{x^2}{4\sinh^2(xt/2)}.
+\end{equation}
+Since \(A_x'(t)=-2t^{-3}\phi(xt/2)\) with
+\(\phi(z)=z^3\cosh z/\sinh^3 z\), it suffices that \(\phi\) decrease
+strictly. This follows from Kl\'en, Vuorinen and Zhang
+\cite[Theorem 3.8]{KVZ} at \(p=2\), since
+\(-\log\phi(z)/\log\cosh z\) is then positive and increasing.
+Directly, \(\phi'(z)<0\) for \(z>0\) is equivalent to
+\[
+ z(3+2\sinh^2 z)-3\sinh z\cosh z>0.
+\]
+The left side vanishes at zero and has positive derivative
+\(4\sinh z(z\cosh z-\sinh z)\). At zero the pair contributes
+\((w^2-u^2)/12\). Summation gives \eqref{eq:var} and the upper bound
+in \eqref{eq:sandwich}. For \(D>0\), equality in this upper bound
+holds only at \(t=0\).
+
+Reciprocity alone does not imply this upper bound. For example,
+\((1+10q+q^2)^2\) has variance \(1/3\) at zero tilt.
+At a tilt giving total mean \(1\), each of the two independent
+summands has mean \(1/2\) and variance at least \(1/4\), since
+an integer \(n\) satisfies \(n^2\ge n\).
+
+\subsection*{The two exceptional pairs}
+At \(m=0\) one has \(F=G(a,b)^2\), and at \(m=a\) one has
+\(F=G(a,b)G(a,b+a)\). For \(a=2\) these have common coefficients
+through degree \(b\) given by
+\[
+ [q^j]\frac1{(1-q)^2(1-q^2)^2}.
+\]
+This is the number of partitions of \(j+4\) with Durfee square of
+side two. The formulas \cite[Remark 2.3 and p.~10]{CS} are
+\[
+ f_{2k}=\frac{(k+1)(k+2)(2k+3)}6,\qquad
+ f_{2k+1}=\frac{(k+1)(k+2)(k+3)}3
+\]
+whenever the respective index is at most \(b\). They also follow by
+summing \((i+1)(j-2i+1)\) over \(0\le i\le\lfloor j/2\rfloor\).
+Substitution gives \eqref{eq:exception}. Odd \(j<b\) may tend to
+infinity with \(b\), with both neighbors still in the common prefix.
+
+\subsection*{The family approaching equality}
+For \(m=2,\ a=1\) one has \(D=2b+4\) and
+\[
+ F=(1+q^2)[b+1][b+3].
+\]
+At \(j=b+1\) and every \(b\ge1\), the three consecutive values are
+\(2b,2b+1,2b+2\), by convolution of the two intervals. Thus
+\begin{equation}\label{eq:witness}
+ \gap=(2b+1)^{-2},\qquad
+ \frac b2+\frac58\le V-\frac{(2b+1)^2}{24}
+ \le V_0-\frac{(2b+1)^2}{24}=\frac b2+\frac{13}8,
+\end{equation}
+using \eqref{eq:sandwich} and \(V_0=(2b^2+8b+20)/12\).
+Reflection covers \(j=b+3\). Both products in Theorem~\ref{thm:main}
+are strictly above \(1/24\) for this family and converge to it as
+\(b\to\infty\). In particular the constant cannot be increased.
+The necessity of \eqref{eq:rigid} will follow at the end of the proof.
+
+\subsection*{Necessary sizes of the cutoff}
+Two square examples suffice. Their coefficients can be obtained
+from \(G(x,y)=G(x,y-1)+q^yG(x-1,y)\) for \(x,y>0\), with boundary
+values \(G(0,y)=G(x,0)=1\).
+\begin{center}
+\begin{tabular}{@{}crrrr r@{}}
+\toprule
+Polynomial & \(j\) & \(f_{j-1}\)&\(f_j\)&\(f_{j+1}\)&
+ \(f_j^2-f_{j-1}f_{j+1}\)\\
+\midrule
+\(G(8,8)\) &31&515&519&526&\(-1529\)\\
+\(G(10,10)\)&35&2761&2994&3246&\(1830\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row rules out \(K\le31\) even for a strict sign. In the
+second row \(V_0=175\), so
+\[
+ V\gap\le V_0\gap=\frac{53375}{1494006}<\frac1{24}.
+\]
+This rules out \(K\le35\) for \eqref{eq:sharp}.
+
+\section{Scales and a transfer principle}\label{sec:scale}
+
+For the rest of the proof we exclude \((m,a)=(0,2),(2,2)\).
+Reflect each test to \(j=r\le D/2\), so \(t\ge0\). If \(a=0\)
+reset \(b=0\) before defining any scales, since \(F=\sqr\).
+Consider an arbitrary sequence with \(j\to\infty\). Define
+\begin{equation}\label{eq:scales}
+ B=\max(m,b),\qquad h=\min(B,1/t),\qquad d=\min(m,h),\qquad
+ R=\min(a,h)+d^3/h^2,
+\end{equation}
+with \(1/0=\infty\). As usual \(A\ll B'\) denotes an absolute
+constant bound on \(|A|/B'\) for \(B'>0\), and \(\asymp\)
+means bounds in both directions. Dependence on fixed quantities will
+be indicated or specified in the text.
+
+\begin{lemma}\label{lem:scales}
+One has \(j\ll h^2\), so \(h\to\infty\). For large \(h\),
+\begin{equation}\label{eq:scalebounds}
+ V\asymp R h^2,\qquad
+ |\Lcal^{(k)}(t-\ii\theta)|\ll R h^k
+ \quad (k=2,3,\quad |\theta|\le c_0/h)
+\end{equation}
+for an absolute \(c_0>0\), using a local logarithm from the real axis.
+The variance and derivative estimates also hold at arbitrary real
+tilts \(t\ge0\) with \(h\) large, without the integer mean condition.
+\end{lemma}
+
+\begin{proof}
+If \(h=B\), use \(D\le3B^2\). Otherwise drop all the subtractions
+in the logarithmic derivative of \eqref{eq:product}. Each denominator
+exponent occurs at most three times, giving
+\(j\le3\sum_{u\ge1}u/(e^{tu}-1)\ll t^{-2}\)
+by integral comparison with the decreasing summand.
+
+For the derivative bounds we use the two scales of a tilted product
+as in Phan \cite[Section 9, Lemma 9.3]{Phan}. When \(h=B\), for
+each exponent \(w\le3B\) use
+\[
+ \log(1-e^{-wz})=\log(wz)-wz/2+
+ \log\left(\frac{\sinh(wz/2)}{wz/2}\right).
+\]
+The common \(\log z\) cancels in each pair. The last logarithm
+as a function of \(wz\) is analytic on a neighborhood of
+\(0\le\Re(wz)\le3,\ |\Im(wz)|\le3c_0\) for small \(c_0\). Its
+\(k\)-th derivative in \(z\) is \(O(w^k)\). The resulting bound
+\(O(m^{k+1}+ah^k)\) suffices since \(m\le h\).
+
+When \(h<B\), one has \(t=1/h\). For \(k=2,3\), the absolute
+logarithmic series gives a bound
+\[
+ \ll\sum_{w,\ell\ge1}w^k\ell^{k-1}e^{-tw\ell}
+ \ll h^{k+1}\sum_{\ell\ge1}\ell^{-2}.
+\]
+Here numerator and denominator multiplicities are bounded separately,
+and \(\sum_{n\ge1} n^k e^{-un}\ll u^{-k-1}\) follows by bounding
+\((un)^k e^{-un/2}\) and summing a geometric series. This proves
+the claim if \(m\ge h\) or \(a\ge h\). Otherwise apply the compact
+analytic estimate to the square alone, giving \(O(m^{k+1})\).
+Each of the remaining \(2a\) pairs contributes \(O(h^k)\), since
+\(u^k\sum_{\ell\ge1}\ell^{k-1}e^{-u\ell}\) is bounded for \(u>0\).
+
+For the variance lower bound, each pair in \eqref{eq:varpair}
+contributes \(t^{-2}(W(tu)-W(tw))\), where
+\(W(z)=(z/(2\sinh(z/2)))^2\), interpreted by limits at zero.
+This function is decreasing on the positive half-line and
+\(-W'(z)\gg z\) on \([0,2]\), since the ratio has positive limit
+\(1/6\) at zero and is positive elsewhere. When \(tm\le1\),
+integration gives a contribution \(\gg m^3\) from the square.
+When \(tm>1\), keep \(1\le u\le h/2\) there and use
+\(W(1/2)>W(1)\) to obtain \(\gg h^3\). This suffices if \(m\ge h\).
+If \(m<h\), then \(b=B\). The block \(G(a,b)\) alone supplies
+\(\gg\min(a,h)h^2\), by integration over all its pairs when \(tb\le1\)
+and by retaining \(1\le u\le\min(a,h/2)\) otherwise. All contributions
+are nonnegative. This proves the lemma.
+\end{proof}
+
+We give the same local limit argument for two choices of radius.
+For a finite sequence \(c\), extend it by zero and put
+\(\nabla c_k=c_k-c_{k-1}\). An exact identity is
+\begin{equation}\label{eq:det}
+ c_j^2-c_{j-1}c_{j+1}
+ =(\nabla c_j)(\nabla c_{j+1})-c_j\nabla^2 c_{j+1}.
+\end{equation}
+For a nonzero polynomial \(P\) with nonnegative coefficients define,
+with \(\ii=\sqrt{-1}\),
+\[
+ \normchar{P}{u}(\theta)=\frac{P(e^{-u+\ii\theta})}{P(e^{-u})}.
+\]
+
+\begin{lemma}\label{lem:transfer}
+Let \(H\to\infty\), let \(u,c\) be real and let \((j-c)/H\to y\).
+All these quantities may depend on the sequence. Suppose that
+\[
+ \Psi(x)=e^{-\ii cx/H}\normchar{F}{u}(x/H)\,\ind_{\{|x|\le\pi H\}}
+\]
+converges in \(L^1((1+x^2)\,\dd x)\) to the characteristic function
+of a variable with continuous density \(p\), and \(p(y)>0\).
+Then for \(p_k^*=\Prob_u(J=k)\), \(e=0,1,2\), and fixed integer \(i\),
+\begin{equation}\label{eq:local}
+ H^{e+1}\nabla^e p^*_{j+i}\longrightarrow p^{(e)}(y),\qquad
+ H^2\gap\longrightarrow -(\log p)''(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fourier inversion gives the first expression as the integral of
+\[
+ \frac1{2\pi}e^{-\ii x(j+i-c)/H}
+        [H(1-e^{\ii x/H})]^e\Psi(x).
+\]
+The bracket tends to \(-\ii x\) and has modulus at most \(|x|\).
+The weighted convergence allows replacement of \(\Psi\) by its
+limit and then differentiation of the limiting inverse transform.
+Apply \eqref{eq:det} to \(p^*\), divide by \((p_j^*)^2\), and use
+invariance of the relative gap under exponential tilting.
+\end{proof}
+
+\section{When the effective size grows}\label{sec:gauss}
+
+\begin{proposition}\label{prop:gaussian}
+If \(R\to\infty\), then \(V\gap\to1\).
+\end{proposition}
+
+Take \(\sigma=\sqrt V\). For the transfer lemma with
+\(H=\sigma,\ c=j,\ u=t\), Lemma~\ref{lem:scales} gives
+\[
+ \log\big(e^{-\ii j\theta}\normchar{F}{t}(\theta)\big)
+ =-V\theta^2/2+O(Rh^3|\theta|^3)
+ \qquad(|\theta|\le c_0/h).
+\]
+The real part is at most \(-V\theta^2/4\) for
+\(|\theta|\le\varepsilon/h\) with \(\varepsilon>0\) sufficiently small.
+For fixed \(x=\sigma\theta\) the remainder is
+\(O(|x|^3/\sqrt R)\), and \(\varepsilon\sigma/h\to\infty\).
+Thus on this arc the required weighted convergence to \(e^{-x^2/2}\)
+follows by dominated convergence. For fixed \(\varepsilon>0\) it remains to prove
+\begin{equation}\label{eq:outer}
+ \sigma\int_{\varepsilon/h\le|\theta|\le\pi}
+   (1+\sigma^2\theta^2)|\normchar{F}{t}(\theta)|\,\dd\theta=o(1).
+\end{equation}
+Constants in this section may depend on \(\varepsilon\) and on fixed
+comparison constants. Since \(R\le2h\), we have \(\sigma\ll h^{3/2}\). A uniform bound
+\(o(h^{-9/2})\) on any part of the arc suffices there.
+Exponential decay in \(R\) alone can be insufficient when \(h\)
+is arbitrarily large compared with \(R\).
+
+\subsection*{One rectangle}
+For \(H_0\) consecutive integers we will use
+\begin{equation}\label{eq:geom}
+ H_0-\left|\sum_{k=1}^{H_0}e^{\ii k\theta}\right|
+ \gg H_0\min(1,H_0^2\theta^2)
+ \qquad(H_0\ge4,\ |\theta|\le\pi).
+\end{equation}
+When \(|\theta|\ge4/H_0\), the geometric sum is at most
+\(\pi/|\theta|\) in modulus. Otherwise subtract its squared modulus
+from \(H_0^2\), retain \(k\le H_0/4\) in
+\(2\sum_{k=1}^{H_0-1}(H_0-k)(1-\cos(k\theta))\), and divide by at most
+\(2H_0\).
+
+\begin{lemma}\label{lem:rectangle}
+Suppose \(x,y\ge1\) are integers, \(y\ge c h\) and \(x+y\le C B\),
+for fixed \(c,C>0\), with \(h=\min(B,1/t)\to\infty\) and \(t\ge0\).
+For \(\varepsilon/h\le|\theta|\le\pi\),
+\begin{equation}\label{eq:bern}
+ |\normchar{G(x,y)}{t}(\theta)|
+ \ll\sqrt h\,e^{-c'\min(x,h)}
+\end{equation}
+for some \(c'>0\). Moreover \eqref{eq:outer} holds with \(G(x,y)\)
+in place of \(F\) whenever \(R\to\infty\), \(R\ll\min(x,h)\)
+and \(\sigma\asymp h\sqrt R\).
+\end{lemma}
+
+\begin{proof}
+Put \(\rho=e^{-t}\), \(n=x+y\). Use the conditional Bernoulli
+representation of Qin \cite[Lemma 3.3 and Section 3.2]{Qin}.
+See also \cite{DavisB} for a choice of neighboring modes in
+balanced rectangles. Take independent Bernoulli variables \(X_i\),
+\(1\le i\le n\), with odds \(v\rho^i\), where
+\[
+ v=\rho^{-x}(1-\rho^x)/(1-\rho^{y+1})
+\]
+is interpreted by continuity at \(t=0\). Conditional on
+\(T=\sum_i X_i=x\), the law of \(\sum_i iX_i\) has characteristic
+function \(\normchar{G(x,y)}{t}\) up to a phase, by the subset formula.
+The consecutive probability ratio at counts \(s,s-1\) is
+\[
+ v\rho^s\frac{1-\rho^{n-s+1}}{1-\rho^s}.
+\]
+It decreases in \(s\) and is one at \(s=x\). Thus \(x\) is a mode.
+
+We have \(\Var T=O(h)\). For \(h=B\) use \(n=O(h)\).
+Otherwise the Bernoulli variances are sampled from
+\(v e^{-tu}/(1+v e^{-tu})^2\), a unimodal function of integral
+\(1/t=h\) on \(\R\) and height at most \(1/4\).
+Counting integers in each superlevel interval bounds the sum
+by \(h+1/4\). Chebyshev's inequality puts a fixed fraction of the
+mass on \(O(\sqrt h)\) integers, so \(\Prob(T=x)\gg h^{-1/2}\).
+
+On a block of \(H_0\asymp h\) consecutive indices starting at \(x\),
+each variance is \(\gg\min(x,h)/h\). Indeed the odds at \(x+i\) are
+\(\rho^i(1-\rho^x)/(1-\rho^{y+1})\). For \(h=B\) they are comparable
+to \(x/(y+1)\) on the block. For \(h<B\) the denominator is bounded
+below and \(t=1/h\). In either case the odds are bounded above.
+A Bernoulli variable of variance \(w\) has squared characteristic
+modulus \(1-4w\sin^2(z/2)\) at \(z\). Fourier inversion in \(T\)
+therefore bounds the modulus before division by \(\Prob(T=x)\) by
+\[
+ \exp\left(-c_1\frac{\min(x,h)}h
+ \inf_\alpha\sum_{i=1}^{H_0}\sin^2((\alpha+i\theta)/2)\right).
+\]
+The infimum is half the left side of \eqref{eq:geom}, proving
+\eqref{eq:bern}. This argument also works when \(tB\) is unbounded.
+
+For the integral assertion \eqref{eq:bern} suffices if
+\(x\ge h^{1/8}\). For smaller \(x\), take independent positions
+\(J_1,\ldots,J_x\) with probabilities
+\[
+ p_i=\rho^i\Big/\sum_{j=1}^n\rho^j,\quad 1\le i\le n,\qquad
+ S_\ell=\sum_k p_k^\ell e^{\ii\ell k\theta}.
+\]
+The denominator is \(\asymp h\), by its first \(\asymp h\)
+terms and either \(n=O(h)\) or the infinite geometric sum.
+Thus \(\max p_i\ll1/h\) and the probability of distinct positions is
+at least \(1-O(x^2/h)\ge1/2\). Conditional on distinctness, denoted
+by \(\mathcal D\), the resulting subset has the desired tilted law.
+
+To keep the loss from collisions inside a power, observe that
+\(\ind_{\mathcal D}=\det(\ind_{\{J_i=J_j\}})_{1\le i,j\le x}\).
+Expanding by permutations and taking expectations gives
+\[
+ \E\left[e^{\ii\theta\sum_iJ_i}\ind_{\mathcal D}\right]
+ =\sum_{\pi\in\mathfrak S_x}\operatorname{sgn}(\pi)
+       \prod_{C\ \mathrm{cycle\ of}\ \pi} S_{|C|}.
+\]
+For \(\ell\ge2\),
+\(|S_\ell|\le(\max p_i)^{\ell-1}\le(C_1/\sqrt h)^\ell\).
+There are at most \(\binom{x}{k}k!\le\binom{x}{k}x^k\) permutations
+moving exactly \(k\) indices. Consequently
+\begin{equation}\label{eq:cycle}
+ |\normchar{G(x,y)}{t}(\theta)|
+ \le 2\left(|S_1|+C_1x/\sqrt h\right)^x .
+\end{equation}
+
+For \(z=h|\theta|\ge\varepsilon\),
+\(|S_1|\le\min(1-c_\varepsilon,C_2/z)\).
+The first bound follows by extracting a fixed positive proportion of
+a uniform law on the first \(\asymp h\) positions and applying
+\eqref{eq:geom}. The second follows by summing a geometric progression,
+using \(|1-\rho e^{\ii\theta}|\gg|\theta|\).
+For \(z\le h^{1/4}\), the additional term in \eqref{eq:cycle}
+is at most \(\min(c_\varepsilon/2,1/z)\) for large \(h\).
+Use the resulting constant base below one up to
+\(Z=2(C_2+1)+\varepsilon\) and the bound
+\(2((C_2+1)/z)^x\) thereafter. The weighted measure in
+\eqref{eq:outer} is \(O(R^{3/2}(1+z^2)\,\dd z)\) on either side.
+Since \(x\gg R\to\infty\), the integral up to \(h^{1/4}\) is
+\[
+ \ll R^{3/2}\left(e^{-c_3x}+
+      (1+Z^3)\frac{2^{-x}}{x-3}\right)=o(1).
+\]
+For \(z\ge h^{1/4}\), \eqref{eq:cycle} is at most
+\(2(C_3h^{-1/4})^x=o(h^{-9/2})\). This completes the proof.
+\end{proof}
+
+\subsection*{Finding rectangles in positive sums}
+For \(\rho=e^{-t}\), normalize the summands in \eqref{eq:posF}
+at \(q=\rho\) to weights \(W_s\) of total mass one. Normalized moduli
+of the individual polynomial factors are at most one. Hence the
+modulus for \(F\) is bounded by the weighted average of the moduli
+of any choice of one factor per summand. Write \([u]_\rho=[u](\rho)\).
+Then
+\begin{equation}\label{eq:W}
+ \frac{W_{s+1}}{W_s}
+ =\rho^{m+2s+1}\frac{[a-s]_\rho[b-s]_\rho}
+                      {[s+1]_\rho[m+s+1]_\rho}
+ \le\frac{(a-s)(b-s)}{(s+1)(m+s+1)},
+\end{equation}
+by \(u\rho^{u-1}\le[u]_\rho\le u\).
+Except on mass \(O(e^{-c a})\), one can choose a rectangle \(G(x,y)\)
+with \(x\ge a/2\), \(y\ge b/5\), \(x+y\le a+b\).
+Indeed, for \(s\le a/2\) take \(G(a-s,b-s)\). For \(s>a/2\)
+take \(G(2s,a+b-2s)\). This works unless \(b<5a/4\) and \(s>7a/8\)
+simultaneously. In that case \eqref{eq:W} is at most \(2/9\) from
+\(s\ge3a/4\) on, giving the stated mass bound by a geometric sum.
+
+We will also need the following bound for the second expansion.
+For \(d=\min(m,h)\to\infty\), \(0\le s\le d/8\) and any fixed
+\(\beta>0\),
+\begin{equation}\label{eq:T}
+ \sup_{\beta/d\le|\theta|\le\pi}
+ |\normchar{T_{m,s}}{t}(\theta)|\ll_\beta e^{-c_\beta d}.
+\end{equation}
+Here \(d=\min(m,1/t)\). In \eqref{eq:posT} the ratio of consecutive
+weights at \(\ell+1,\ell\) equals
+\[
+ \rho^{2\ell+s+1}
+ \frac{[m-s-\ell]_\rho[m-\ell]_\rho}
+      {[\ell+1]_\rho[s+\ell+1]_\rho}.
+\]
+For \(0\le\ell\le c_4d\) this is at least two for small enough
+absolute \(c_4>0\) and large \(d\). Indeed \(t\le1/d\), both
+numerator brackets are \(\gg d\) by retaining their first
+\(\lfloor d/2\rfloor\) terms, and the denominator is \(O(c_4 d^2)\).
+The outside power is bounded below. The mass for
+\(\ell<c_4d/2\) is therefore exponentially small in \(d\).
+The weight at \(m-s-\ell\) is \(\rho^{m(m-s-2\ell)}\le1\) times
+the one at \(\ell\) in this range. Apart from these two tails both
+last indices of \(F_{s,\ell,m-s-\ell}\) are \(\gg d\).
+Apply the preceding rectangle selection to each such entry with the
+last indices sorted. Apart from exponentially small mass we obtain
+rectangles of both sides \(\gg d\) and side sum at most \(m\).
+Use \eqref{eq:bern} with \(B=m,\ h=d\) and absorb \(\sqrt d\)
+into the exponential. This proves \eqref{eq:T}.
+
+For later use, the square alone satisfies, uniformly for \(m\) large
+and every \(0\le u\le1/m\),
+\begin{equation}\label{eq:sq}
+ |\normchar{\sqr}{u}(\theta)|\le
+ \begin{cases}
+ e^{-c_5m^3\theta^2}, & |\theta|\le\beta_0/m,\\
+ C_\beta e^{-c_\beta m}, & \beta/m\le|\theta|\le\pi
+ \quad(\text{any fixed }\beta>0).
+ \end{cases}
+\end{equation}
+The first estimate follows from Lemma~\ref{lem:scales} at scale \(m\),
+with variance \(\gg m^3\) and third derivative \(O(m^4)\), taking
+\(\beta_0>0\) small. The second is \eqref{eq:bern} at the same scale.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:gaussian}]
+Choose a small absolute \(\delta\in(0,1/8]\), to be fixed below.
+If \(a\ge\delta d^3/h^2\), then
+\(\min(a,h)\gg_\delta R\) and \(b\gg_\delta h\).
+Indeed, when \(m<h\) we have \(b=B\), and when \(m\ge h\) we
+have \(a\ge\delta h\).
+For the rectangles selected in \eqref{eq:posF},
+Lemma~\ref{lem:rectangle} gives \eqref{eq:outer} uniformly.
+Indeed the comparison constants depend only on \(\delta,\varepsilon\).
+Failure of uniformity would select a sequence of such rectangles
+contradicting the integral assertion of the lemma.
+Discarded mass occurs only if \(b<5a/4\), in which case \(a\gg_\delta h\)
+and its total contribution is negligible.
+
+Otherwise \(a<\delta d^3/h^2\le d/8\), and
+\(d^3\asymp R h^2\). In particular \(d\ge h^{2/3}\) eventually.
+Every term of \eqref{eq:posF} contains a factor covered by
+\eqref{eq:T}, giving \eqref{eq:outer} on
+\(|\theta|\ge\beta/d\) for any fixed \(\beta>0\).
+Take \(\beta\le\min(\varepsilon,\beta_0,1/4)\).
+An interval \(\varepsilon/h\le|\theta|<\beta/d\) remains only
+when \(d=m<h\). Use \eqref{eq:product} there. Each normalized ratio
+has modulus \(|A_{b+w}/A_w|\) with
+\[
+ A_n=\frac{\sum_{k=0}^{n-1}\rho^k e^{\ii k\theta}}{[n]_\rho}.
+\]
+We have \(|A_{b+w}|\le1\), while \(w\le m+a\le2m\) gives
+\(|A_w|\ge\cos(w\theta)\ge e^{-C w^2\theta^2}\).
+By \eqref{eq:sq}, the modulus for \(F\) is at most
+\[
+ \exp(-c_5m^3\theta^2+C' a m^2\theta^2)
+ \le \exp(-c_5m^3\theta^2/2)
+\]
+on fixing \(\delta\) so that \(C'\delta\le c_5/2\).
+Since \(m^3\asymp\sigma^2\) and
+\(\varepsilon\sigma/h\to\infty\), this Gaussian tail suffices.
+In particular we used the ratios on the unit circle only where
+their normalized denominators are bounded away from zero.
+
+This proves \eqref{eq:outer}. Lemma~\ref{lem:transfer} now applies
+with \(y=0\) and the standard normal density, whose negative second
+logarithmic derivative is one.
+\end{proof}
+
+\section{Limits at bounded effective size}\label{sec:bounded}
+
+We now work along a sequence with \(R\) bounded and \(j\to\infty\).
+Since \(h\to\infty\), the integer \(a\) stays bounded,
+\(m=O(h^{2/3})\), and \(b=B\ge h\) eventually. In particular \(a\ge1\)
+by the convention for \(a=0\). Take a subsequence with \(a\) fixed,
+\(m\) fixed or tending to infinity, and
+\begin{equation}\label{eq:subseq}
+ b/h\to L\in[1,\infty],\qquad th\to\lambda\in[0,1],\qquad
+ s_m^2/h^2\to v\in[0,\infty).
+\end{equation}
+If \(L>1\), then \(h=1/t\) eventually and \(\lambda=1\).
+
+Let \(U\) have density proportional to \(e^{-\lambda x}\) on
+\((0,L)\), mean \(\mu\) and variance \(\tau^2\).
+Let \(p_\lambda\) be the density of the sum of \(2a\) independent
+copies of \(U\) and an independent normal of mean \(-\lambda v\)
+and variance \(v\), interpreted as zero when \(v=0\). Denote its
+mean and variance by
+\[
+ y=-\lambda v+2a\mu,\qquad v_*=v+2a\tau^2>0.
+\]
+If \(v=0\), then \(y>0\) and \(y\le aL\) for finite \(L\), since
+the density of \(U\) is nonincreasing. Thus \(p_\lambda(y)>0\)
+also in the absence of a Gaussian component.
+When \(\lambda=0\), centering and scaling to variance one give
+a finite instance of the convolutions of uniform sums with a
+normal law in Billey and Swanson \cite[(10), Theorem 1.15]{BS}.
+
+\begin{lemma}\label{lem:moments}
+Under \eqref{eq:subseq},
+\begin{equation}\label{eq:moments}
+ y_h=\frac{j-m^2/2}{h}\longrightarrow y,\qquad
+ \frac V{h^2}\longrightarrow v_*.
+\end{equation}
+In addition, \(\mu^2\le3\tau^2\).
+\end{lemma}
+\begin{proof}
+On any fixed complex disk about \(0\), as \(m/h\to0\),
+\begin{equation}\label{eq:sqmgf}
+ \log\frac{\sqr(e^{-z/h})}{\sqr(1)}
+ =-\frac{m^2z}{2h}+\frac{s_m^2z^2}{2h^2}
+   +O\big(m^5/h^4\big).
+\end{equation}
+Indeed, \(\log(\sinh(w/2)/(w/2))=w^2/24+O(|w|^4)\).
+The error constant depends on the disk. Here the error is \(o(1)\),
+also after two derivatives on a smaller disk by Cauchy's formula.
+For each of the \(2a\) remaining pairs of \eqref{eq:product}, multiply
+by the constant \(w/h\) to obtain
+\[
+ \left(\int_0^{(b+w)/h}e^{-zx}\,\dd x\right)
+ \frac{zw/h}{1-e^{-zw/h}} .
+\]
+Since \(w/h\to0\), this converges locally uniformly near \(\lambda\)
+to \(\int_0^L e^{-zx}\,\dd x\), with the singularity at zero removed.
+For \(L=\infty\) use \(\Re z>1/2\) near \(\lambda=1\).
+The limit is positive at \(\lambda\), so the first two logarithmic
+derivatives converge there, also when evaluated at \(z=th\).
+The negative first derivative and the second derivative of the
+logarithm of the product now give \eqref{eq:moments}.
+
+To compare \(\mu\) and \(\tau\), write the density \(g_U\) of \(U\)
+as a mixture of uniform densities on \((0,T)\). The mixing measure
+for \(T\) is \(-u g_U'(u)\,\dd u\) on \((0,L)\), plus mass
+\(L g_U(L-)\) at a finite \(L\). Integration against
+\(\ind_{\{0<x<u\}}/u\) recovers \(g_U(x)\), also for the infinite
+exponential law. Hence \(\mu=\E T/2\) and
+\(\E U^2=\E T^2/3\ge4\mu^2/3\).
+\end{proof}
+
+\begin{proposition}\label{prop:smooth}
+In any of the three cases
+\[
+ a\ge3,\qquad a=2\text{ and }m\to\infty,\qquad
+ a=1\text{ and }v>0,
+\]
+one has
+\begin{equation}\label{eq:smooth}
+ V\gap\longrightarrow v_*\big[-(\log p_\lambda)''(y)\big].
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:transfer} with \(H=h\), \(c=m^2/2\)
+and the auxiliary tilt \(u=1/h\). This choice keeps the radius
+\(\rho=e^{-1/h}\) strictly below one even if \(t=0\).
+The scale \(V\) in \eqref{eq:moments} still uses \(t\).
+At each fixed \(x\), the centered square contributes in the limit
+\(\exp(-\ii v x-vx^2/2)\) by \eqref{eq:sqmgf} at \(z=1-\ii x\)
+and \(z=1\). Each remaining pair contributes
+\[
+ \frac{1-e^{-L(1-\ii x)}}{(1-e^{-L})(1-\ii x)},
+\]
+where the terms \(e^{-L(1-\ii x)}\) and \(e^{-L}\) vanish if \(L=\infty\).
+The product is the characteristic function of the law with density
+\(p_1\), defined as \(p_\lambda\) with rate \(1\) and normal mean
+\(-v\). Exponential tilting gives
+\(p_\lambda(w)=\mathrm{const}\cdot e^{(1-\lambda)w}p_1(w)\)
+on the common support. The logarithmic second derivatives coincide.
+
+It remains to justify weighted convergence. Put \(M=m+a=o(h)\)
+and take a small fixed \(\beta>0\). Constants may depend on the
+fixed \(a\). For a slot \(w\in\Acal\) define
+\[
+ B_w(\theta)=\frac{1-\rho^w}{|1-\rho^w e^{\ii w\theta}|}\le1.
+\]
+The corresponding normalized numerator is bounded by an absolute
+constant since \(b\ge h\). For \(|\theta|\le\beta/M\), we have
+\(B_w(\theta)\ll(1+h|\theta|)^{-1}\) by
+\[
+ |1-\rho^w e^{\ii w\theta}|^2
+ =(1-\rho^w)^2+\rho^w|1-e^{\ii w\theta}|^2
+\]
+and \(w/h=o(1)\). Thus for \(a\ge2\), at \(x=h\theta\) the
+weighted integrand is bounded by
+\(C_a(1+x^2)(1+|x|)^{-2a}\), an integrable function.
+For \(a=1,\ v>0\) use also \eqref{eq:sq}, at the square's scale
+\(m\), with \(u=1/h\). Since \(m^3/h^2\to6v\), it gives a Gaussian
+majorant there. These inner intervals exhaust \(\R\) in \(x\).
+
+On the remaining angles \(\beta/M\le|\theta|\le\pi\) it suffices to show
+\begin{equation}\label{eq:farbounded}
+ h^3\int_{\beta/M\le|\theta|\le\pi}
+       |\normchar{F}{1/h}(\theta)|\,\dd\theta=o(1).
+\end{equation}
+The square contributes at most \(C_a e^{-c m}\) by \eqref{eq:sq}
+since \(M/m\to1\) if \(m\to\infty\). Increasing \(C_a\)
+covers bounded \(m\), including zero.
+When \(a=1,\ v>0\), this already suffices since \(h^3=O(m^{9/2})\).
+
+In the other cases \(h\) can grow arbitrarily quickly compared with
+\(m\). The slot \(w=1\) and at least one slot in each consecutive
+pair satisfy \(|1-e^{\ii w\theta}|\gg1/M\). For consecutive slots
+use the triangle inequality and \(|1-e^{\ii\theta}|\gg1/M\).
+Each selected slot gives \(B_w\ll M^2/h\). Also orthogonality
+of the geometric series gives
+\begin{equation}\label{eq:l2}
+ \int_{-\pi}^{\pi} B_w(\theta)^2\,\dd\theta
+ =2\pi\frac{1-\rho^w}{1+\rho^w}\ll M/h.
+\end{equation}
+If \(a\ge3\), select \(1\), one of \(2,3\), and one of \(m+1,m+2\).
+Use \eqref{eq:l2} and Cauchy--Schwarz on \(m+3\) for a further
+factor \(O(\sqrt{M/h})\) in the integral. Slots in different
+blocks of the list are separate even when their values coincide.
+The left side of \eqref{eq:farbounded} is
+\(O_a(e^{-cm}M^{13/2}/\sqrt h)=o(1)\).
+
+For \(a=2,\ m\to\infty\), select \(1\) and one of \(m+1,m+2\).
+Integrate the product of \(B_2\) and the unselected slot by
+Cauchy--Schwarz and \eqref{eq:l2}, summing the bounds for the two
+possible choices. The result in \eqref{eq:farbounded} is
+\(O(e^{-cm}M^5)=o(1)\). This proves the weighted convergence.
+Now \eqref{eq:local} for \(p_1\), the equality of logarithmic
+curvatures and \eqref{eq:moments} give \eqref{eq:smooth}.
+\end{proof}
+
+\section{Curvature of the limiting convolution}\label{sec:curve}
+
+For a positive twice differentiable density \(f\) write
+\(k_f=-(\log f)''\) on its positive support.
+The following bound has a strict margin above the constant needed
+in \eqref{eq:sharp}.
+
+\begin{proposition}\label{prop:curve}
+For the convolution defined in Section~\ref{sec:bounded}, if \(v>0\)
+or \(a\ge2\), then
+\[
+ v_* k_{p_\lambda}(y)\ \ge\ \frac1{14+4\sqrt6}\ >\ \frac1{24}.
+\]
+\end{proposition}
+
+\begin{proof}
+First suppose \(v>0\). Let \(Y_i\), \(1\le i\le a\), be independent
+sums of two independent copies of \(U\). Write
+\(S=\sum_i Y_i\) and \(Z=N+S\) with \(N\) the independent normal
+of mean \(-\lambda v\) and variance \(v\).
+Each \(Y_i\) has density \(g(u)\) proportional to
+\(e^{-\lambda u}d_L(u)\) on \((0,2L)\), where
+\[
+ d_L(u)=\min(u,2L-u)\quad(L<\infty),\qquad d_\infty(u)=u.
+\]
+Thus \(k_g=d_L^{-2}\) on the smooth pieces, and
+\((-\log g)'\) has an upward jump of \(2/L\) at a finite midpoint.
+
+\smallskip
+\noindent\emph{The convolution inequality.}
+We follow the conditional argument of Saumard and Wellner
+\cite[Section 7.1, (7.16)--(7.17)]{SW}. They trace the variance
+bound and the resulting convolution inequality to Theorems 4.1
+and 4.2, respectively, of Brascamp and Lieb (1976).
+We give details for the corner and the endpoints of \(g\). Suppose \(X\) has density \(f\)
+given by convolving the normal with any number of preceding factors,
+and assume \(0<k_f\le1/v\). The initial normal has this property.
+For an independent \(Y\) with density \(g\), denote by \(\E_z\)
+expectation under the density proportional to \(f(z-u)g(u)\) in
+\(u=Y\). Differentiating on the \(f\) side gives
+\begin{equation}\label{eq:score}
+ k_{f*g}(z)=\E_z k_f(z-u)-\Var_z((\log f)'(z-u)).
+\end{equation}
+Indeed \(f\) and its derivatives are bounded by Gaussian convolution.
+The function \((\log f)'\) has at most linear growth by the curvature
+bound, so its conditional second moment is finite.
+
+Restrict the conditional density to an interior compact interval
+\([l,r']\) and renormalize there, writing it as \(w=e^{-P}\).
+On each smooth piece,
+\(P''=k_f(z-u)+d_L(u)^{-2}>0\). At a corner \(P'\) jumps upward.
+Subtract the restricted mean from \((\log f)'(z-u)\) to obtain
+\(b(u)\), and put
+\[
+ B(u)=\frac1{w(u)}\int_l^u b(t)w(t)\,\dd t.
+\]
+The continuous function \(B\) vanishes at both endpoints and
+\(b=B'-P'B\) off the corner. Integrating by parts on each piece,
+\begin{align*}
+ I=\int b^2 w
+ &=\int\big((B')^2+P''B^2\big)w
+     +\sum [P'] B^2 w\ \ge\ \int P'' B^2 w,\\
+ I&=-\int b' B w .
+\end{align*}
+All integrals here are over \([l,r']\). The sum is over interior
+jumps, right limit minus left limit. The second identity uses
+\((Bw)'=bw\) and continuity across the corner.
+Cauchy--Schwarz gives \(I\le\int(b')^2 w/P''\).
+Exhaust the open support by compact intervals. The scores are square
+integrable under the full conditional law, the centering constants
+converge, and \(b'=k_f(z-u)\) gives \((b')^2/P''\le1/v\).
+Thus the variance bound passes to the limit. No derivative of the
+density at its support endpoints is required.
+
+Applying this estimate to \eqref{eq:score} yields
+\[
+ 0<\E_z\left[\frac{1}{1/k_f(z-u)+d_L(u)^2}\right]
+ \le k_{f*g}(z)\le 1/v.
+\]
+This proves the induction hypothesis at the next step. Jensen's
+inequality for reciprocals gives
+\[
+ \frac1{k_{f*g}(z)}
+ \le\E_z\left[\frac1{k_f(z-u)}+d_L(u)^2\right].
+\]
+Iterating from the final summand back to the normal, we obtain
+\begin{equation}\label{eq:cond}
+ \frac1{k_{p_\lambda}(y)}
+ \le v+\sum_{i=1}^{a}\cond{d_L(Y_i)^2}{Z=y}.
+\end{equation}
+For clarity, in successive integrations the density of each partial
+sum cancels its conditional normalizing denominator. The final joint
+density at \(Z=y\) is
+\(f_N(y-\sum_i u_i)\prod_i g(u_i)/p_\lambda(y)\), where \(f_N\) is
+the normal density. Thus the calculation holds pointwise in \(y\)
+by nonnegative integration, and the final second moments are finite.
+
+\smallskip
+\noindent\emph{Using the mean of the sum.}
+Set \(s_0=\E S=2a\mu\). At \(Z=y=s_0-\lambda v\) the original
+joint distribution of the \(Y_i\) is reweighted by
+\(\exp(-(S-s_0)^2/(2v))\). This is decreasing in \((S-s_0)^2\).
+The covariance identity used for \eqref{eq:sandwich} now gives
+\[
+ \cond{(S-s_0)^2}{Z=y}\le\E(S-s_0)^2=2a\tau^2.
+\]
+By exchangeability and Cauchy--Schwarz,
+\begin{equation}\label{eq:condmean}
+ \cond{Y_i}{Z=y}\le 2\mu+\sqrt{2/a}\,\tau
+ \le(2\sqrt3+\sqrt2)\tau,
+\end{equation}
+where the last step uses Lemma~\ref{lem:moments}.
+
+Each conditional marginal is log-concave. Its density is proportional
+to \(g(u)\) times the density of \(N+\sum_{k\ne i}Y_k\) at \(y-u\),
+and the latter density has positive curvature by the induction.
+For any nonnegative variable \(W\) with log-concave density \(f_W\)
+positive on an interval starting at zero,
+\(\E W^2\le2(\E W)^2\). Indeed, for its survival function \(H\),
+\[
+ \frac{H(x)}{f_W(x)}=\int_0^\infty
+ \frac{f_W(x+t)}{f_W(x)}\,\dd t
+\]
+is nonincreasing on the interior, by concavity of \(\log f_W\)
+and zero extension. Thus \((\log H)'=-f_W/H\) is nonincreasing,
+and \(H(x+t)\le H(x)H(t)\) since \(H(0)=1\). Integration over
+\(x,t\ge0\) proves the second moment bound. Consequently
+\eqref{eq:cond}--\eqref{eq:condmean} and \(d_L(u)\le u\) give
+\[
+ \frac1{k_{p_\lambda}(y)}
+ \le v+2a(2\sqrt3+\sqrt2)^2\tau^2
+ \le (14+4\sqrt6)v_*.
+\]
+
+Finally suppose \(v=0\) and \(a\ge2\). For finite \(L\) the density
+of \(S\) is proportional to
+\[
+ e^{-\lambda x}\sum_{\ell=0}^{2a}(-1)^\ell\binom{2a}{\ell}
+                   (x-\ell L)_+^{\,2a-1},
+ \qquad u_+=\max(u,0).
+\]
+This follows by inclusion-exclusion on the upper bounds of the
+\(2a\) summands in the simplex, or by convolution. For \(L=\infty\)
+use the gamma density proportional to \(x_+^{2a-1}e^{-x}\).
+In both cases the density, extended by zero, has bounded continuous
+derivatives through order two. Convolve it with the normal of mean
+\(-\lambda v\) and variance \(v>0\), then let \(v\downarrow0\).
+At the moving mean these derivatives and the density converge to
+their values at \(2a\mu\), by dominated convergence. Since the
+limiting density is positive there, the asserted bound persists.
+\end{proof}
+
+\section{Four short factors and a pole at minus one}\label{sec:four}
+
+We retain \eqref{eq:subseq}, now with \(a=2\) and \(m\) fixed,
+\(m\notin\{0,2\}\). In particular \(v=0\).
+We prove that along this subsequence
+\begin{equation}\label{eq:both}
+ \liminf V\gap>1/24,\qquad \limsup V\gap<\infty .
+\end{equation}
+In the partial fraction method for fixed shapes \cite{Davis}, a
+secondary pole can be discarded when its order is strictly less than
+the order at \(1\) after two differences. We must keep the case of
+equal orders.
+
+\subsection*{The polar coefficients}
+Write \(F=P(q)\prod_{w\in\Acal}(1-q^{b+w})\), where
+\[
+ P(q)=\frac{\sqr(q)}{(1-q)(1-q^2)(1-q^{m+1})(1-q^{m+2})}.
+\]
+At \(1\) the pole has order four, with coefficient \(A\) of
+\((1-q)^{-4}\). At \(-1\) the order is at most two, with coefficient
+\(E\) of \((1+q)^{-2}\). Directly,
+\[
+ A=\frac{\binom{2m}m}{2(m+1)(m+2)},\qquad
+ E=
+ \begin{cases}
+  \binom{m}{m/2}/(8(m+2)),&m\text{ even},\\
+  0,&m\text{ odd}.
+ \end{cases}
+\]
+Indeed \(\sqr(-1)\) vanishes for odd \(m\) and equals \(\binom m{m/2}\)
+for even \(m\), by canceling even exponents in the product and using
+\((1-q^{2r})/(1+q)\to2r\). All other poles are simple, if present,
+since no integer larger than two divides two of the four denominator
+exponents. Thus for \(n\ge0\)
+\begin{equation}\label{eq:partial}
+ [q^n]P=C(n)+(-1)^n En+O_m(1),
+ \qquad C(n)=A n^3/6+O_m((1+n)^2),
+\end{equation}
+where \(C\) is a cubic polynomial. The bounded remainder includes
+a possible polynomial part of the rational function.
+Set \(\rho_m=4E/A\). For even \(m\) one obtains
+\[
+ \rho_m=\frac{(m+1)\binom m{m/2}}{\binom{2m}m},\qquad
+ \frac{\rho_{m+2}}{\rho_m}=
+ \frac{(m+1)(m+3)}{(2m+1)(2m+3)}.
+\]
+Since \(\rho_4=3/7\), the exclusions imply \(0\le\rho_m\le3/7\).
+
+\subsection*{From the poles to the discrete gap}
+By \eqref{eq:moments}, \(j/b\to x\in[0,2]\).
+If \(x=0\), then \(L=\infty\), \(j/h\to4\) and \(V/j^2\to1/4\).
+Eventually \(j+1\le b\), so \eqref{eq:partial} applies directly to
+the three coefficients. We have \(f_j\sim Aj^3/6\), both first
+differences are asymptotic to \(Aj^2/2\), and
+\[
+ \nabla^2 f_{j+1}=Aj-4(-1)^j Ej+O_m(1).
+\]
+Using \eqref{eq:det} gives \(j^2\gap=3+6(-1)^j\rho_m+o(1)\),
+so the lower limit in \eqref{eq:both} is at least \(3/28\)
+and the upper limit is finite.
+
+Now take \(x>0\). Then \(L<\infty\), \(x=4\mu/L\) and
+\(V/j^2\to\tau^2/(4\mu^2)\). Put
+\[
+ g(x)=\{x^3-4(x-1)_+^3\}/6,\qquad 0\le x\le2.
+\]
+We claim
+\begin{equation}\label{eq:fourlimits}
+ \frac{f_j}{Ab^3}\to g(x),\qquad
+ \frac{\nabla f_{j+i}}{Ab^2}\to g'(x)\quad(i=0,1),\qquad
+ \frac{\nabla^2 f_{j+1}}{Ab}=g''(x)-(-1)^j\rho_m x+o(1).
+\end{equation}
+Expand the numerator by subsets \(I\) of the four slots, with shift
+\(d_I=\sum_{w\in I}(b+w)\) and sign \((-1)^{|I|}\).
+Extend each sequence in \eqref{eq:partial} by zero at negative indices.
+The differences of order \(e=0,1,2\) of the polynomial part, evaluated
+at \(j+i-d_I\) and divided by \(Ab^{3-e}\), tend to
+\((x-|I|)_+^{3-e}/(3-e)!\). Indeed when \(x=|I|\) the shifted
+argument is \(o(b)\) and the corresponding differences at index \(n\)
+are \(O_m((1+n_+)^{3-e})\). Summing produces the derivatives of
+\(g\), including at the knots \(1,2\).
+
+The alternating term is negligible in the first two limits.
+At the second difference it contributes
+\[
+ -4(-1)^j E \sum_I (-1)^{|I|+d_I}(j-d_I)_++O_m(1).
+\]
+The four single shifts have two of each parity. Grouping the signs
+by subset size gives the generating polynomial
+\((1-z)^2(1+z)^2=(1-z^2)^2\). Thus the signed sum divided by \(b\)
+tends to \(x-2(x-2)_++(x-4)_+=x\).
+All errors \(O_m(1)\) remain bounded under two differences.
+This proves \eqref{eq:fourlimits}.
+
+On \(0<x\le2\) one has \(g(x)>0\) and
+\begin{equation}\label{eq:g4}
+ (g')^2-gg''\ge xg/2.
+\end{equation}
+There is equality through \(x=1\). For \(x=1+w,\ 0\le w\le1\),
+twelve times the difference is \(4w(2-3w^2+3w^3)\ge0\),
+since \(w^2(1-w)\le4/27\). By \eqref{eq:det} and
+\eqref{eq:fourlimits},
+\begin{align*}
+ j^2\gap
+ &=x^2\frac{(g')^2-gg''+(-1)^j\rho_m xg}{g^2}+o(1),\\
+ \liminf j^2\gap &\ge \frac{x^3}{14g(x)} .
+\end{align*}
+In particular the upper limit in \eqref{eq:both} is finite.
+
+\subsection*{Comparison with the tilted variance}
+If \(x\ge3/2\), then
+\[
+ \frac{x^3}{g(x)}=\frac6{1-4(1-1/x)^3}\ge\frac{162}{23}>7.
+\]
+As \(\tau^2/(4\mu^2)\ge1/12\), this gives the required strict lower bound.
+If \(0<x\le3/2\), then \(\mu/L\le3/8\). Put \(z=\lambda L\).
+For \(z>0\) the mean on the unit interval of the law with density
+proportional to \(e^{-zu}\) equals \(1/z-1/(e^z-1)\), with value
+\(1/2\) at zero. It is strictly decreasing, its derivative being
+minus the variance, and at \(1\) it exceeds \(3/8\) since \(e>13/5\).
+Thus \(z>1\). Differentiating the mean gives
+\begin{equation}\label{eq:ratio}
+ \frac{\tau^2}{\mu^2}
+ =\frac{(e^z-1)^2-z^2 e^z}{(e^z-1-z)^2}>\frac25 .
+\end{equation}
+Indeed five times the numerator minus twice the denominator has
+no terms below degree four. Its coefficients of \(z^n/n!\) for
+\(n\ge4\) are \(3(2^n-2)+9n-5n^2\). They start at \(-2,10\),
+and the forward difference \(3\cdot2^n+4-10n\) is positive for
+\(n\ge5\). The degree four and five terms together are positive
+for \(z>1\). Since \(x^3/g(x)\ge6\), we obtain
+\(\liminf V\gap>(1/10)(6/14)>1/24\). This proves \eqref{eq:both}.
+
+\section{Two intervals and a \texorpdfstring{\(q\)}{q}-Catalan factor}\label{sec:two}
+
+The remaining case of \eqref{eq:subseq} is \(a=1,\ v=0\).
+Here \(s_m=o(h)\) and the limiting density can have a corner.
+In \eqref{eq:product} the factorization becomes
+\begin{equation}\label{eq:cat}
+ F=C_m(q)[B_1][B_2],\qquad C_m(q)=\sqr(q)/[m+1],\qquad
+ B_1=b+1,\quad B_2=b+m+1 .
+\end{equation}
+Write \(C=C_m(1)=\binom{2m}m/(m+1)\), \(\nu=m(m-1)/2\),
+and \(c_i=[q^i]C_m(q)/C\), with zero extension.
+
+\subsection*{The relevant gap in the support}
+By the \(q\)-hook formula, \(q^m C_m\) is the major index polynomial
+of the two-row rectangle \((m,m)\) for \(m\ge1\). Its missing
+coefficients are a special case of Billey, Konvalinka and Swanson
+\cite[Theorems 1.1 and 2.11]{BKS}. See also the two-row application
+in Archuleta \cite[p.~4]{Arch}. We verify directly what we need.
+
+\begin{lemma}\label{lem:cat}
+The \(c_i\) form a probability distribution symmetric about \(\nu\).
+For \(0\le k\le\lfloor m^2/2\rfloor\), \(c_k=0\) holds precisely
+when \(m\ge2\) and \(k=1\).
+\end{lemma}
+\begin{proof}
+The case \(m=0\) is immediate. If \(e>1\) divides \(m+1\), the
+order of vanishing of \(\sqr\) at a primitive \(e\)-th root is
+\(\lfloor2m/e\rfloor-2\lfloor m/e\rfloor=1\).
+Thus \([m+1]\) divides \(\sqr\), and \(C_m\) is reciprocal of
+degree \(2\nu\). With \(g_i=[q^i]\sqr\) and zero extension,
+\begin{equation}\label{eq:catcoeff}
+ C c_k=\sum_{\ell\ge0}(g_{k-\ell(m+1)}-g_{k-1-\ell(m+1)}).
+\end{equation}
+
+For completeness, \(g_i\) is nondecreasing through the lower
+middle. On an orthonormal basis \(e_0,\ldots,e_{2m-1}\), set
+\(U e_i=\sqrt{(i+1)(2m-1-i)}\,e_{i+1}\), with last image zero,
+and put \(D_*=U^*\). Extend both as derivations on the \(m\)-th
+exterior power. They remain adjoint on the orthonormal wedge basis.
+On wedges of index sum \(\ell\), the commutator \(D_*U-UD_*\)
+acts by \(m(2m-1)-2\ell=m^2-2i\), where \(i=\ell-\binom m2\),
+by summing the one-vector commutators.
+The subset interpretation gives dimension \(g_i\) for this level.
+The identity
+\(\|U x\|^2-\|D_*x\|^2=(m^2-2i)\|x\|^2\)
+makes \(U\) injective into the next level when \(i<m^2/2\).
+
+Hence \eqref{eq:catcoeff} has nonnegative summands for
+\(k\le m^2/2\), which suffices for nonnegativity everywhere by symmetry.
+For \(r=k\bmod(m+1)\), if \(r=0\) the sum includes \(g_0-g_{-1}=1\).
+If \(2\le r\le m\), it includes \(g_r-g_{r-1}>0\) because partitions
+in this range are unrestricted and the partition \((r)\) has no ones.
+If \(r=1\) and \(k>1\), then \(m+2\le k\le m^2/2\), forcing \(m\ge4\).
+The sum includes \(g_{m+2}-g_{m+1}>0\). Indeed, from all partitions
+of \(m+1\) the square deletes two, a single row or a single column.
+At \(m+2\) it deletes four, the rows \((m+2),(m+1,1)\) and their
+conjugates. The unrestricted difference counts partitions of
+\(n=m+2\) without ones and is at least three, using
+\((n),(n-2,2),(n-3,3)\). Finally \(g_1-g_0=0\) gives the claimed
+gap for \(k=1,\ m\ge2\).
+\end{proof}
+
+\subsection*{A local estimate for the kernel}
+\begin{lemma}\label{lem:catlocal}
+As \(m\to\infty\), writing \(s=s_m\) and
+\(\phin(w)=e^{-w^2/2}/\sqrt{2\pi}\), we have
+\begin{equation}\label{eq:catlocal}
+ c_\ell\ll s^{-1}e^{-|\ell-\nu|/s},\qquad
+ s c_\ell\longrightarrow\phin(w)
+ \quad\text{if }(\ell-\nu)/s\to w\in\R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For \(z=(-1+\ii x)/s\) and \(|x|\le\pi s\), consider
+\(A(x)=e^{-\nu z}C_m(e^z)/C\), extended by zero elsewhere.
+For fixed \(x\), \eqref{eq:sqmgf} at scale \(s\asymp m^{3/2}\)
+shows \(A(x)\to e^{(-1+\ii x)^2/2}\), since \(m/s\to0\),
+\(m^5/s^4\to0\), \(m^2/2-\nu=m/2\), and
+\([m+1](e^z)/(m+1)\to1\).
+For \(\rho=e^{-1/s}\) we have
+\[
+ \frac{[m+1](\rho)}{|[m+1](\rho e^{\ii x/s})|}
+ \le\frac{|1-\rho e^{\ii x/s}|}{1-\rho}\ll1+|x|.
+\]
+The bound follows by taking moduli in the geometric quotient.
+As \(A(0)\) is bounded, \eqref{eq:sq} with \(u=1/s\) gives an
+integrable majorant \(C'(1+|x|)e^{-c x^2}\) on
+\(|x|\le\beta_0s/m\). The remaining integral is \(O(s^2e^{-c'm})\).
+Thus convergence holds in \(L^1(\dd x)\).
+
+The inverse Fourier transform of \(A\) at
+\(w_\ell=(\ell-\nu)/s\) equals \(s c_\ell e^{-w_\ell}\).
+It is uniformly bounded and for \(w_\ell\to w\) tends to
+\(e^{1/2}\phin(w+1)=e^{-w}\phin(w)\).
+This proves the limit and the upper bound to the left of \(\nu\).
+Symmetry gives the upper bound on the other side.
+\end{proof}
+
+\subsection*{Slopes of the interval product}
+Let \(u_j=f_j/C\) and \(H(k)=\sum_{\ell\le k}c_\ell\).
+The sequence of \([B_1][B_2]\) has the following extension to the
+real line,
+\[
+ T(x)=\max\{0,\min(x+1,b+1,2b+m+1-x)\}.
+\]
+It is \(1\)-Lipschitz, and \(u_j=\sum_\ell c_\ell T(j-\ell)\).
+By \eqref{eq:catlocal}, or directly for fixed \(m\),
+\[
+ \sum_\ell c_\ell|\ell-\nu|\ll 1+s_m=o(h),\qquad
+ \sup_\ell c_\ell\ll(1+s_m)^{-1}.
+\]
+The constants can be absolute by enlarging them for finitely many
+small \(m\). Since \((j-\nu)/h\to y=2\mu>0\), with \(y\le L\)
+if \(L\) is finite, \(T(j-\nu)/h\to y\) even at \(y=L\).
+The Lipschitz bound and \eqref{eq:moments} imply
+\begin{equation}\label{eq:height}
+ u_j/h\to2\mu,\qquad V/u_j^2\to\tau^2/(2\mu^2)\ge1/6 .
+\end{equation}
+Multiplication of \eqref{eq:cat} by \(1-q\) and \((1-q)^2\) gives
+\begin{align}
+ \nabla u_j
+ &=H(j)-H(j-B_1)-H(j-B_2)+H(j-B_1-B_2),\label{eq:slope}\\
+ \nabla^2 u_{j+1}
+ &=c_{j+1}-c_{j+1-B_1}-c_{j+1-B_2}+c_{j+1-B_1-B_2}.\label{eq:curve}
+\end{align}
+In particular \(|\nabla u_j|\le1\) by the slope of \(T\), and
+\(|\nabla^2 u_{j+1}|\le4\sup_\ell c_\ell\). From \eqref{eq:det} and
+\eqref{eq:height},
+\begin{equation}\label{eq:thinupper}
+ |\gap|=O\left(h^{-2}+\frac1{h(1+s_m)}\right)
+\end{equation}
+along the subsequence, where the constant may depend on its limits.
+
+\subsection*{Fixed \(m\)}
+Put \(k=j-b\le\lfloor m^2/2\rfloor\).
+As \(j,b\to\infty\), the finite support of \(c\) gives eventually
+\[
+ \nabla u_j=1-H(k-1)-H(k-m-1),\qquad
+ \nabla^2 u_{j+1}=-c_k-c_{k-m}.
+\]
+For \(k<0\) both first differences in \eqref{eq:det} are one
+and the second difference vanishes, giving
+\(\liminf V\gap\ge1/6\) on such a subsequence.
+Otherwise take a further subsequence with \(k\ge0\) fixed.
+When \(c_k+c_{k-m}>0\), the term
+\(-u_j\nabla^2u_{j+1}\) in \eqref{eq:det} tends to \(+\infty\),
+and hence so does \(V\gap\), by \eqref{eq:height}.
+
+Only \(k=1,\ m\ge2\) remains by Lemma~\ref{lem:cat}.
+Then \(c_{k-m}=0\) as well, and both slopes equal \(1-1/C\).
+Hence \(\liminf V\gap\ge(1-1/C)^2/6\).
+For \(m\ge3\) the binomial formula gives \(C\ge5\), so the lower
+limit is at least \(8/75>1/24\). For \(m=2\) we have \(C=2\)
+and exactly the lower position in \eqref{eq:rigid}.
+
+\subsection*{Growing \(m\)}
+Write \(s=s_m\), so \(m=o(s)\) and \(s=o(h)\).
+The two positive terms of \eqref{eq:curve} have indices at distance
+\(\gg h\) from \(\nu\), by the limits in \eqref{eq:height} and
+\((j-\nu)/h\to2\mu\le L\) for finite \(L\). This also holds for
+\(L=\infty\), when \(2\mu=2\). Thus each is
+\(O(s^{-1}e^{-c h/s})=o(1/h)\) by \eqref{eq:catlocal}.
+Since \(j\le D/2\), the position
+\[
+ w_h=(j-b-\nu)/s\le m/(2s)=o(1)
+\]
+has, on a further subsequence, limit \(-\infty\) or a finite \(w\le0\).
+
+If \(w_h\to-\infty\), then \eqref{eq:slope} and the exponential tails
+in \eqref{eq:catlocal} show that both slopes tend to one.
+The one-sided estimate \(\nabla^2u_{j+1}\le o(1/h)\) suffices in
+\eqref{eq:det}, giving \(u_j^2-u_{j-1}u_{j+1}\ge1-o(1)\).
+Hence \(\liminf V\gap\ge1/6\).
+If \(w_h\to w\in\R\), both negative terms in \eqref{eq:curve} have
+the same limit after scaling by \(s\), since their indices differ
+by \(m=o(s)\). Thus
+\begin{equation}\label{eq:corner}
+ \nabla^2u_{j+1}\sim-2\phin(w)/s .
+\end{equation}
+Now \(u_j\asymp h\) and the slopes stay bounded, so
+\(V\gap\to+\infty\).
+
+In \eqref{eq:cusp}, \(t=0,\ h=b,\ L=1,\ \lambda=v=w=0\),
+\(u_j\sim b\) and \(V\sim b^2/6\). Equations \eqref{eq:det} and
+\eqref{eq:corner} give \(\gap\sim2/(b s\sqrt{2\pi})\), proving
+\eqref{eq:cusp}. The divergence of \(V\gap\) shows why
+\eqref{eq:upper} needs its second term.
+
+\section{Uniformity and the approaching sequences}\label{sec:finish}
+
+\begin{proof}[Conclusion of Theorems~\ref{thm:main} and~\ref{thm:upper}]
+Any sequence with \(r\to\infty\) avoiding both exceptional pairs
+and the positions \eqref{eq:rigid} has a subsequence on which
+\begin{equation}\label{eq:compact}
+ \liminf V\gap>1/24,\qquad
+ \limsup\frac{V\gap}{1+\ind_{\{a=1\}}\sqrt V/(1+s_m)}<\infty.
+\end{equation}
+Reflecting to \(j=r\), we may first extract \(R\to\infty\)
+if \(R\) is unbounded. Proposition~\ref{prop:gaussian} gives both
+assertions. Otherwise take the subsequence \eqref{eq:subseq}.
+Propositions~\ref{prop:smooth} and~\ref{prop:curve} give a finite
+limit strictly greater than \(1/24\) whenever
+\(a\ge3\), or \(a=2\) with growing \(m\), or \(a=1\) with \(v>0\).
+Section~\ref{sec:four} handles \(a=2\) with fixed \(m\).
+For \(a=1,\ v=0\), Section~\ref{sec:two} gives the first assertion
+on a further subsequence. The second follows from
+\eqref{eq:thinupper} and \(V/h^2\to v_*\in(0,\infty)\).
+This exhausts the possibilities.
+
+If strictness in the first bound of \eqref{eq:sharp} failed at
+arbitrarily large \(r\), we could choose a sequence of such failures
+with \(r\to\infty\). It would avoid \eqref{eq:rigid} by
+\eqref{eq:witness}, contradicting \eqref{eq:compact}. The second
+bound follows from \eqref{eq:sandwich}. If no absolute \(C,K\)
+worked in \eqref{eq:upper}, taking \(C=K=n\) for each \(n\) would
+give tests with \(r\ge n\) and the quotient in \eqref{eq:compact}
+exceeding \(n\). The quotient stays bounded on \eqref{eq:rigid} by
+\eqref{eq:witness}. Discarding finitely many terms would again
+contradict \eqref{eq:compact}. Taking the larger of the two cutoffs
+proves the uniform claims.
+
+Finally \(V\gap\to1/24\) forces \eqref{eq:rigid} eventually,
+since an infinite subsequence avoiding it contradicts \eqref{eq:compact}.
+The same holds if \(V_0\gap\to1/24\), by \(1/24<V\gap\le V_0\gap\)
+for large \(r\). Conversely, on \eqref{eq:rigid}, \(r\to\infty\)
+forces \(b\to\infty\), so \eqref{eq:witness} gives both limits
+even if the two reflected positions alternate.
+\end{proof}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{1.5pt}
+\bibitem{Arch}
+A.~Archuleta,
+\emph{Two-row tableaux for super \(q\)-Narayana polynomials},
+preprint (2026).
+\href{https://zenodo.org/records/25459877/files/Archuleta-Two-Row-Tableaux.pdf}{Zenodo~25459877}.
+
+\bibitem{BKS}
+S.~C.~Billey, M.~Konvalinka and J.~P.~Swanson,
+\emph{Tableau posets and the fake degrees of coinvariant algebras}.
+\href{https://arxiv.org/pdf/1809.07386v2}{arXiv:1809.07386v2}.
+
+\bibitem{BS}
+S.~C.~Billey and J.~P.~Swanson,
+\emph{The metric space of limit laws for \(q\)-hook formulas}.
+\href{https://arxiv.org/pdf/2010.12701v2}{arXiv:2010.12701v2}.
+
+\bibitem{Cal}
+Caleshu,
+\emph{A product estimate on the common variance scale},
+\href{https://github.com/Caleshu/math-conjectures/blob/abcb9d1882d8493d83c0ceece943ddacdc4b8dcf/ResearchNotes/SwarmCheckpoints/2026-12-13/BressoudGoulden/MomentRectangles.md}{research note} (2026).
+
+\bibitem{CJZ}
+E.~R.~Canfield, S.~Janson and D.~Zeilberger,
+\emph{The Mahonian probability distribution on words is asymptotically normal}.
+\href{https://arxiv.org/pdf/0908.2089v1}{arXiv:0908.2089v1}.
+
+\bibitem{CS}
+Y.~Choliy and A.~V.~Sills,
+\emph{A formula for the partition function that \textquotedblleft counts\textquotedblright},
+\href{https://doi.org/10.1007/s00026-016-0305-1}{Ann.\ Comb.\ \textbf{20} (2016), 301--316}.
+\href{https://arxiv.org/pdf/1811.09327v1}{arXiv:1811.09327v1}.
+
+\bibitem{Davis}
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/research/bks-tableau-unimodality/PROOF.md}{\emph{Strict log-concavity away from the ends for tableau major indices}}
+and \href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/research/bks-tableau-unimodality/FIXED.md}{fixed diagram appendix} (2026).
+Cinna Davis's project, \href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/research/bks-tableau-unimodality/README.md#L41}{argument and checks by OpenAI Codex}.
+
+\bibitem{DavisB}
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/4c73dca64b8c596456217a779c5ec05a4c0a077b/research/bks-tableau-local-limit/ROWS.md}{\emph{A first row of positive limiting proportion}},
+research appendix (2026).
+Cinna Davis's project, \href{https://github.com/1337isnot1337/solved-conjectures/blob/4c73dca64b8c596456217a779c5ec05a4c0a077b/research/bks-tableau-local-limit/AUDIT.md#L36}{argument and checks by OpenAI Codex}.
+
+\bibitem{DavisG}
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/research/bressoud-goulden/gaussian-products.md}{\emph{Gaussian products at the boundary of the central interval}},
+research appendix (2026) in
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/CITATION.cff}{\emph{Solved conjectures in combinatorics and number theory}},
+curated by OpenAI Codex and Cinna Davis.
+
+\bibitem{Gaj}
+K.~Gajdzica,
+\emph{Log-concavity of the restricted partition function \(p_A(n,k)\)
+and the new Bessenrodt--Ono type inequality}.
+\href{https://arxiv.org/pdf/2206.04752v1}{arXiv:2206.04752v1}.
+
+\bibitem{Gaj2}
+K.~Gajdzica,
+\emph{Restricted partition functions and the \(r\)-log-concavity of
+quasi-polynomial-like functions}.
+\href{https://arxiv.org/pdf/2305.00085v1}{arXiv:2305.00085v1}.
+
+\bibitem{KVZ}
+R.~Kl\'en, M.~Vuorinen and X.~Zhang,
+\emph{Inequalities for the generalized trigonometric and hyperbolic functions}.
+\href{https://arxiv.org/pdf/1210.6749v1}{arXiv:1210.6749v1}.
+
+\bibitem{Lxy}
+Lxy-RRR,
+\emph{Unimodality and strict growth for generalized \(q\)-Narayana numbers},
+public research manuscript, 15 December 2026.
+\href{https://github.com/Lxy-RRR/q-narayana-unimodality/blob/d2880cdf1a048ea79dc0c4e066185389ce10414d/manuscript/main.pdf}{Manuscript}
+and
+\href{https://github.com/Lxy-RRR/q-narayana-unimodality/blob/d2880cdf1a048ea79dc0c4e066185389ce10414d/PROOF_EN.md}{text version}.
+
+\bibitem{LxyS}
+Lxy-RRR,
+\emph{Coefficient comparisons and sharp minima for generalized \(q\)-Narayana numbers},
+\href{https://github.com/Lxy-RRR/q-narayana-unimodality/blob/d2880cdf1a048ea79dc0c4e066185389ce10414d/manuscript/order.pdf}{supplement}, 15 December 2026.
+
+\bibitem{MK}
+S.~Min and S.~Kang,
+\emph{Uniform log-concavity and higher-order inequalities for regular
+and restricted partitions}, preprint (2026).
+\href{https://www.alphaxiv.org/abs/2612.uniform-log-concavity-partition-inequalities}{alphaXiv}.
+
+\bibitem{Phan}
+V.~Phan,
+\emph{Analytic \(q\)-inequalities and a proof of Bergeron's conjecture}.
+\href{https://hexagonmath.org/pdf/2610.00579v1}{Hexagon 2610.00579v1}.
+
+\bibitem{Qin}
+C.~Qin,
+\emph{Unimodality of the \(q\)-super Catalan polynomials}.
+\href{https://arxiv.org/pdf/2611.38062v1}{arXiv:2611.38062v1}.
+
+\bibitem{RS}
+V.~Reiner and E.~Sommers,
+\emph{\(q\)-Narayana and \(q\)-Kreweras numbers for Weyl groups},
+\href{https://www-users.cse.umn.edu/~reiner/Talks/WachsFest.pdf#page=46}{WachsFest slides}, 8 January 2015.
+
+\bibitem{RT}
+A.~Rodelet--Causse and L.~Tevlin,
+\emph{\(q\)-Super Catalan numbers: combinatorial identities, generating
+functions, and Narayana refinements}.
+\href{https://arxiv.org/pdf/2505.09821v1}{arXiv:2505.09821v1}.
+
+\bibitem{SW}
+A.~Saumard and J.~A.~Wellner,
+\emph{Log-concavity and strong log-concavity: a review}.
+\href{https://arxiv.org/pdf/1404.5886v1}{arXiv:1404.5886v1}.
+
+\bibitem{Tev}
+L.~Tevlin,
+\emph{\(q\)-\(\gamma\)-positivity of two \(q\)-Narayana polynomials}.
+\href{https://arxiv.org/pdf/2611.15811v1}{arXiv:2611.15811v1}.
+
+\bibitem{Vaid}
+K.~Vaid,
+\emph{Coefficientwise log-concavity of the \(q\)-\(m\)-Narayana numbers},
+preprint (2026).
+\href{https://zenodo.org/records/25618140/files/narayana-paper.pdf}{Zenodo~25618140}.
+
+\bibitem{WZ}
+S.~O.~Warnaar and W.~Zudilin,
+\emph{A \(q\)-rious positivity}.
+\href{https://arxiv.org/pdf/1003.1999v1}{arXiv:1003.1999v1}.
+
+\bibitem{Zeng}
+J.~Zeng,
+\emph{Rogers moments and \(\gamma\)-expansions of \(q\)-Narayana polynomials}.
+\href{https://arxiv.org/pdf/2610.28691v3}{arXiv:2610.28691v3}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,63 @@
+{
+  "catalan_positions_checked_including_zero_padding": 11473,
+  "maximum_failed_distance_in_sample": {
+    "original_bound": 35,
+    "strict_sign": 31,
+    "tilted_bound": 35
+  },
+  "necessary_cutoff_examples": [
+    {
+      "coefficients": [
+        515,
+        519,
+        526
+      ],
+      "difference": -1529,
+      "j": 31,
+      "m": 8,
+      "original_product": "-415888/808083"
+    },
+    {
+      "coefficients": [
+        2761,
+        2994,
+        3246
+      ],
+      "difference": 1830,
+      "j": 35,
+      "m": 10,
+      "original_product": "53375/1494006"
+    }
+  ],
+  "sample_counts": {
+    "dyadic_evaluations": 2268,
+    "excluded_odd_identities": 160,
+    "excluded_triples": 24,
+    "included_triples": 704,
+    "lower_half_positions": 39950,
+    "maximum_dyadic_level": 12,
+    "original_bound_failures": 1614,
+    "passes_by_dyadic_bounds": 28638,
+    "passes_by_symmetry": 9628,
+    "strict_sign_failures": 1607,
+    "tilted_bound_failures": 1684
+  },
+  "sharp_family_b_checked": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    17,
+    32,
+    63,
+    128,
+    255,
+    512
+  ]
+}
