@@ -56,3 +56,9 @@ For all sufficiently large $K$, the tilted product falls below $c$ exactly when 
 [Paper](critical-ties/ties.pdf) · [TeX](critical-ties/ties.tex) · [Exact examples](critical-ties/check.py)
 
 The two [multiplier width bounds](super-catalan-widths/) differ exactly when the lower middle coefficient of $(1+q^N)T_{m,s}$ equals its predecessor at a prescribed shift $N$. For every $\varepsilon>0$, there are $O_\varepsilon(m^\varepsilon)$ such ties per row and $O_\varepsilon(X^{1/2+\varepsilon})$ in total for $31\le m\le X$, $0\le s\le m$. For fixed $K>0$ and sufficiently large $m$, the same equality at any shift $0\le d\le K m^{3/2}\sqrt{\log m}$ forces $d=N$. Whether a critical tie ever occurs remains open.
+
+## [Critical multiplier widths for multiset inversions](multiset-widths/)
+
+[Paper](multiset-widths/rounding.pdf) · [TeX](multiset-widths/rounding.tex) · [Exact evaluator](multiset-widths/rounding.py) · [Finite checks](multiset-widths/examples.py) · [Small counterexamples](multiset-widths/short_examples.py) · [Sign screen at K = 20](multiset-widths/screen20.py)
+
+Let $K$ count the letters outside a largest class in a multiset of size $N$. Comparing the discrete and continuous root remainders for both parities gives sharp error bounds and stability at both extremes for the specified reference $Y$, uniformly with no bound on $N/K$. For all sufficiently large $K$, a test at $\lfloor Y\rfloor+1$ gives the largest width preserving unimodality under every nonnegative mixture of translates and the largest width ensuring strict growth on the added lower ranks for reciprocal weights. The width formula fails at $K=22$ and the separate sign screen at $K=20$. We give no numerical sufficient threshold for either rule.

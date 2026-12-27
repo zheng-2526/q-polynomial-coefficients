@@ -1,0 +1,1691 @@
+% Compile twice with pdfLaTeX. The bibliography is included.
+\documentclass[a4paper,11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs,enumitem}
+\usepackage[width=158mm,height=242mm,top=26mm,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,66,101}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+ pdfauthor={},pdfcreator={},pdfproducer={},
+ pdftitle={Critical multiplier widths for multiset inversions}]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.2em,itemsep=3pt,topsep=4pt}
+\makeatletter
+\def\ps@shorthead{%
+  \let\@evenfoot\@empty\let\@oddfoot\@empty
+  \def\@oddhead{\small\itshape Critical multiplier widths for multiset inversions\hfil\normalfont\small\thepage}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{shorthead}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\half}{\tfrac12}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Gbin}{G}
+\newcommand{\zref}{z_K^\circ}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\Var}{Var}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Critical multiplier widths for multiset inversions\par}
+\end{center}
+
+\begin{abstract}
+Let \(K\) count the letters outside a largest class of a multiset
+of size \(N\), and let \(\sigma\) be the standard deviation of its
+inversion count. We locate the two parity thresholds \(B_\eta\)
+for unimodality of mixtures of translates of the inversion row.
+Our reference \(Y\) uses the exact Irwin--Hall inflection point
+and a cumulant correction. For each parity the remainders in the
+standardized discrete and continuous root expansions differ by
+\(O((K/N)^2 K^{-4})\), uniformly as \(K\to\infty\) with no restriction
+on \(N/K\). This gives a positive correction \(B_\eta-Y\) of sharp
+order \(1/\sigma\), with an explicit shape term and a uniform
+\(O(1/(\sigma K))\) remainder. We give sharp limiting bounds and
+quantify stability at both extremes. For all sufficiently large
+\(K\), the first difference at the lower middle for width
+\(\lfloor Y\rfloor+1\) then determines the largest width for
+arbitrary nonnegative weights and the largest width ensuring
+unimodality and strict growth on the added lower ranks for
+reciprocal weights. We give no numerical sufficient threshold for \(K\).
+\end{abstract}
+
+\section{The width problem}\label{sec:main}
+A uniform random ordering of a multiset has an inversion count with
+probability generating function \(M(q)/M(1)\), where
+\[
+ M(q)=\frac{[N]!}{\prod_i[n_i]!}=\sum_{j=0}^D m_jq^j,
+ \qquad [l]!=\prod_{j=1}^l(1+q+\cdots+q^{j-1}).
+\]
+The multiplicities form a finite list of positive integers with at
+least two entries. Write
+\[
+ N=\sum_i n_i,\qquad n=\max_i n_i,\qquad K=N-n,\qquad
+ D=\sum_{i<j}n_i n_j .
+\]
+The row \((m_j)\) is symmetric and unimodal. We ask which mixtures of
+its translates must still be unimodal. A mixture can have gaps between
+its shifts and its weights can be arbitrarily unequal.
+
+After removing a monomial factor, a multiplier of \emph{width} \(d\) is
+\(P(q)=\sum_{i=0}^d c_i q^i\) with \(c_i\ge0\) real and \(c_0c_d>0\).
+It is \emph{reciprocal} if \(c_i=c_{d-i}\). A unimodal sequence increases
+weakly to a maximum and then decreases weakly. Extend all coefficient rows
+by zeros and put \(\Delta_j A=[q^j](1-q)A\). For \(d\ge0\) integral let
+\begin{align*}
+ J_d&=\lfloor(D+d)/2\rfloor, &
+ \eta_d&=(D+d+1)/2-J_d=
+ \begin{cases}1/2 & D+d\ \text{even},\\1 & D+d\ \text{odd}.\end{cases}
+\end{align*}
+Write \(W(d)\) if \(MP\) is unimodal for every multiplier of width \(d\).
+Write \(S(d)\) if for every \emph{reciprocal} multiplier of that width
+the product is unimodal and
+\begin{equation}\label{eq:strict}
+ \Delta_j(MP)>0 \qquad (D/2<j\le J_d).
+\end{equation}
+The strict condition concerns only the ranks added to the lower half.
+The one test we will use is
+\begin{equation}\label{eq:delta}
+ \delta(d)=\Delta_{J_d}\bigl((1+q^d)M\bigr)=
+ \begin{cases}
+  2m_J-m_{J-1}-m_{J+1} & D+d\ \text{even},\\
+  m_J+m_{J+1}-m_{J-1}-m_{J+2} & D+d\ \text{odd},
+ \end{cases}
+\end{equation}
+where \(J=J_d\). The two formulas follow from \(m_{D-j}=m_j\).
+
+\subsection{One integer decision}\label{sec:rule}
+Let \(P_r=\sum_{j=1}^N j^r-\sum_i\sum_{j=1}^{n_i} j^r\).
+The variance and standardized fourth and sixth cumulants of the
+inversion count are
+\begin{equation}\label{eq:params}
+ \sigma^2=P_2/12,\qquad a=-\frac{6P_4}{5P_2^2},\qquad
+ b=\frac{48P_6}{7P_2^3}.
+\end{equation}
+For \(K\ge4\), let \(\zref\) be the unique positive interior
+zero of the second derivative of the centered, variance-one
+Irwin--Hall density of order \(K\). This is the density of
+\(\sqrt{12/K}\sum_{i=1}^K(U_i-1/2)\) for independent \(U_i\)
+uniform on \([0,1]\). Set
+\begin{align}
+ \beta&=-\frac a3-\frac{a^2}3+\frac{11b}{120}
+          -\frac{2}{5K}-\frac{26}{175K^2},\label{eq:beta}\\
+ Y&=2\sigma\bigl(\zref+\beta\bigr),\qquad
+ h=\lfloor Y\rfloor,\qquad d_0=h+1.\label{eq:Y}
+\end{align}
+The correction \(\beta\) is positive for every \(K\ge4\)
+by Section~\ref{sec:locate}. Thus \(d_0\ge1\).
+
+\begin{theorem}[Integer widths]\label{thm:width}
+There is an absolute integer \(K_0\) such that for every list with
+\(K\ge K_0\) the following assertions hold for every integer \(d\ge0\).
+There is no upper bound on \(N\) in terms of \(K\).
+\begin{enumerate}
+\item \(W(d)\) is equivalent both to its restriction to reciprocal
+multipliers and to unimodality of \((1+q^d)M\) alone.
+\item The exact cutoffs are
+\begin{equation}\label{eq:cutoffs}
+ \boxed{\begin{aligned}
+ W(d)&\ \Longleftrightarrow\ d\le h+\one_{\{\delta(d_0)\ge0\}},\\
+ S(d)&\ \Longleftrightarrow\ d\le h+\one_{\{\delta(d_0)>0\}} .
+ \end{aligned}}
+\end{equation}
+\item For \(d\le4\sigma\), the tests for \(W(d)\) and \(S(d)\) at
+that width are \(\delta(d)\ge0\) and \(\delta(d)>0\), respectively.
+For \(d>4\sigma\), the equal endpoint product fails unimodality.
+\end{enumerate}
+\end{theorem}
+
+There is an absolute integer \(K_{\rm scr}\) such that for every
+list with \(K\ge K_{\rm scr}\) the following two implications hold.
+Choose the row by the parity of \(D+d_0\).
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(D+d_0\)&\(\eta_{d_0}\)&\(\alpha_-\)&\(\alpha_+\)\\
+\midrule
+even & \(1/2\) & \(1/5\)& \(1/4\)\\
+odd  & \(1\)   & \(9/20\)& \(1/2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+ \sigma(d_0-Y)\le\alpha_- \ \Longrightarrow\ \delta(d_0)>0,\qquad
+ \sigma(d_0-Y)\ge\alpha_+ \ \Longrightarrow\ \delta(d_0)<0.
+\]
+For \(K\ge\max(K_0,K_{\rm scr})\), \eqref{eq:cutoffs} therefore gives
+both maxima as \(d_0\) in the first case and \(h\) in the second.
+Only the open interval between the entries then calls for the
+discrete test. The floor and screening comparisons use only the
+continuous spline and power sums (Section~\ref{sec:algorithm}).
+
+We give no explicit sufficient value for either threshold.
+Section~\ref{sec:finite} shows that \(K_0\ge23\).
+For \((34,22)\) the screen correctly predicts \(\delta(123)<0\)
+at \(d_0=123\), yet the preceding width \(h=122\) also fails.
+For \((16,15)\) the strict reciprocal condition even allows a
+larger width than the condition for arbitrary weights.
+The screen itself predicts the wrong sign for a two-class example
+with \(K=20\) (Section~\ref{sec:screen20}), so \(K_{\rm scr}\ge21\).
+
+Part~(iii) also needs a size hypothesis. For \((22,18)\) we have
+\(d_0=76<4\sigma,\ J_{76}=236\). The equal endpoint product has
+first differences \(-5174\) at rank 233 and \(2372\) at rank 236.
+Thus a positive middle test can miss an earlier descent. At very
+large shifts the middle can lie in a gap of zeros, which explains
+the range restriction on the central test.
+
+\subsection{Real thresholds and sharp errors}\label{sec:shape}
+We define one real threshold for each value of \(\eta\).
+A proposed integer \(d\) will use just \(B_{\eta_d}\).
+To describe the error, remove \emph{one} largest class, denote the
+remaining sizes by \(x_i\), and write
+\[
+ t=\frac nK,\qquad p_i=\frac{x_i}{K},\qquad p=\max_i p_i,\qquad
+ S_j=\sum_i p_i^j,\qquad
+ L_j=\frac{(1+t)^j-t^j-S_j}{j}.
+\]
+Thus \(\sum_i p_i=1\) and \(p\le t\). A tie for the largest size
+does not affect these data up to permutation.
+For \((A,B,C,E)=(L_3,L_5,L_7,L_9)\) define
+\begin{equation}\label{eq:shape}
+ \Phi=\frac{126 B^3}{125 A^5}-\frac{82 BC}{35 A^4}
+            +\frac{228 E}{175 A^3}+\frac{4A}{125}.
+\end{equation}
+
+\begin{theorem}[Real thresholds]\label{thm:real}
+Uniformly over all lists with \(K\) sufficiently large, the real
+numbers \(B_\eta\) defined by \eqref{eq:realdef} satisfy, for every
+integer \(d\ge0\),
+\begin{equation}\label{eq:realrule}
+ W(d)\ \Longleftrightarrow\ d\le B_{\eta_d},\qquad
+ S(d)\ \Longleftrightarrow\ d<B_{\eta_d}.
+\end{equation}
+Uniformly for \(\eta\in\{1/2,1\}\) and all multiplicities,
+\begin{equation}\label{eq:sharp}
+ \boxed{\displaystyle
+ \sigma(B_\eta-Y)=\frac{1+4\eta^2}{12}+\frac{\Phi}{6}+O(K^{-1}).}
+\end{equation}
+Separately, for every \(t>0\) and every finite list of positive
+\emph{real} \(p_i\) summing to 1 with \(p\le t\), the following
+bounds hold with absolute constants. Write \(x_+=\max(x,0)\).
+\begin{align}
+ \ell=\frac{247}{875}&\ \le\ \Phi\ <\ u=\frac{1286}{2625},\label{eq:range}\\
+ \Phi-\ell&\asymp (1-p)+\frac{(t-1)_+}{1+t},&
+ u-\Phi&\asymp (1+t)^{-2}+S_3 .\label{eq:stability}
+\end{align}
+\end{theorem}
+
+In particular the least and greatest possible limiting values in
+\eqref{eq:sharp} as \(K\to\infty\) are
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Fixed \(\eta\)& Lower limit & Upper limit\\
+\midrule
+\(1/2\)& \(187/875\)& \(3911/15750\)\\
+\(1\)& \(1623/3500\)& \(15697/31500\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since both lower limits are positive, \(1/\sigma\) is the sharp
+order of \(B_\eta-Y\). For each fixed \(\eta\), a sequence with
+\(K\to\infty\) approaches the lower limit exactly when \(t\to1\)
+and \(p\to1\), and the upper limit exactly when \(t\to\infty\)
+and \(p\to0\), since \(p^3\le S_3\le p^2\).
+Two equal classes give \(\Phi=\ell\), the only equality case.
+Taking \(n=K^2\) and \(K\) singletons approaches \(u\).
+The two-sided estimates \eqref{eq:stability} measure the gaps in
+\(\Phi\). For the scaled real error one must also allow the uniform
+\(O(K^{-1})\) in \eqref{eq:sharp}. The integer screening intervals
+in Section~\ref{sec:rule} leave room for this remainder.
+
+Truncating the continuous root in \eqref{eq:Y} at second order
+can lose this precision. For two classes of sizes \(K^3,K\),
+replacing it by \(1+2/(5K)+26/(175K^2)\) increases \(Y\) by an
+amount asymptotic to \(8\sqrt K/(125\sqrt{12})\), by \eqref{eq:contseries}.
+The resulting floor can miss by arbitrarily many integers.
+
+\subsection{Related work and approach}
+\paragraph{Mixtures.}
+Choi \cite[Theorem~2.1]{choi} states Kemperman's two-component
+principle \cite{kem} for discrete laws. It reduces universal
+unimodality to pairs with arbitrary weights. Choi's adjacent
+comparison \cite[(2.2)]{choi} of first-difference ratios concerns
+a discrete exponential family with common support. Here the supports
+move with the shifts. For two continuous translates Kakiuchi
+\cite[Lemma~A, Theorem~1A and the corollary on p.~321]{kakiuchi}
+uses a derivative ratio and a reflected sum of logarithmic derivatives.
+Under the hypotheses of the corollary the critical separation is twice
+the distance to the point of steepest descent. The Gaussian scale
+\(2\sigma\) is classical, both for two components
+\cite[Corollary~3]{ray} and for arbitrary location mixtures \cite{pin}.
+
+\paragraph{Discrete widths.}
+For the all-singleton case \(M=[N]!\), the smoothing theorem
+in \cite{factorial} already allows arbitrary nonnegative weights,
+gives a guarantee below \((2-\varepsilon)\sigma\) and an equal endpoint
+counterexample within \((2+\varepsilon)\sigma\), for fixed \(0<\varepsilon<2\). For two classes,
+Smara \cite[Lemma~4.2, Proposition~4.3 and (4)]{smara}
+uses spline curvature at fixed short sides, cancellation of linear
+Taylor terms by reflection and the Fourier integral for the first
+difference of two equally weighted shifts. The triangle note
+\cite{triangle} gives unimodality for that pair through the longer
+side plus one whenever the shorter side is at least 9.
+
+The two-comparison theorem \cite[Theorem~1]{shift} applies to
+\((1+q^d)G(h,w)Q\) for \(1\le h\le w,\ 1\le d\le w+1\), where
+\(G(h,w)\) is the Gaussian binomial of the rectangle and \(Q\) is
+nonzero, reciprocal and unimodal with nonnegative coefficients.
+After grouping the classes into blocks of sizes \(h,w\), the product
+of the within-block multinomials serves as \(Q\). In this range the
+last two steps up to the lower middle decide unimodality of our
+equal endpoint product.
+
+For \(q\)-super Catalan polynomials \(T_{m,s}\) with \(m\ge31\),
+\cite[Theorem~1]{super} already gives effective cutoffs from one
+comparison. Its reciprocal strict condition is \eqref{eq:strict},
+together with unimodality. It is equivalent there to unimodality
+with at most two maximizing indices for all nonnegative weights.
+This covers squares and rectangles of aspect ratio 3.
+Our lattice argument uses the adjacent comparison, propagation and
+balancing of \cite[Proposition~4, Lemma~5 and \S6]{super}.
+For the same family \cite[Theorems~1--2 and Lemma~4]{ties}
+bounds the number of critical ties, localizes ties in a growing
+window and expands the critical equation at equality to arbitrary
+fixed order. Here \(\sigma\) may grow faster than any prescribed
+function of \(K\), even for two classes. An error small in
+standardized units can then span many integers.
+
+\paragraph{Local estimates.}
+Canfield, Janson and Zeilberger \cite[Lemma~4.4]{cjz} prove
+exponential decay on the outer arcs without a size restriction.
+Their local estimate \cite[Theorem~4.5]{cjz} assumes
+\(n\le C\ee^{cK}\) for an absolute \(c>0\).
+Kravatskiy \cite[Theorem~1 and \S4]{krav} proves the unrestricted
+local estimate of \cite[Conjecture~1.4]{cjz}. For each fixed positive
+integer \(r\), he proves the bound \(O_r((\sigma|\theta|)^{-r})\)
+for the normalized characteristic function when \(K\ge2r-1\)
+and \(0<|\theta|\le\pi\), with the sharp threshold for \(r\ge2\).
+The same note gives fixed-order Gaussian difference estimates,
+central Jensen polynomial limits and strict central log-concavity.
+
+These estimates already control the outer arcs in
+Lemma~\ref{lem:tail}. On \(\pi/N\le|\theta|\le\pi\) take the
+geometric mean of the exponential bound in \cite{cjz} and the power
+bound in \cite{krav} at order \(2r\). This gives
+\(O_r(\ee^{-c'K}(\sigma|\theta|)^{-r})\) for \(K\ge4r-1\).
+For weight exponent \(l\), any integer \(r>l+1\) permits integration
+in \(y=\sigma\theta\) out to infinity.
+
+For two classes the local estimate is also a hook case of the
+tableau result \cite{tableau}. For \(u\le v\) a standard tableau
+of shape \((v+1,1^u)\) is determined
+by the \(u\) noncorner entries in its first column, and its major index
+is their sum minus \(u\). Subtracting 1 from each such entry gives
+the \(u\) positions in a binary word. Thus the major index exceeds
+the inversion count by \(\binom{u+1}{2}\).
+The high-frequency estimate of Caleshu
+\cite[\S1]{caleshu} for thin Gaussian binomials, combined with grouping
+and exponential decay, already suffices for the weighted tails used
+here. We detail the deduction in Section~\ref{sec:fourier}.
+
+\paragraph{Uniform sums.}
+Stanley and Zanello \cite[Theorem~2.4]{sz} obtain the uniform-sum
+density in the leading term for Gaussian polynomials of fixed short
+side. Alpoge \cite[(4.32) and p.~6]{alpoge} uses its derivatives for
+truncated staircases. For general multiset words the standardized
+Irwin--Hall law of order \(K\) is already the weak limit at fixed
+\(K\) as \(N\to\infty\), by Billey, Konvalinka and Swanson
+\cite[Remark~3.14, Definition~5.4 and Theorem~6.2]{bks}.
+Take block diagonal tableaux with one row per class. Their major
+index has generating polynomial \(M\), and their statistic
+\(\mathrm{aft}\) equals \(K\).
+For fixed \(K\ge5\), the appendix \cite{fixed} also yields local
+limits for differences of orders zero through two in the interior.
+Take the hook \((n+1,1^K)\) for two classes, use reflection for
+the upper half and convolve with the fixed inversion row of the
+remaining classes. When \(J_d/n\) tends to an interior point of
+\((0,K)\) away from the curvature zeros, this gives the sign in
+\eqref{eq:delta} from one or two consecutive second differences.
+
+For the spline formula and higher local expansions see Janson
+\cite[Theorems~3.1, 6.2 and Appendix~B]{janson}, who credits the
+latter to Gawronski and Neuschel \cite[Theorem~4.3]{gn}.
+Wang and Xu \cite[Theorem~3.1]{wx} give Gaussian approximations for
+fixed derivatives of cardinal splines.
+
+\paragraph{The comparison in this paper.}
+Proposition~\ref{prop:root} compares the \emph{remainders} in
+two root expansions. Retaining the factor \((K/N)^2\) through
+Fourier inversion and root location gives the direction and sharp
+size of \(B_\eta-Y\) for the reference \eqref{eq:Y}. This fixes
+the only possible integer decision at \(\lfloor Y\rfloor+1\).
+Section~\ref{sec:extrema} proves the sharp bounds and both stability
+estimates in \eqref{eq:stability}. Section~\ref{sec:algorithm} gives
+the exact arithmetic and independent finite checks.
+
+\section{Fourier estimates uniform in the class sizes}\label{sec:fourier}
+\subsection{Grouping and normalization}
+Write \(\Gbin(u,v)=[u+v]!/([u]![v]!)\). In a two-letter word with \(u\)
+copies of the smaller letter in positions \(i_1<\cdots<i_u\), the
+inversion count is \(\sum_{j=1}^u(i_j-j)\).
+The resulting subset polynomial is \(\Gbin(u,v)\), by the recurrence
+\(G(u,v)=G(u-1,v)+q^u G(u,v-1)\) obtained from the first letter,
+with both boundary values 1. Interleaving successive classes gives
+\(M\) and its inversion interpretation. The quotient formula allows
+regrouping the sizes into any two blocks. The corresponding factor
+\(\Gbin(u,v)\) has a nonnegative polynomial cofactor, the product of
+the two within-block multinomials.
+
+We recall a short proof of the classical unimodality of \(G\).
+On an orthonormal basis \(e_j\), \(0\le j<m=u+v\), set
+\[
+ R e_j=\sqrt{(j+1)(m-1-j)}\,e_{j+1},\qquad L=R^*
+\]
+with \(R e_{m-1}=0\). Then \([L,R]e_j=(m-1-2j)e_j\).
+Extend \(L,R\) to the \(u\)-th exterior power by applying each map
+in turn to one factor and summing. In the orthonormal wedge basis
+they remain adjoints, and the commutator acts by summing its
+single-factor eigenvalues since terms on distinct factors cancel.
+A wedge indexed by \(0\le j_1<\cdots<j_u<m\) contributes to rank
+\(r=\sum j_i-\binom u2\) in \(G\). On this rank,
+\[
+ \|Rz\|^2-\|Lz\|^2=(uv-2r)\|z\|^2 .
+\]
+Hence \(R\) injects rank \(r\) into \(r+1\) for \(r<uv/2\).
+Reflection supplies symmetry. Products preserve symmetric unimodality
+by decomposing each row into a nonnegative sum of concentric interval
+indicators and convolving two intervals at a time.
+
+Cancel a largest factorial. The numerator list is \(u_i=n+i\),
+\(1\le i\le K\), and the denominator list \(v_i\) consists of
+\(1,\ldots,x_j\) for each remaining class. Then \(u_i>v_i\),
+\(P_r=\sum_i(u_i^r-v_i^r)\) and
+\begin{equation}\label{eq:variance}
+ \frac{KN^2}{3}\le
+ P_2=\frac{N^3-\sum_i n_i^3}{3}+\frac{N^2-\sum_i n_i^2}{2}
+ \le KN^2 .
+\end{equation}
+For the lower bound use \(\sum_i n_i^3\le n^2 N\).
+Let \(s(x)=\sinc x=\sin(x)/x\), \(s(0)=1\), and write
+\[
+ \phi(\theta)=\ee^{-\ii D\theta/2}M(\ee^{\ii\theta})/M(1)
+ =\prod_{i=1}^K\frac{s(u_i\theta/2)}{s(v_i\theta/2)}
+\]
+with removable singularities interpreted by continuity.
+Expanding \(\log s\) at zero gives
+\begin{equation}\label{eq:cumulants}
+ \kappa_2=P_2/12,\quad\kappa_4=-P_4/120,\quad
+ \kappa_6=P_6/252,\quad \kappa_8=-P_8/240.
+\end{equation}
+These are instances of the formula of Hwang and Zacharovas
+\cite[\S4.1]{hz}, also in Billey and Swanson \cite[Theorem~9]{bs}.
+In particular \(\sigma\asymp N\sqrt K\) and
+\(\kappa_{2j}/\sigma^{2j}=O_j(K^{1-j})\) for fixed \(j\ge2\).
+
+\subsection{Weighted tails}
+Put \(\chi(y)=\one_{\{|y|\le\pi\sigma\}}\phi(y/\sigma)\) and
+\(T=K^{1/20}\). All implicit constants below are absolute except for
+dependence on fixed orders of moments, errors or derivatives.
+
+\begin{lemma}\label{lem:tail}
+For every fixed \(l,A_0\ge0\),
+\begin{equation}\label{eq:tail}
+ \int_{|y|\ge T}(1+|y|)^l|\chi(y)|\dd y=O_{l,A_0}(K^{-A_0}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On \(|\theta|\le\pi/N\),
+\(0<\phi(\theta)\le\exp(-\sigma^2\theta^2/2)\).
+Indeed in the product \(s(x)=\prod_{j\ge1}(1-x^2/(\pi j)^2)\)
+pair each numerator with a denominator. Apply
+\(\log(1-A)-\log(1-B)\le-(A-B)\) for \(0\le B\le A<1\)
+and sum \(\sum j^{-2}=\pi^2/6\). This handles
+\(T\le |y|\le\pi\sigma/N\).
+
+For the other arcs, group the classes into sizes \(u\le v\)
+with \(K/4\le u\le K\). If \(K\le N/2\), take \(u=K\).
+Otherwise the first partial sum reaching \(N/4\) is below \(3N/4\).
+By positivity of the cofactor, it suffices to bound
+\(|G(u,v)(\ee^{\ii\theta})|/G(u,v)(1)\).
+
+For \(x=N|\theta|\ge\pi\), \(|\theta|\le\pi\), we first obtain
+\(O(\sqrt u\,\ee^{-cu})\), as in the decay arguments of
+\cite{cjz,tableau}. Sample \(N\) independent Bernoulli variables
+of mean \(p'=u/N\) and condition their sum to be \(u\).
+The probability of this event is at least \(3/(20\sqrt u)\).
+Indeed \(u\) is a mode by consecutive ratios, and Chebyshev's
+inequality puts at least \(3/4\) of the mass on at most \(5\sqrt u\)
+sites about \(u\). Fourier inversion for this conditioning event
+bounds the unnormalized modulus of the subset-sum transform by
+\[
+ \sup_{\lambda\in\R}\prod_{j=1}^N
+ |1-p'+p'\ee^{\ii(\lambda+j\theta)}|
+ \le \exp\left(-p'(1-p')\left(N-\Big|\sum_{j=1}^N\ee^{\ii j\theta}\Big|\right)\right).
+\]
+The geometric sum has modulus at most
+\(1/\sin(\pi/(2N))\le N/\sqrt2\) by concavity of sine on
+\([0,\pi/4]\). This proves the estimate and handles
+\(\pi\le x\le A_0' K\) for any fixed large \(A_0'\),
+since \(|y|\ll K^{3/2}\) there.
+
+For \(x>A_0' K\) necessarily \(u=K\). We use Caleshu's argument
+\cite[\S1]{caleshu}. Put \(z_j=\ee^{\ii j\theta}\),
+\(H=|\sum z_j|\le\pi N/x\) and
+\(r=K/(H+\sqrt{NK})\le\sqrt{K/N}\le1/2\), taking \(A_0'\)
+large enough. On \(|z|=r\),
+\(\prod_j|1+z z_j|\le\exp(Hr+Nr^2)\le\ee^{2K}\)
+by the logarithmic series. Cauchy's bound on the coefficient
+of \(z^K\), divided by \(\binom NK\ge(N/K)^K\), gives
+\[
+ |\phi(\theta)|\le
+ \left[\ee^2\left(\frac{\pi}{x}+\sqrt{K/N}\right)\right]^K
+ \le \left(C\sqrt{K/x}\right)^K
+ \le 2^{-K}(A_0' K/x)^{K/2} .
+\]
+Here \(x\le\pi N\), and \(A_0'\) is a sufficiently large absolute
+constant. Since \(|y|=(\sigma/N)x\asymp\sqrt K\,x\), integration
+of the last power from \(A_0' K\) to infinity costs only a fixed
+power of \(K\) for each fixed \(l\), once \(K>2l+2\).
+This proves \eqref{eq:tail} without a factor growing with \(N\).
+\end{proof}
+
+On \(|y|\le T\), the log-sinc expansion with \(2K\) arguments
+of size \(O(|y|/\sqrt K)\) gives
+\(\log\chi(y)=-y^2/2+O(y^4/K)\).
+Thus for every fixed \(l\),
+\begin{equation}\label{eq:local}
+ \int_{\R}(1+|y|)^l|\chi(y)-\ee^{-y^2/2}|\dd y=O_l(K^{-1}).
+\end{equation}
+In particular inversion recovers the local limit assertion
+of \cite[Theorem~1]{krav}, uniformly over all integers \(j\)
+including those outside the support,
+\begin{equation}\label{eq:llt}
+ \sqrt{2\pi}\,\sigma m_j/M(1)
+   =\exp\bigl(-(j-D/2)^2/(2\sigma^2)\bigr)+O(K^{-1}).
+\end{equation}
+
+\section{From arbitrary weights to one signed comparison}\label{sec:pair}
+\subsection{An odd interpolation}
+Define
+\[
+ F(z)=\sqrt{2/\pi}\int_0^\infty
+      y\sin(zy)\,s(y/(2\sigma))\chi(y)\dd y,\qquad
+ f(x)=F(x/\sigma).
+\]
+For \(x=j-(D+1)/2\), subtracting the two cosine inversion formulas
+gives the exact identity
+\begin{equation}\label{eq:first}
+ \frac{\Delta_j M}{M(1)}=-\frac{f(x)}{\sqrt{2\pi}\,\sigma^2}.
+\end{equation}
+In particular, with \(\eta=\eta_d\),
+\begin{equation}\label{eq:central}
+ \sqrt{2\pi}\,\sigma^2\delta(d)/M(1)
+    = f(d/2+\eta)-f(d/2-\eta).
+\end{equation}
+The Fourier formula for the equal pair in the two-class case is
+Smara's \cite[(4)]{smara}.
+
+By \eqref{eq:local}, the Gaussian transform and
+\(|s(v)-1|\le v^2/6\), we have, on every fixed bounded interval,
+\[
+ F(z)=z\ee^{-z^2/2}+O(K^{-1}),\qquad
+ F(z)/z=\ee^{-z^2/2}+O(K^{-1})
+\]
+with the same error after any fixed number of derivatives.
+For the quotient use \(\sin(zy)/z=y\int_0^1\cos(tzy)\dd t\)
+also at zero. The second limit is bounded away from zero on \([0,5]\).
+Thus for all large \(K\) and \(0<z\le5\), \(F(z)>0\) and
+\[
+ (\log F)''(z)=-1-z^{-2}+O(K^{-1})<0,\qquad
+ (\log F)'''(z)=2z^{-3}+O(K^{-1})>0 .
+\]
+It follows by integration over a unit interval that
+\begin{equation}\label{eq:psi}
+ \psi(x)=\log f(x+1)-\log f(x)
+ \quad\text{is strictly decreasing and strictly convex on }(0,4\sigma).
+\end{equation}
+Here \(4\sigma+1\le5\sigma\) eventually. All these comparisons are local
+in the standardized coordinate.
+
+\subsection{Balancing two lattice sites}
+Fix \(0\le d\le4\sigma\). At the lattice coordinate \(x=j-(D+1)/2\)
+the first difference of \(MP\) has, by \eqref{eq:first}, the sign of
+\[
+ b_P(x)=\sum_{i=0}^d c_i f(i-x).
+\]
+For \(x\le0\) it is nonnegative, and for \(x\ge d\) nonpositive,
+by the symmetric unimodality of \(M\). For \(d>0\), at the boundaries
+\(0,d\) when present these signs are strict, by \(c_0c_d>0\)
+and \(f(d)>0\).
+
+Consider two successive interior coordinates \(x,x+1\),
+so \(0<x<d-1\). For \(i<x\), the two entries \(f(i-x)\) and
+\(f(i-x-1)\) are negative and their ratio, later to earlier, is
+\(\exp(\psi(x-i))\ge\exp(\psi(x))\).
+For \(i>x+1\) both entries are positive and the ratio is
+\(\exp(-\psi(i-x-1))\le\exp(-\psi(d-1-x))\).
+The remaining columns go from a nonnegative to a nonpositive entry.
+Consequently, if
+\begin{equation}\label{eq:balance}
+ \psi(x)+\psi(d-1-x)\ge0,
+\end{equation}
+then \(b_P(x+1)\le\lambda b_P(x)\) for any
+\(\exp(-\psi(d-1-x))\le\lambda\le\exp(\psi(x))\).
+If \eqref{eq:balance} is strict, choose an interior \(\lambda\).
+The comparison is then strict because the two extreme weights are
+positive. Weak comparisons at every such \(x\) already prevent
+any negative difference from being followed by a positive one.
+
+By strict convexity and symmetry the left side of \eqref{eq:balance}
+is smallest at the lattice sites nearest \((d-1)/2\).
+When \(D+d\) is even this center is present. In the odd case the
+nearest sites are \(d/2-1,d/2\), and the intermediate logarithms cancel.
+The resulting conditions, whenever there is a pair to check, are
+\[
+ \begin{array}{cl}
+ D+d\ \text{even}& f((d+1)/2)\ge f((d-1)/2),\\
+ D+d\ \text{odd}& f(d/2+1)\ge f(d/2-1).
+ \end{array}
+\]
+Both are precisely \(\delta(d)\ge0\) by \eqref{eq:central}.
+If no pair occurs, there is at most one difference of undetermined
+sign, and \(d/2\le\eta_d\). Oddness and positivity in
+\eqref{eq:central} give \(\delta(d)>0\). This includes \(d=0\).
+
+It follows that \(\delta(d)\ge0\) implies \(W(d)\).
+When \(\delta(d)<0\), the equal endpoint product is reciprocal and
+drops at its lower middle, so it fails unimodality.
+For strict growth suppose \(\delta(d)>0\) and \(P\) is reciprocal.
+The ranks in \eqref{eq:strict} have \(0\le x\le d/2-\eta_d\).
+The boundary \(x=0\) has been covered. At an interior rank, a
+nonpositive difference would force a strictly negative one at the
+later interior rank with coordinate \(d-x\), contradicting
+\(b_P(d-x)=-b_P(x)\). Finally, equality \(\delta(d)=0\) requires
+\(d/2>\eta_d\) and gives a zero at \(J_d\) in \eqref{eq:strict}
+for \(P=1+q^d\). This proves the two tests on \(0\le d\le4\sigma\).
+
+For any \(d>4\sigma\), compare the coefficients of the equal endpoint
+product at \(\lfloor D/2\rfloor\) and \(J_d\). In the normalization
+of \eqref{eq:llt} the former is at least \(1-o(1)\), and the latter
+at most \(2\ee^{-2+o(1)}+o(1)\), uniformly even if one or both terms
+are out of support. This proves failure at every such shift.
+
+\subsection{Defining the real crossings}
+For each \(\eta\in\{1/2,1\}\) put
+\begin{align}
+ Q_\eta(z)&=\frac{F(z+\eta/\sigma)-F(z-\eta/\sigma)}{2\eta/\sigma}
+ =\sqrt{2/\pi}\int_0^\infty y^2\cos(zy)L_\eta(y)\dd y,
+ \label{eq:Q}\\
+ L_\eta(y)&=\chi(y)s(y/(2\sigma))s(\eta y/\sigma).\notag
+\end{align}
+For \(T_{m,s}\), \cite[\S2]{ties} uses both sinc factors with
+\(b=2\eta\) in its notation and absorbs \((1+4\eta^2)/12\)
+into the variance. Here we keep the original variance for comparison
+with the continuous reference.
+The average of \(F'\) in \eqref{eq:Q} converges on \([0,2]\),
+with each fixed derivative and error \(O(K^{-1})\), to
+\(g(z)=(1-z^2)\ee^{-z^2/2}\). Off a neighborhood of 1 the signs are
+therefore fixed. In a sufficiently small neighborhood of 1 the
+derivative is bounded above by a negative constant, since
+\(g'(1)=-2\ee^{-1/2}\). Thus for all sufficiently large \(K\) we can define
+\begin{equation}\label{eq:realdef}
+ z_\eta=\text{the unique zero of }Q_\eta\text{ on }[0,2],
+ \qquad B_\eta=2\sigma z_\eta .
+\end{equation}
+We have \(z_\eta=1+O(K^{-1})\).
+Equation~\eqref{eq:central} tests exactly the sign of
+\(Q_{\eta_d}(d/(2\sigma))\). This proves \eqref{eq:realrule},
+including equality, and parts~(i) and~(iii) of Theorem~\ref{thm:width}.
+
+\section{Comparing two inflection points}\label{sec:comparison}
+\subsection{The continuous reference}
+Let \(h_K\) be the density of \(\sum_{i=1}^K U_i\) before centering
+and scaling. Inclusion-exclusion on the unit cube and differentiation
+of the resulting simplex volumes give the classical formula
+\cite[Theorem~3.1]{janson}
+\begin{equation}\label{eq:spline}
+ h_K(t)=\frac{1}{(K-1)!}\sum_{j=0}^K(-1)^j\binom Kj(t-j)_+^{K-1}.
+\end{equation}
+For \(K\ge4\), the second derivative has exactly one zero in
+\((K/2,K)\), a special case of the zero count recalled in
+Foucart \cite[\S2, p.~3]{foucart}. Here is a direct proof.
+The continuous piecewise linear function \(h_K^{(K-2)}\)
+vanishes at the endpoints and has values
+\[
+ \sum_{i=0}^{j-1}(-1)^i\binom Ki(j-i)
+      =(-1)^{j-1}\binom{K-2}{j-1},\qquad 1\le j<K,
+\]
+by the coefficient of \(z^j\) in \(z(1-z)^K/(1-z)^2\).
+It therefore has exactly \(K-2\) interior zeros.
+Every derivative through this order vanishes at both endpoints.
+By Rolle's theorem the \(r\)-th derivative has at least \(r\) interior
+zeros, and any excess would persist up to order \(K-2\).
+Symmetry now gives the claim for \(r=2\). The sign is positive near
+\(K\) by reflection of \eqref{eq:spline}, and negative at \(K/2\)
+since \(h_K'\) vanishes there and at \(K\).
+
+Put \(x=\sqrt{3/K}\,y\), \(L^\circ(y)=s(x)^K\) and
+\[
+ Q^\circ(z)=\sqrt{2/\pi}\int_0^\infty y^2\cos(zy)L^\circ(y)\dd y.
+\]
+This is \(-\sqrt{2\pi}\) times the second derivative of the
+variance-one centered density, by Fourier inversion. Its positive
+interior zero is \(\zref\). The analogue of \eqref{eq:tail} holds for
+\(L^\circ\), and indeed for \(p_*(x)^{K-2}\) with
+\(p_*(x)=\max_{1/2\le v\le2}|s(vx)|\). For \(|x|\le1\) use
+\(p_*(x)\le\exp(-c x^2)\), for \(1\le|x|\le4\) use compactness
+and a strict bound below 1, and for \(|x|>4\) integrate
+\((2/|x|)^{K-2}\). On \(|y|\le T\),
+\(K\log s(x)=-y^2/2+O(y^4/K)\).
+Consequently \(Q^\circ=g+O(K^{-1})\) on \([0,2]\) with all fixed
+derivatives, and \(\zref=1+O(K^{-1})\).
+
+\subsection{Why variance matching matters}
+Use the lists \(u_i,v_i\) of Section~\ref{sec:fourier}. Put
+\[
+ \rho=\frac KN,\qquad w^2=P_2/K,\qquad
+ s_i=u_i/w,\quad t_i=v_i/w,\qquad
+ R_j=\frac{P_{2j}}{K w^{2j}} .
+\]
+In particular \(u_i y/(2\sigma)=s_i x\).
+For binary words \(w=\sqrt{n(N+1)}\). The same variance matching
+occurs in the Wilcoxon rank-sum approximation without ties recorded
+by Fang, Du and Cui \cite[p.~6]{fang}, who credit Buckle, Kraft and
+van Eeden. Their scale factor is \(1/w\).
+We have \(N/\sqrt3\le w\le N\) by \eqref{eq:variance}.
+Since \(N-K<u_i\le N\) and \(v_i\le K\), we get
+\(w/N=1+O(\rho)\), \(s_i=1+O(\rho)\), \(t_i=O(\rho)\).
+The exact identity \(R_1=1\) gives the cancellation
+\begin{equation}\label{eq:match}
+ 2\sum_i(s_i-1)=\sum_i t_i^2-\sum_i(s_i-1)^2=O(K\rho^2).
+\end{equation}
+Expanding fixed powers about 1 now yields
+\begin{equation}\label{eq:R}
+ R_j=K^{-1}\sum_i(s_i^{2j}-t_i^{2j})=1+O_j(\rho^2).
+\end{equation}
+Both the central and the outer parts of the Fourier comparison must
+preserve this quadratic gain. An error \(O(K^{-4})\) in either
+standardized root alone would still cost \(O(\sigma K^{-4})\) in
+width, too much when \(N/K\) is unbounded.
+
+\begin{lemma}[Outer comparison]\label{lem:outer}
+For each fixed \(l,A_0\ge0\),
+\begin{equation}\label{eq:tailsdiff}
+ \int_{|y|\ge T}(1+|y|)^l |L_\eta(y)-L^\circ(y)|\dd y
+       =O_{l,A_0}(\rho^2 K^{-A_0}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Where \(\rho|y|\ge1\), majorize the difference by
+\(\rho^2 y^2(|L_\eta|+|L^\circ|)\) and apply the separate tails.
+On the rest of the domain \(\rho\le K^{-1/20}\), so eventually
+\(1/2\le s_i\le2\). Here \(|y|\le\pi\sigma\), since
+\(\rho\sigma\asymp K^{3/2}\). Also \(|t_i x|\le3/\sqrt K\)
+and \(\sum(t_i x)^2=O(\rho^2 y^2)=O(1)\).
+The reciprocal denominator \(\prod_i s(t_i x)^{-1}\)
+is bounded and differs from 1 by \(O(\rho^2 y^2)\) by the
+logarithmic expansion. The two extra sinc factors have at most
+the same error.
+
+To include the zeros of numerator factors, interpolate the product
+directly. For \(0\le\tau\le1\) let
+\[
+ V(\tau)=\prod_i s\bigl((1+\tau(s_i-1))x\bigr).
+\]
+From \(s(v)=\int_0^1\cos(vr)\dd r\) we have
+\(|s'(v)|\le |v|/3\), \(|s''(v)|\le1/3\).
+At \(\tau=0\) all undifferentiated factors coincide, so
+\eqref{eq:match} gives
+\[
+ |V'(0)|\ll K\rho^2 x^2 p_*(x)^{K-1},\qquad
+ \sup_\tau |V''(\tau)|\ll
+ \rho^2(Kx^2+K^2 x^4)p_*(x)^{K-2}.
+\]
+The two terms in the last bound correspond to hitting the same
+factor twice or two distinct factors. Taylor's formula thus bounds
+\(|L_\eta-L^\circ|\) by
+\(C\rho^2(y^2+y^4)p_*(x)^{K-2}\). The three regions for \(p_*\)
+above prove \eqref{eq:tailsdiff}.
+\end{proof}
+
+\subsection{A common expansion with a smaller error in the difference}
+For two classes the terms \(a/24\), \(b/720\) and \(a^2/(2\cdot24^2)\)
+already occur in the approximation to the rank-sum distribution
+function by Fix and Hodges \cite[(6)--(8), (11)]{fh}. Here we need
+error estimates for a local difference at a moving zero.
+For two equal classes, Canfield, Janson and Zeilberger
+\cite[\S4.1, pp.~14--15]{cjz} already expand the log transform
+through degree eight and invert the resulting third-order expansion.
+We use the same terms in two kernels, keeping track of the change in
+the discarded terms. For the discrete kernel use the four parameters
+\[
+ \lambda=(a,b,c,\gamma),\qquad
+ c=\kappa_8/\sigma^8,\qquad \gamma=\frac{1+4\eta^2}{24\sigma^2}.
+\]
+Give them weights \(1,2,3,3\), respectively. For the continuous
+kernel use
+\[
+ \lambda^\circ=(a^\circ,b^\circ,c^\circ,0)
+ =\left(-\frac6{5K},\frac{48}{7K^2},-\frac{432}{5K^3},0\right),
+\]
+as follows by expanding \(K\log s(x)\). Equations
+\eqref{eq:cumulants} and \eqref{eq:R} give
+\[
+ a=a^\circ R_2,\qquad b=b^\circ R_3,\qquad c=c^\circ R_4 .
+\]
+A coordinate of weight \(j\) is \(O(K^{-j})\) in either list,
+and its change between lists is \(O(\rho^2 K^{-j})\).
+For \(\gamma\) this uses \(\sigma^2\rho^2\asymp K^3\).
+
+Write
+\[
+ D_\lambda(y)=ay^4/24-by^6/720+cy^8/40320-\gamma y^2 .
+\]
+In the integral for \(Q_\eta\), replace \(L_\eta\) by
+\(\ee^{-y^2/2}\) times the terms of weight at most three of
+\(\exp D_\lambda\). The result is the following polynomial in
+\(\lambda\), with \(g=g(z)=(1-z^2)\ee^{-z^2/2}\).
+\begin{equation}\label{eq:G}
+ \begin{aligned}
+ \mathcal G(\lambda,z)
+   ={}&g+\frac{a}{24}g^{(4)}
+       +\frac{b}{720}g^{(6)}+\frac{a^2}{1152}g^{(8)}\\
+     &+\gamma g''+\frac{c}{40320}g^{(8)}
+        +\frac{ab}{17280}g^{(10)}
+        +\frac{a^3}{82944}g^{(12)} .
+ \end{aligned}
+\end{equation}
+Indeed the factor \(y^{2r}\) in the integral gives
+\((-1)^r g^{(2r)}\). Define the remainders
+\[
+ \mathcal E=Q_\eta-\mathcal G(\lambda,\cdot),\qquad
+ \mathcal E^\circ=Q^\circ-\mathcal G(\lambda^\circ,\cdot).
+\]
+
+\begin{lemma}\label{lem:errors}
+In the \(C^2[0,2]\) norm,
+\[
+ \|\mathcal E^\circ\|\ll K^{-4},\qquad
+ \|\mathcal E-\mathcal E^\circ\|\ll \rho^2 K^{-4}.
+\]
+\end{lemma}
+\begin{proof}
+On \(|y|\le T\), write the logarithms as
+\(-y^2/2+D_\lambda+E\) and \(-y^2/2+D_{\lambda^\circ}+E^\circ\).
+All sinc arguments are in a neighborhood of zero here. The
+quadratic terms of the two extra factors give \(-\gamma y^2\).
+We claim
+\begin{equation}\label{eq:logerror}
+ |E^\circ|\ll K^{-4}|y|^{10},\qquad
+ |E-E^\circ|\ll \rho^2 K^{-4}(|y|^4+|y|^{10}).
+\end{equation}
+Let \(r(v)\) be the remainder after degree eight of \(\log s(v)\).
+For \(h=0,1,2\), \(r^{(h)}(v)=O(|v|^{10-h})\).
+Taylor expansion in the scale of each numerator, with the
+linear terms summed before taking absolute values, gives
+\[
+ \left|\sum_i\bigl(r(s_i x)-r(x)\bigr)\right|
+ \ll\left(\left|\sum_i(s_i-1)\right|+\sum_i(s_i-1)^2\right)|x|^{10}
+ \ll K\rho^2|x|^{10}
+\]
+by \eqref{eq:match}. The denominator costs
+\(O(K\rho^{10}|x|^{10})\). For the extra factors use
+\(O(\sigma^{-4}|y|^4)\) with
+\(\sigma^{-4}\ll\rho^4K^{-6}\). This proves \eqref{eq:logerror}.
+
+Interpolate \(D,E\) linearly between the two pairs on this window
+and denote interpolation derivatives by dots. All interpolated
+terms are uniformly \(o(1)\). Up to fixed polynomial factors in
+\(|y|\), the bounds are
+\[
+ D=O(K^{-1}),\quad E=O(K^{-4}),\quad
+ \dot D=O(\rho^2 K^{-1}),\quad\dot E=O(\rho^2 K^{-4}).
+\]
+The derivative of \(\exp(D+E)-1-D-D^2/2-D^3/6\) is bounded by
+a constant times \((|D|^3+|E|)|\dot D|+|\dot E|\).
+Dropping terms of weight above three in the cubic also costs
+\(O(\rho^2 K^{-4})\) in this derivative, up to fixed polynomials.
+Integrate first in the interpolation parameter, then against
+the Gaussian with the powers of \(y\) needed for inversion and
+two derivatives. For \(\mathcal E^\circ\) the same Taylor bounds
+apply without differentiation in the interpolation parameter
+or the factor \(\rho^2\). Off the window use
+Lemma~\ref{lem:outer} and the separate tail bounds, observing that
+the difference of the two Gaussian polynomials has coefficients
+\(O(\rho^2/K)\) after removing the Gaussian.
+\end{proof}
+
+\subsection{Transferring the cancellation to the roots}
+Set
+\begin{align}
+ Z(\lambda)&=1-a/3-a^2/3+11b/120+E_3(\lambda),\label{eq:Z}\\
+ E_3(\lambda)&=\gamma-7a^3/12+41ab/144-19c/1260.\notag
+\end{align}
+The Taylor series of \(\mathcal G(\lambda,Z(\lambda))\) has no
+term of weight at most three. To see the calculation, let
+\(\mathcal G_j\) be the part of weight \(j\) in \eqref{eq:G}.
+Writing \(Z=1+u_1+u_2+u_3\) by weight, successively set
+\begin{align*}
+ g'u_1&=-\mathcal G_1,\\
+ g'u_2&=-\mathcal G_2-\mathcal G_1'u_1-g''u_1^2/2,\\
+ g'u_3&=-\mathcal G_3-\mathcal G_2'u_1-\mathcal G_1'u_2
+              -\mathcal G_1''u_1^2/2-g''u_1u_2-g'''u_1^3/6,
+\end{align*}
+all functions evaluated at 1. Substitution gives \eqref{eq:Z}
+using \(\ee^{1/2}g^{(j)}(1)=(-1)^{j+1}H_{j+2}\), where
+\(H_0=H_1=1\) and \(H_{j+1}=H_j-jH_{j-1}\) are the probabilists'
+Hermite polynomials evaluated at 1. For a check by interpolation, the residual through weight three
+has coordinate degrees at most \(3,1,1,1\).
+Thus the \(4\times2\times2\times2\) grid in \texttt{certificate.py}
+suffices. In particular,
+\begin{equation}\label{eq:contseries}
+ \zref=Z(\lambda^\circ)+O(K^{-4})
+ =1+\frac{2}{5K}+\frac{26}{175K^2}-\frac4{125K^3}+O(K^{-4}),
+\end{equation}
+by Lemma~\ref{lem:errors} and the derivative bound near 1.
+The continuous expansion alone can also be obtained from
+\cite[(3.4) and Theorem~6.2]{janson} by expanding the three terms of
+\(h_K''(t)=h_{K-2}(t)-2h_{K-2}(t-1)+h_{K-2}(t-2)\)
+to sufficiently high order. This identity follows by convolution
+with two uniform densities. Taking differences avoids differentiating
+an asymptotic remainder.
+
+\begin{proposition}[Difference of root errors]\label{prop:root}
+Uniformly in the multiplicities and in \(\eta\),
+\begin{equation}\label{eq:rootdiff}
+ (z_\eta-Z(\lambda))-(\zref-Z(\lambda^\circ))
+       =O(\rho^2 K^{-4}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Write \(Z=Z(\lambda)\) and \(Z^\circ=Z(\lambda^\circ)\).
+We have \(Z-Z^\circ=O(\rho^2/K)\), and
+\(\|Q_\eta-Q^\circ\|_{C^2}\ll\rho^2/K\) by the last lemma and
+\eqref{eq:G}. Thus \(z_\eta-\zref=O(\rho^2/K)\) using the derivative
+bound near 1.
+
+To compare the formal residuals, put
+\(\lambda=(\tau v_1,\tau^2 v_2,\tau^3 v_3,\tau^3 v_4)\)
+and take \(\tau=1/K\). The two vectors of rescaled
+coordinates stay in a fixed compact box and differ by \(O(\rho^2)\).
+As a function of \(\tau\) and these coordinates,
+\(\mathcal G(\lambda,Z(\lambda))\) is analytic and its Taylor
+coefficients in \(\tau\) through degree three vanish identically.
+After division by \(\tau^4\) it therefore has bounded first
+derivatives in the rescaled coordinates. The two formal residuals
+differ by \(O(\rho^2K^{-4})\). For the remaining terms use
+\[
+ |\mathcal E(Z)-\mathcal E^\circ(Z^\circ)|
+ \le \|\mathcal E-\mathcal E^\circ\|_\infty+
+       \|(\mathcal E^\circ)'\|_\infty |Z-Z^\circ|
+ \ll \rho^2 K^{-4}.
+\]
+This proves the same difference bound for \(Q_\eta(Z)\) and
+\(Q^\circ(Z^\circ)\).
+
+Finally \(z_\eta-Z\) is \(-Q_\eta(Z)\) divided by
+\(\int_0^1 Q_\eta'(Z+t(z_\eta-Z))\dd t\), and likewise for
+the continuous pair. The denominators are bounded away from
+zero and differ by \(O(\rho^2/K)\), by the \(C^2\) estimates
+and the two location bounds. Since \(Q^\circ(Z^\circ)=O(K^{-4})\),
+subtraction gives \eqref{eq:rootdiff}.
+\end{proof}
+
+
+\subsection{Replacing power sums by integrals}
+Equations \eqref{eq:Y}, \eqref{eq:Z} and \eqref{eq:rootdiff} give
+\begin{equation}\label{eq:mainestimate}
+ B_\eta=Y+2\sigma\left(E_3(\lambda)+\frac4{125K^3}\right)
+                     +O\left(\frac{1}{\sigma K}\right),
+\end{equation}
+since \(\sigma^2\rho^2\asymp K^3\). Put
+\[
+ H(X_2,X_3,X_4)=\frac{126}{125}X_2^3
+              -\frac{82}{35}X_2X_3+\frac{228}{175}X_4,\qquad
+ r=\frac{K^3}{P_2}\asymp\rho^2.
+\]
+Then \(H(1,1,1)=-4/125\) and
+\(E_3(\lambda)=\gamma+H(R_2,R_3,R_4)/K^3\).
+It follows that
+\begin{equation}\label{eq:discrete}
+ \sigma(B_\eta-Y)=\frac{1+4\eta^2}{12}
+       +\frac{H(R_2,R_3,R_4)+4/125}{6r}+O(K^{-1}).
+\end{equation}
+
+We next replace the power sums \(P_j\) by
+\[
+ \bar P_j=\frac{N^{j+1}-\sum_i n_i^{j+1}}{j+1}=K^{j+1}L_{j+1}
+\]
+and write bars on quantities formed with these integrals.
+Since \(1/r\) can grow arbitrarily fast, we need more than
+an ordinary relative error of order \(1/K\).
+
+\begin{lemma}\label{lem:sums}
+For each fixed integer \(j\ge1\),
+\[
+ R_j-\bar R_j=O_j(\rho^2/K),\qquad r/\bar r=1+O(1/N).
+\]
+\end{lemma}
+\begin{proof}
+Draw \(U,V\) uniformly from the lists \((u_i),(v_i)\), counting
+multiplicities. Take an independent \(Z_0\) uniform on \([0,1]\)
+and put \(\bar U=U-Z_0,\ \bar V=V-Z_0\).
+Thus \(\bar U\) is uniform on \([n,N]\), and
+\(\bar P_j=K\E(\bar U^j-\bar V^j)\). Normalize the two pairs by
+\(l=\E U,\ \bar l=\E\bar U\), respectively. Both are at least \(N/2\).
+
+The variables \(U/l-1,\ \bar U/\bar l-1\) have mean zero,
+are \(O(\rho)\), and differ pointwise by \(O(1/N)\).
+For any fixed integer \(b'\ge2\), binomial expansion about 1
+therefore bounds the difference of the \(b'\)-th moments of
+\(U/l,\bar U/\bar l\) by \(O_{b'}(\rho/N)\). The linear terms
+vanish and the powers of degree at least two cost at most this
+much. The same bound holds for \(V/l,\bar V/\bar l\), since
+both themselves are \(O(\rho)\) and differ by \(O(1/N)\). Thus
+\[
+ \frac{P_{b'}}{Kl^{b'}}-\frac{\bar P_{b'}}{K\bar l^{b'}}
+  = O_{b'}(\rho^2/K).
+\]
+The normalized second moments on the left are bounded below
+by \(1/3\), by \eqref{eq:variance} and its cubic term alone for
+\(\bar P_2\). Taking ratios proves the first assertion. The second
+also uses \(l/\bar l=1+O(1/N)\).
+\end{proof}
+
+By \eqref{eq:R} the numerator in the fraction in \eqref{eq:discrete}
+is \(O(\rho^2)\). Hence the replacements cost \(O(1/K)\) altogether.
+But
+\[
+ \bar r=1/A,\qquad
+ (\bar R_2,\bar R_3,\bar R_4)=(B/A^2,C/A^3,E/A^4),
+\]
+so that the new fraction is exactly \(\Phi/6\) by \eqref{eq:shape}.
+This proves \eqref{eq:sharp}. In particular
+\(B_1-B_{1/2}=1/(4\sigma)+O(1/(\sigma K))\).
+
+\section{Sharp constants and near equality}\label{sec:extrema}
+\subsection{Reduction to two parameters}
+We now allow arbitrary finite lists of positive real \(p_i\)
+as in Theorem~\ref{thm:real}. Write \(m=\min(1,t)\), and let \(X\)
+take the value \((p_i/m)^2\) with probability \(p_i\). Then
+\(0\le X\le1\) and \(s=\E X=S_3/m^2\). Jensen's inequality gives
+\begin{equation}\label{eq:jensen}
+ m^{2k}s^k\le S_{2k+1}=m^{2k}\E X^k\le m^{2k}s,\qquad 1\le k\le4.
+\end{equation}
+Hold \(t,s\) fixed, allowing the last three moments to vary
+independently in these intervals. Throughout this box \(A,B,C,E\)
+are positive, since \((1+t)^j-t^j>1\) for \(j>1,\ t>0\).
+For \(X_j=jL_j/(1+t)^j\) and \(r_0=t/(1+t)\) we have
+\[
+ 2X_5-X_3-X_7\ge r_0^3(1-r_0^2)^2+
+ \frac{m^2s}{(1+t)^3}\left(1-\frac{2m^2}{(1+t)^2}\right)\ge0
+\]
+using \(S_5\le m^4s,\ S_7\ge0\) and \(m/(1+t)\le1/2\).
+Thus \(X_5^2\ge X_3X_7\), or \(B^2\ge21AC/25\), whence
+\[
+ A^5\partial_B\Phi=\frac{378}{125}B^2-\frac{82}{35}AC>0.
+\]
+Also \(\partial_C\Phi<0,\ \partial_E\Phi>0\).
+It follows that \(\Phi_-\le\Phi\le\Phi_+\) where in \(\Phi_\pm\)
+we replace each \(S_{2k+1}\) by \(m^{2k}s^{h_k}\) with
+\[
+ h^-=(1,1,3,1),\qquad h^+=(1,2,1,4).
+\]
+
+\subsection{A bivariate coefficient check}
+Write \(s=w/(1+w)\) and \(t=x/d,\ m=b_0/d\) with \(v,w\ge0\).
+Use the two substitutions
+\[
+ (x,d,b_0)=
+ \begin{cases}
+  (v,1+v,v)&0<t<1,\\
+  (1+v,1,1)&t\ge1 .
+ \end{cases}
+\]
+We include \(s=1\) by continuity at the end.
+For either vector \(h=h^\pm\), form
+\begin{align*}
+ a_k&=(1+w)^k\sum_{i=0}^{2k}\binom{2k+1}{i}x^i d^{2k-i}
+              -b_0^{2k}w^{h_k}(1+w)^{k-h_k},\qquad 1\le k\le4,\\
+ f&=4500846 a_2^3-12453750 a_1a_2a_3+8977500 a_1^2a_4+24500 a_1^6,\\
+ g_*&=875d^2(1+w)a_1^5 .
+\end{align*}
+Here \(a_k=(2k+1)d^{2k}(1+w)^k L_{2k+1}\) after the corresponding
+moment substitution. Thus \(\Phi_\pm=f/(2625g_*)\).
+The two polynomials \(f-741g_*,\,1286g_*-f\) have degree at most
+12 in \(v\) and 6 in \(w\). Their coefficients are positive in
+the indicated rectangles except at the listed zeros, and vanish
+outside. Both choices of \(h\) give the same table.
+\begin{center}
+\begin{tabular}{ccclrr}
+\toprule
+Region & \(v\)-powers & \(w\)-powers & Polynomial & Zeros \((i,j)\) & Min.\ positive\\
+\midrule
+\(t<1\)& \(0{:}12\) & \(0{:}6\) & \(f-741g_*\) & \((12,6)\)& \(400721\)\\
+       & \(0{:}12\) & \(0{:}6\) & \(1286g_*-f\) & none& \(76154\)\\
+\(t\ge1\)& \(0{:}10\) & \(0{:}6\) & \(f-741g_*\) & \((0,6)\)& \(31255875\)\\
+       & \(0{:}10\) & \(0{:}6\) & \(1286g_*-f\) & \((9,0),(10,0)\)& \(14401800\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a finite verification of the table. Evaluate each gap
+polynomial at all integer pairs
+\(0\le v\le12,\ 0\le w\le6\). For each row use
+\[
+ P(x)=\sum_{j=0}^{b}
+  \frac{\Delta^j P(0)}{j!}\prod_{i=0}^{j-1}(x-i),\qquad
+ \Delta P(i)=P(i+1)-P(i),
+\]
+first in \(w\) with \(b=6\), then on each resulting coefficient in
+\(v\) with \(b=12\). Record the support and the minimum nonzero
+coefficient. The degree bounds follow directly from \(a_k\) and
+make these grid checks identities. The full integer calculation
+is in \texttt{certificate.py}.
+
+
+\subsection{Reading the sizes of the gaps from the supports}
+Two fixed polynomials with positive coefficients on the same
+support and zero coefficients elsewhere are comparable on the
+nonnegative quadrant. Take the smallest and largest ratios of
+corresponding coefficients. Set \(V=1+v,\ W=1+w\) for this argument.
+On either branch
+\[
+ a_1=3d^2 W A\asymp V^2 W,\qquad
+ g_*\asymp V^b W^6,\qquad
+ b=\begin{cases}12&t<1,\\10&t\ge1.\end{cases}
+\]
+Indeed \(3A=1+3t+3t^2-m^2s\asymp(1+t)^2\) and \(x+d\asymp V\).
+By the coefficient table the lower and upper gap polynomials
+are respectively comparable to
+\[
+\begin{array}{c|cc}
+ & f-741g_* & 1286g_*-f\\ \hline
+ \rule{0pt}{12pt}t<1& V^{11}W^6+V^{12}W^5 & V^{12}W^6\\
+ t\ge1& vV^9W^6+V^{10}W^5& V^8+w V^{10}W^5 .
+\end{array}
+\]
+For example, the last entry includes every \(w\)-power from 1
+to 6 with \(v\)-powers through 10, and only \(v\)-powers through 8
+at \(w\)-power zero. Dividing by \(2625g_*\) gives
+\[
+\begin{array}{c|cc}
+ &\Phi_\pm-\ell & u-\Phi_\pm\\ \hline
+ t<1 &\asymp(1-t)+(1-s) &\asymp 1\\
+ t\ge1 &\asymp(t-1)/(1+t)+(1-s)
+       &\asymp(1+t)^{-2}+s .
+\end{array}
+\]
+For the last entry use \(V^{-2}W^{-6}+s\asymp V^{-2}+s\),
+by separating \(s\le1/2\) from \(s>1/2\).
+These estimates extend to \(s=1\) by continuity. On the first
+branch \(1-S_3=1-t^2s\asymp(1-t)+(1-s)\), and on the second
+\(S_3=s\). Since \(1-p\le1-S_3\le3(1-p)\), sandwiching
+\(\Phi\) proves both \eqref{eq:range} and \eqref{eq:stability}.
+This completes Theorem~\ref{thm:real}.
+
+\begin{proof}[Completion of Theorem~\ref{thm:width}]
+In \eqref{eq:sharp} the smallest and largest leading values are
+separated from the screening endpoints in Section~\ref{sec:rule}
+by \(12/875\) and \(53/31500\), respectively, for either parity.
+For all sufficiently large \(K\) the uniform error is smaller
+than these gaps. Hence for each \(\eta\) we have, with the
+corresponding row of the table,
+\[
+ Y<Y+\frac{\alpha_-}{\sigma}<B_\eta
+       <Y+\frac{\alpha_+}{\sigma}<Y+1 .
+\]
+Every integer at most \(h\) passes both tests in \eqref{eq:realrule}
+and every integer at least \(h+2\) fails both, regardless of parity.
+The only remaining candidate \(d_0=h+1\sim2\sigma\) lies below
+\(4\sigma\), so part~(iii) gives \eqref{eq:cutoffs}.
+At or below the lower screening endpoint we have
+\(d_0<B_{\eta_{d_0}}\), so \eqref{eq:central} and \eqref{eq:realdef}
+give \(\delta(d_0)>0\). At or above the upper endpoint we have
+\(d_0>B_{\eta_{d_0}}\) and \(\delta(d_0)<0\).
+This also covers integral \(Y\).
+\end{proof}
+
+\section{Exact arithmetic and finite examples}\label{sec:algorithm}
+Here one test means one evaluation of the discrete difference
+\(\delta\) at one width. Several evaluations of a continuous spline
+can be needed to choose that width. The calculations of \(h\), the
+window comparisons and \(\delta(d_0)\) below are exact for \(K\ge4\).
+The assertions about maximal widths require sufficiently large \(K\).
+The bit bound concerns evaluation of the rule on the given list.
+It does not decide whether that list lies in the asymptotic range.
+
+\begin{proposition}\label{prop:bits}
+Let \(K\ge4\), \(L=\lceil\log_2(2N)\rceil\). Given the list of
+multiplicities in ordinary binary, one can compute \(h\), the
+screening comparisons and \(\delta(d_0)\) deterministically in
+\[
+ O\bigl(K^3L^3+K^6L^2\bigr)
+\]
+bit operations. This bound uses the numerical value of \(K\).
+\end{proposition}
+
+\subsection{Locating the integer and testing the window}\label{sec:locate}
+First we check \(\beta>0\) throughout the computational range.
+With \(A_i=u_i^2-v_i^2>0\) and \(X=P_4/P_2^2\), Cauchy's
+inequality applied to \(\sum_i A_i^2\) gives
+\[
+ X-\frac1K\ge\frac{2\sum_i A_i v_i^2}{P_2^2}>0 .
+\]
+Now \(P_6=\sum_i A_i((u_i^2+v_i^2)^2-u_i^2v_i^2)\).
+Use weighted Cauchy on the square and \(u_i\le N\) in the other
+term. By \eqref{eq:variance},
+\[
+ \frac{P_6}{P_2^3}\ge X^2-\frac{N^2}{2P_2}\left(X-\frac1K\right)
+ \ge X^2-\frac{3}{2K}\left(X-\frac1K\right).
+\]
+Substituting in \eqref{eq:beta} yields, for \(K\ge4\),
+\[
+ \beta\ge\left(\frac25-\frac{33}{35K}\right)
+ \left(X-\frac1K\right)+\frac{26}{175}\left(X^2-\frac1{K^2}\right)>0.
+\]
+
+For an integer \(d\) and \(\alpha=0\) or one of the four rational
+endpoints, define
+\[
+ T_{d,\alpha}=\frac{d\sqrt{3P_2}-6\alpha}{P_2}-\beta,\qquad
+ X_{d,\alpha}=\frac K2+\frac{\sqrt{3K}}6 T_{d,\alpha}.
+\]
+Then \(d-Y-\alpha/\sigma\) has the sign of
+\(T_{d,\alpha}-\zref\). In the original spline coordinate
+\(X=X_{d,\alpha}\), this sign is negative for \(X\le K/2\)
+and positive for \(X\ge K\). In particular the support endpoint
+\(K\) must be excluded before asking for a zero. For \(K/2<X<K\)
+the answer is the sign, including zero, of
+\begin{equation}\label{eq:compare}
+ \sum_{j=0}^K(-1)^j\binom Kj(X-j)_+^{K-3},
+\end{equation}
+by \eqref{eq:spline} and the interior zero count.
+
+Use rational combinations of \(1,\sqrt{3K},\sqrt{3P_2}\) and
+their product. To sign \(U+V\sqrt m\), \(m>0\), first check the
+summands. When they have opposite signs, the answer is
+\(\operatorname{sgn}(U)\operatorname{sgn}(U^2-mV^2)\).
+Apply this twice. The test works even for dependent radicals.
+Binary search with \(\alpha=0\) gives \(h\). A search interval
+of length \(O(NK)\) suffices because \(\zref<\sqrt{3K}\) and
+\(\beta=O(1)\). One can also double to the right from zero.
+Two more comparisons suffice for the window.
+
+The \(K\) pairs of indices give all required power sums with
+\(O(L)\)-bit entries in fixed orders. At each trial the common
+denominator for the four coordinates of \(X\) also has \(O(L)\)
+bits. Clear it before powering in \eqref{eq:compare}.
+A power with exponent \(j\ge1\) has \(O(jL)\)-bit coordinates,
+by the fixed multiplication table of the radicals, so the sums
+and sign tests use \(O(KL)\)-bit integers. Repeated squaring costs
+\(O(K^2L^2)\) bit operations per power by schoolbook multiplication,
+since the bit bounds grow geometrically by level. Generate the
+binomial weights by consecutive ratios. The \(O(K)\) powers and
+\(O(L)\) trials thus cost \(O(K^3L^3)\).
+
+The program first encloses the distance \(w_0\) of the unscaled
+root from \(K/2\) by dyadics. It uses the identity
+\(Y=2w_0\sqrt{P_2/K}+\beta\sqrt{P_2/3}\).
+Integer square roots enclose the radicals. A Newton step may
+propose a shorter bracket for \(w_0\), accepted only after both
+signs are checked. Bisection to \(O(L)\) bits suffices for this
+preliminary enclosure. Any remaining ambiguity is resolved by
+\eqref{eq:compare}, with no separation assumption.
+
+
+\subsection{The discrete test at a distant index}
+Remove one occurrence of 1 from the list \((v_i)\), leaving
+a multiset \(\mathcal V\). Put \(V(q)=\prod_{v\in\mathcal V}(1-q^v)\).
+We have
+\begin{equation}\label{eq:ratio}
+ (1-q)M(q)=\sum_{r=0}^K(-1)^r q^{rn}\frac{U_r(q)}{V(q)},
+ \qquad U_r(q)=[t^r]\prod_{i=1}^K(1+tq^i).
+\end{equation}
+For two classes this grouping already follows from Fix and Hodges
+\cite[(3)--(4)]{fh}. Take two backward differences of their
+cumulative counts and use \(U_r=q^{r(r+1)/2}\Gbin(r,K-r)\).
+For general multiplicities multiply by the inversion polynomial
+of the remaining classes.
+
+For \(j=J_{d_0}\) and \(j=J_{d_0}-d_0\) we need the coefficients
+at \(j-rn\) of these fractions, with negative indices giving zero.
+All \(U_r\) follow by multiplying in the displayed factors one
+at a time. The degrees of \(U_r,V\) are at most
+\(H=K(K+1)/2\). Indeed the original denominator degree is
+\(\sum_i x_i(x_i+1)/2\le H\).
+
+The coefficient of \(q^j\) in \(1/V\) counts solutions of
+\(\sum_{v\in\mathcal V}v z_v=j\) in nonnegative integers, with a
+variable for each occurrence. For related arithmetic algorithms see
+the randomized method of \cite[Theorem~1 and Corollary~1]{gsm},
+the Sylvester wave algorithm of \cite[Theorem~2.10]{xz} and the
+bounded-weight count in \cite[Proposition~3.1]{txz}.
+We use the parity reduction of Bostan and Mori
+\cite[Algorithm~1]{bm}. For a current ratio \(P/V\)
+and a target \(b\ge1\), set \(e=b\bmod 2\), and replace
+\[
+  (P,V,b)\longmapsto
+  \left(\mathcal S_e(P(q)V(-q)),\,
+        \mathcal S_0(V(q)V(-q)),\,\lfloor b/2\rfloor\right),
+  \qquad \mathcal S_e F=\sum_{i\ge0}([q^{2i+e}]F)q^i.
+\]
+This preserves the requested coefficient because \(V(q)V(-q)\)
+has only even powers. At \(b=0\) return \(P(0)\) since \(V(0)=1\).
+The published algorithm assumes \(\deg P<\deg V\).
+Here the same identity applies even to improper fractions by
+retaining all terms through degree \(H\) after taking the section,
+as each product before it has degree at most \(2H\).
+
+In the denominator list an odd \(v\) stays,
+and an even \(v\) becomes two copies of \(v/2\). The sum of exponents
+never changes. To form \(P(q)V(-q)\), multiply successively by
+\(1-(-q)^v\) using shifts and additions or subtractions.
+All arithmetic here may be performed modulo
+\[
+ 2^{\,3+K\lfloor \log_2(2N)\rfloor}.
+\]
+Indeed, \(|\delta(d_0)|\le 2M(1)\le2N^K\), by the multinomial
+formula after cancelling the largest factorial. Hence the centered
+residue recovers the signed answer even if intermediate coefficients
+are much larger.
+
+\begin{proof}[Completion of Proposition~\ref{prop:bits}]
+The \(O(K)\) fractions at two indices each require \(O(L)\)
+rounds since \(D\le KN\) and \(d_0=O(KN)\).
+Each round multiplies by at most \(H\) binomial factors at a cost
+of \(O(H)\) additions per factor on \(O(KL)\)-bit residues.
+This is \(O(K^6L^2)\) bit operations in total. Forming the \(U_r\)
+takes \(O(K^2 H)\) additions and is included. Together with the
+spline comparisons this gives the stated bound.
+\end{proof}
+
+Two optional shortcuts in \texttt{rounding.py} also fit the bound.
+If all exponents in \(\mathcal V\) are 1, expand \((1-q)^{1-K}\)
+by the binomial theorem. A starting weight
+\(\binom{b+K-2}{K-2}\) and successive weights for \(b-1,b-2,\ldots\)
+require \(O(K+H)\) multiplications or exact divisions per index,
+on \(O(KL)\)-bit integers. For \(D\le16K^2\) the program can
+instead expand \((1-q)M\) through degree \(D+1\) by shifts and
+prefix sums. Intermediate magnitudes are bounded by
+\(2^K\binom{D+1+K}{K}\) from numerator subsets and nonnegative
+denominator solutions, so \(O(KL)\) bits suffice in this case too.
+
+\subsection{Finite checks independent of the asymptotic onset}\label{sec:finite}
+The examples below give both signs in the open screening intervals,
+and two ties outside them. In the last two rows the candidate lies
+below the lower screening endpoint. The maxima there are certified
+directly, without applying the shortcut.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Sizes & \(d_0\)&\(J_{d_0}\)&\(\eta_{d_0}\)&\(\delta(d_0)\)&
+ \(\max W\)&\(\max S\)\\
+\midrule
+\(15,12,2\) &49&141&\(1\)&\(-26\)&48&48\\
+\(15,12,1,1\)&49&142&\(1/2\)&\(-26\)&48&48\\
+\(36,14,3\)&109&381&\(1\)&\(47237\)&109&109\\
+\(81,15,5,2\)&255&1076&\(1/2\)&\(2499401622337105\)&255&255\\
+\(17,5,2\)&34&81&\(1\)&\(0\)&34&33\\
+\(17,5,1,1\)&34&82&\(1/2\)&\(0\)&34&33\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the certificate used by \texttt{examples.py}. Construct
+the coefficients by the two-letter recurrence of
+Section~\ref{sec:fourier} and ordinary convolution. On the lattice
+\(x=j-(D+1)/2\) write \(f_0(x)=m_{j-1}-m_j\).
+At the proposed maximum \(d\), check positivity on \(0<x\le d\).
+For all pairs of successive interior sites, check
+\begin{equation}\label{eq:finite}
+ R(x)R(d-1-x)\ge1,\qquad
+ R(x)=\min_{\substack{0<t\le x\\t\ \mathrm{on\ the\ lattice}}}
+ \frac{f_0(t+1)}{f_0(t)},\qquad 0<x<d-1,
+\end{equation}
+using strict inequality for the proposed maximum of \(S\).
+The two arguments of \(R\) are on the same lattice.
+For each negative column the ratio of successive magnitudes is
+at least \(R(x)\). For each positive column it is at most
+\(1/R(d-1-x)\). Thus the proof of Section~\ref{sec:pair} applies
+directly, with no assumption on the convexity of a logarithm.
+The tests also cover smaller widths since \(R\) is nonincreasing.
+
+For the two widths immediately above the weak maximum, the equal
+endpoint products have negative first differences at their respective
+lower middle ranks. A reciprocal failure with a negative difference
+there persists at width two larger. Replace its multiplier \(P\)
+by \(qP+\varepsilon(1+q^{d+2})\) for small \(\varepsilon>0\),
+which keeps the translated difference negative. This excludes every
+larger width. In the two tie rows the zero at \(J_{d_0}>D/2\)
+excludes strict growth at the weak maximum. These finite examples
+do not settle whether ties occur for arbitrarily large \(K\).
+
+Run \mbox{\texttt{python -B examples.py -{}-verify}} to compare with
+\texttt{expected.txt}. The program checks both integers bracketing
+\(Y\), recomputes \(\delta\) by \eqref{eq:ratio} and verifies the
+descent for \((22,18)\) in Section~\ref{sec:rule}. For one class
+of size \(10^{5000}\) and nine singletons, it checks the full signed
+difference by inclusion-exclusion over all \(2^9\) numerator subsets.
+Only the tests use this enumeration.
+
+\paragraph{Two failures of the integer rule.}
+With \(R=\sqrt{K/3}\,\zref\), the next intervals and maxima
+are certified independently of \eqref{eq:cutoffs}.
+\begin{center}
+\begin{tabular}{lccrr}
+\toprule
+Sizes & \(10^4R\)& \(10^4Y\)& \(\max W\)& \(\max S\)\\
+\midrule
+\(34,22\)&\((27580,27581)\)&\((1220012,1220059)\)&121&121\\
+\(16,15\)&\((22971,22972)\)&\((526462,526488)\)&51&52\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(T=10^4\), the signs of
+\(\sum_{i=0}^K(-1)^i\binom Ki((K-2i)T+r)_+^{K-3}\) at the two stated
+endpoints \(r\) for \(TR\) are negative and positive, respectively.
+This brackets \(R\) by \eqref{eq:spline}. In
+\(Y=R\sqrt{P_2/K}+2\beta\sigma\), enclose the radicals by consecutive
+multiples of \(1/T\) using integer square roots. In both cases
+\(D+d_0\) is odd and \(\sigma(d_0-Y)>1/2\).
+
+For \((34,22)\) we have \(h=122\), \(J_{122}=J_{123}=435\) and
+\[
+ \delta(123)=-76723768,\qquad \delta(122)=-6291.
+\]
+The screen gives the correct negative sign at \(123\), but
+\eqref{eq:cutoffs} would accept \(122\). Both equal endpoint
+products drop at the lower middle. Thus \(K_0\ge23\).
+
+For \((16,15)\) we have \(h=52\) and
+\(\delta(52)=318,\ \delta(53)=-100,\ \delta(54)=-418\).
+Although \(S(52)\) holds, \(W(52)\) fails. Indeed
+\(P=136+135q^{52}\) gives
+\[
+ \Delta_{143}(MP)=-16534,\qquad \Delta_{144}(MP)=793 .
+\]
+Thus even the equivalence in Theorem~\ref{thm:width}(i) can fail.
+
+Build the rows by the two-letter recurrence. At each proposed weak
+maximum \(w\), check \(\Delta_j M<0\) for \(D/2<j\le D/2+w\).
+For \(D/2<j<D/2+w\), form all columns
+\((\Delta_{j-i}M,\Delta_{j+1-i}M)\), \(0\le i\le w\).
+By symmetry both entries are negative, both positive, or
+the sign changes from positive to negative. For every negative \((a,b)\) and
+positive \((u,v)\), check \(bu<av\). Thus \(v/u<b/a\) for every
+such pair. Choosing a positive number between the two sets of
+ratios gives the adjacent comparison of Section~\ref{sec:pair}.
+This proves \(W(w)\) and covers smaller widths by deletion of columns.
+
+For every \(d\) through the proposed strict maximum,
+check at the ranks in \eqref{eq:strict} that
+\(\Delta_j((q^i+q^{d-i})M)\ge0\) for \(0\le i\le d/2\), strictly
+for \(i=0\). Every reciprocal multiplier is a nonnegative combination
+of these pairs with positive endpoint weight. Unimodality of \(M\)
+covers the earlier ranks. The two negative middle differences exclude all widths above the
+strict maximum by propagation as above. Run \mbox{\texttt{python -B short\_examples.py}}
+to reproduce \texttt{short\_examples.txt}.
+
+\subsection{A failure of the sign screen at \texorpdfstring{\(K=20\)}{K = 20}}\label{sec:screen20}
+
+\begin{proposition}\label{prop:screen}
+Let \(p_j/q_j\) be the simple continued-fraction convergents of
+\(R=\sqrt{20/3}\,z_{20}^\circ\), starting at \(j=0\) with the integer
+part and taking positive denominators. Define
+\[
+ (2d,2n+21)=11(p_{15814},q_{15814})-88(p_{15813},q_{15813}).
+\]
+For multiplicities \((n,20)\) these integers satisfy \(d=d_0\),
+\(20n+d\) odd, \(0<\sigma(d-Y)<9/20\) and \(\delta(d)<0\).
+Consequently the sign screen requires \(K_{\rm scr}\ge21\).
+\end{proposition}
+
+\begin{proof}
+Here are the details of an exact computation, reproducible by
+\mbox{\texttt{python -B screen20.py}}. Since \(h_{20}''((20+R)/2)=0\),
+on \(2<x<4\) use the polynomial
+\[
+ F_*(x)=\sum_{i=0}^{11}(-1)^i\binom{20}{i}(20+x-2i)^{17}
+\]
+from \eqref{eq:spline}. Newton steps give trial endpoints of
+denominator \(2^{55000}\) in this interval. The signs there are
+strictly negative and positive, enclosing \(R\).
+Use the lower endpoint to compute the convergents through \(j=15814\)
+and check that both endpoints are strictly between \(p_j/q_j\)
+and \((p_j+p_{j-1})/(q_j+q_{j-1})\). Every number strictly between
+these fractions has this prefix, by appending a complete quotient
+greater than 1. We obtain integral \(n,d\), with \(n\) having 8207
+decimal digits and \(d\) positive and odd.
+
+In \(\sigma(d-Y)=d\sigma-RP_2/\sqrt{240}-P_2\beta/6\),
+enclose \(d\sigma\) and \(P_2/\sqrt{240}\) between consecutive
+multiples of \(2^{-128}\) by integer square roots. This gives
+\[
+ 449974394898487011\le10^{18}\sigma(d-Y)\le449974394898487012 .
+\]
+Thus \(0<d-Y<1\) since \(\sigma>1\). The odd screen would give
+\(\delta(d_0)>0\) at \(d_0=d\).
+
+For the sign we use the quasipolynomial description of restricted
+partition counts (cf.\ \cite[Theorem~5.0.1]{kir} and \cite[(1.2)]{xz}).
+Here \(V=\prod_{i=2}^{20}(1-q^i)\) has degree 209.
+Set \(e_1=19,\ e_s=\lfloor20/s\rfloor\) for \(2\le s\le20\).
+Solve over the rationals for a linear combination of the 209 sequences
+\[
+ m^k\one_{\{m\bmod s=a\}},\qquad
+ 1\le s\le20,\quad 0\le a<\varphi(s),\quad 0\le k<e_s ,
+\]
+where \(\varphi\) is Euler's totient and \(m^0=1\).
+Match \([q^m]1/V\) at \(0\le m<209\) and verify all these equations
+after clearing denominators. Each sequence has generating function
+\((q\,\mathrm d/\mathrm dq)^k(q^a/(1-q^s))\), a proper fraction
+with denominator dividing \((1-q^s)^{e_s}\), hence dividing \(V\).
+Multiplication by \(V\) leaves a polynomial of degree below 209,
+so the match is exact for every \(m\ge0\).
+
+Use these values in \eqref{eq:ratio} at \(J_d\) and \(J_d-d\),
+expanding the small powers before evaluating at the large indices.
+The full signed result satisfies
+\[
+ -2^{408844}<\delta(d)\le-2^{408843},
+ \qquad \delta(d)\equiv718645296\pmod{1000000007}.
+\]
+The residue serves only as a check. The drop at the lower middle
+rules out unimodality of the reciprocal equal endpoint product.
+Hence both \(W(d)\) and \(S(d)\) fail.
+\end{proof}
+
+The exact test in \eqref{eq:cutoffs} rejects this width.
+Whether 21 suffices for the two sign implications remains open here.
+The width formula itself requires \(K_0\ge23\) by Section~\ref{sec:finite}.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.1pt}
+\bibitem{alpoge}
+L. Alpoge,
+\href{https://people.math.harvard.edu/~alpoge/papers/jcta\%20paper.pdf}{\emph{Proof of a conjecture of Stanley--Zanello}}.
+Author manuscript.
+
+\bibitem{bks}
+S.~C. Billey, M. Konvalinka and J.~P. Swanson,
+\emph{Asymptotic normality of the major index on standard tableaux}.
+\href{https://arxiv.org/pdf/1905.00975v1}{arXiv:1905.00975v1}.
+
+\bibitem{bs}
+S.~C. Billey and J.~P. Swanson,
+\emph{Cyclotomic generating functions}.
+\href{https://arxiv.org/pdf/2305.07620v3}{arXiv:2305.07620v3}.
+
+\bibitem{bm}
+A. Bostan and R. Mori,
+\emph{A simple and fast algorithm for computing the \(N\)-th term of a linearly recurrent sequence}.
+\href{https://arxiv.org/pdf/2008.08822v1}{arXiv:2008.08822v1}.
+
+\bibitem{caleshu}
+Caleshu,
+\href{https://github.com/Caleshu/math-conjectures/blob/72d7d59d546bd1a7238e563f8fdd4f74b6ffd17c/ResearchNotes/BressoudGoulden/CentralUnimodality.md}{\emph{Bressoud--Goulden: eventual central unimodality without a multiplicity restriction}}.
+Research note, 11 December 2026, revision \texttt{72d7d59}.
+
+\bibitem{cjz}
+E.~R. Canfield, S. Janson and D. Zeilberger,
+\emph{The Mahonian probability distribution on words is asymptotically normal}.
+\href{https://arxiv.org/pdf/0908.2089v1}{arXiv:0908.2089v1}.
+
+\bibitem{choi}
+D. Choi,
+\href{https://koreascience.kr/article/JAKO199511920529789.pdf}{\emph{Criterion of discrete unimodal mixtures}}.
+Korean J. Appl. Statist. \textbf{8} (1995), no.~1, 159--167.
+
+\bibitem{tableau}
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/22e8e8ad5f4983c021c93b12064fa26b7173b377/results/bks-tableau-local-limit/README.md}{\emph{Billey--Konvalinka--Swanson's tableau local limit conjecture}}.
+See also \href{https://github.com/1337isnot1337/solved-conjectures/blob/22e8e8ad5f4983c021c93b12064fa26b7173b377/results/bks-tableau-local-limit/ROWS.md}{\emph{A first row of positive limiting proportion}}.
+In \href{https://github.com/1337isnot1337/solved-conjectures/blob/22e8e8ad5f4983c021c93b12064fa26b7173b377/README.md}{Solved conjectures in combinatorics and number theory},
+collection by OpenAI Codex and \href{https://itsdavis.com/}{Cinna Davis},
+revision \texttt{22e8e8a}.
+
+\bibitem{triangle}
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/6fc7b596e9ea06cc94b8a5b98a78d5a5e3253f07/research/bressoud-goulden/triangle.md}{\emph{Unimodality for every directed triangle, with arbitrary multiplicities}}.
+In \href{https://github.com/1337isnot1337/solved-conjectures/blob/6fc7b596e9ea06cc94b8a5b98a78d5a5e3253f07/README.md}{Solved conjectures in combinatorics and number theory},
+research note, 12 December 2026, revision \texttt{6fc7b59}.
+
+\bibitem{fang}
+Z. Fang, R. Du and X. Cui,
+\href{https://doi.org/10.1371/journal.pone.0031505}{\emph{Uniform approximation is more appropriate for Wilcoxon rank-sum test in gene set analysis}}.
+PLoS ONE \textbf{7} (2012), e31505.
+
+\bibitem{fh}
+E. Fix and J.~L. Hodges, Jr.,
+\href{https://doi.org/10.1214/aoms/1177728547}{\emph{Significance probabilities of the Wilcoxon test}}.
+Ann. Math. Statist. \textbf{26} (1955), 301--312.
+\href{https://oeis.org/A000601/a000601.pdf}{Scan}.
+
+\bibitem{fixed}
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/research/bks-tableau-unimodality/FIXED.md}{\emph{A fixed diagram below the longest row}},
+appendix to
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/research/bks-tableau-unimodality/PROOF.md}{\emph{Strict log-concavity away from the ends for tableau major indices}}.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/b470ba2b694edcd484b356eee2d20dea5f9e40a5/research/bks-tableau-unimodality/README.md}{Research note},
+revision \texttt{b470ba2}. The project credits OpenAI Codex for the argument
+and checks and \href{https://itsdavis.com/}{Cinna Davis} for the project.
+
+\bibitem{foucart}
+S. Foucart,
+\href{https://foucart.github.io/publi/tbsm2.pdf}{\emph{Interlacing property for B-splines}}.
+Manuscript dated 24 February 2005.
+
+\bibitem{gn}
+W. Gawronski and T. Neuschel,
+\href{https://doras.dcu.ie/31196/1/Euler-Frobenius-Numbers_final.pdf}{\emph{Euler--Frobenius numbers}}.
+Manuscript dated 21 December 2012.
+
+\bibitem{gsm}
+D.~V. Gribanov, I.~A. Shumilov and D.~S. Malyshev,
+\emph{A faster algorithm for counting the integer points number in \(\Delta\)-modular polyhedra (corrected version)}.
+\href{https://arxiv.org/pdf/2110.01732v7}{arXiv:2110.01732v7}.
+
+\bibitem{hz}
+H.-K. Hwang and V. Zacharovas,
+\emph{Limit laws of the coefficients of polynomials with only unit roots}.
+\href{https://arxiv.org/pdf/1301.2021v1}{arXiv:1301.2021v1}.
+
+\bibitem{janson}
+S. Janson,
+\emph{Euler--Frobenius numbers and rounding}.
+\href{https://arxiv.org/pdf/1305.3512v1}{arXiv:1305.3512v1}.
+
+\bibitem{kakiuchi}
+I. Kakiuchi,
+\href{https://da.lib.kobe-u.ac.jp/da/kernel/E0001611/E0001611.pdf}{\emph{Unimodality conditions of the distribution of a mixture of two distributions}}.
+Math. Sem. Notes Kobe Univ. \textbf{9} (1981), 315--325.
+
+\bibitem{kem}
+J.~H.~B. Kemperman,
+\href{https://doi.org/10.1214/aos/1176348389}{\emph{Mixtures with a limited number of modal intervals}}.
+Ann. Statist. \textbf{19} (1991), 2120--2144.
+
+\bibitem{kir}
+N. Uday Kiran,
+\emph{The restricted partition and \(q\)-partial fractions}.
+\href{https://arxiv.org/pdf/2202.03603v3}{arXiv:2202.03603v3}.
+
+\bibitem{krav}
+A. Kravatskiy,
+\href{https://raw.githubusercontent.com/alexlegeartis/MathNotSlop/b82c5ea52d578ca3d11f2c58c874a455a8af21d8/results/probability-and-statistics/canfield-janson-zeilberger-mahonian-uniform-fourier/note.pdf}{\emph{A uniform local limit theorem and sharp Fourier decay for Mahonian words (2009)}}.
+25 December 2026, \href{https://github.com/alexlegeartis/MathNotSlop/blob/b82c5ea52d578ca3d11f2c58c874a455a8af21d8/results/probability-and-statistics/canfield-janson-zeilberger-mahonian-uniform-fourier/note.tex}{revision \texttt{b82c5ea}}.
+The note credits \emph{Research led by OpenAI Dot}.
+
+\bibitem{factorial}
+\texttt{mz309328410-hash},
+\href{https://github.com/mz309328410-hash/o-/blob/2aa96d436790d5849e2c01a759d3e09427e79dac/bounded-delay-plucking/growing-delays.md}{\emph{Growing delays and the smoothing width of the \(q\)-factorial}}.
+Research note, revision \texttt{2aa96d4}.
+
+\bibitem{pin}
+I. Pinelis,
+\href{https://mathoverflow.net/questions/301753/maximum-number-of-modes-of-v-uz-where-z-standard-normal-and-u-le-a}{\emph{Answer to Maximum number of modes of \(V=U+Z\) where \(Z\) standard normal and \(|U|\le a\)}}.
+MathOverflow, question 301753 (2018).
+
+\bibitem{ray}
+S. Ray and B.~G. Lindsay,
+\href{https://arxiv.org/pdf/math/0602238v1}{\emph{The topography of multivariate normal mixtures}}.
+Ann. Statist. \textbf{33} (2005), 2042--2065.
+
+\bibitem{smara}
+Y. Smara,
+\href{https://zenodo.org/records/24805344/files/note.pdf}{\emph{Unimodality of \((1+q^n)\) times a Gaussian binomial coefficient: a proof of the Jin--Nebel conjecture}}.
+Zenodo, record 24805344 (2026). \href{https://github.com/1337isnot1337/solved-conjectures/blob/22e8e8ad5f4983c021c93b12064fa26b7173b377/results/jin-nebel-unimodality/PROOF.md}{Full transcription}.
+
+\bibitem{sz}
+R.~P. Stanley and F. Zanello,
+\emph{Some asymptotic results on \(q\)-binomial coefficients}.
+\href{https://arxiv.org/pdf/1503.06367v2}{arXiv:1503.06367v2}.
+
+\bibitem{txz}
+J. Tang, G. Xin and Z. Zhang,
+\emph{Arithmetic complexity of evaluating Aardal--Lenstra denumerants via constant term method}.
+\href{https://arxiv.org/pdf/2607.11477v2}{arXiv:2607.11477v2}.
+
+\bibitem{wx}
+R. Wang and Y. Xu,
+\emph{The asymptotic properties of Eulerian numbers and refined Eulerian numbers: a spline perspective}.
+\href{https://arxiv.org/pdf/1002.0056v1}{arXiv:1002.0056v1}.
+
+\bibitem{xz}
+G. Xin and C. Zhang,
+\emph{A polynomial time algorithm for Sylvester waves when entries are bounded}.
+\href{https://arxiv.org/pdf/2406.18975v1}{arXiv:2406.18975v1}.
+
+\bibitem{super}
+\href{https://raw.githubusercontent.com/zheng-2526/q-polynomial-coefficients/bdc65c84155aa3e9beaf783167aff3bd77a6388b/super-catalan-widths/widths.pdf}{\emph{Exact multiplier widths for unimodality of \(q\)-super Catalan polynomials}}.
+In \href{https://github.com/zheng-2526/q-polynomial-coefficients/tree/bdc65c84155aa3e9beaf783167aff3bd77a6388b}{\(q\)-polynomial coefficients},
+\href{https://github.com/zheng-2526/q-polynomial-coefficients/blob/bdc65c84155aa3e9beaf783167aff3bd77a6388b/super-catalan-widths/widths.tex}{revision \texttt{bdc65c8}}.
+
+\bibitem{ties}
+\href{https://raw.githubusercontent.com/zheng-2526/q-polynomial-coefficients/6b83691f68110fe3f09281d967c1582607a27168/critical-ties/ties.pdf}{\emph{Sparse critical ties for \(q\)-super Catalan polynomials}}.
+In \href{https://github.com/zheng-2526/q-polynomial-coefficients/tree/6b83691f68110fe3f09281d967c1582607a27168/critical-ties}{\(q\)-polynomial coefficients},
+\href{https://github.com/zheng-2526/q-polynomial-coefficients/blob/6b83691f68110fe3f09281d967c1582607a27168/critical-ties/ties.tex}{revision \texttt{6b83691}}.
+
+\bibitem{shift}
+\href{https://raw.githubusercontent.com/zheng-2526/q-polynomial-coefficients/bdc65c84155aa3e9beaf783167aff3bd77a6388b/shifted-gaussians/paper.pdf}{\emph{Two central comparisons for unimodality of shifted Gaussian sums}}.
+In \href{https://github.com/zheng-2526/q-polynomial-coefficients/tree/bdc65c84155aa3e9beaf783167aff3bd77a6388b/shifted-gaussians}{\(q\)-polynomial coefficients},
+\href{https://github.com/zheng-2526/q-polynomial-coefficients/blob/bdc65c84155aa3e9beaf783167aff3bd77a6388b/shifted-gaussians/paper.tex}{revision \texttt{bdc65c8}}.
+\end{thebibliography}
+\endgroup
+\end{document}

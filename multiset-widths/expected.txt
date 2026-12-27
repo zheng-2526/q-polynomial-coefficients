@@ -1,0 +1,25 @@
+Cumulant multipliers: 1/12 -1/120 1/252 -1/240
+Cubic H coefficients: 126/125 -82/35 228/175
+eta = 1/2 limiting extrema = 187/875 3911/15750 screen margins = 12/875 53/31500
+eta = 1 limiting extrema = 1623/3500 15697/31500 screen margins = 12/875 53/31500
+Root residual: zero through weight 3 on the 4 x 2 x 2 x 2 grid
+Continuous coefficients: 2/5 26/175 -4/125
+t <= 1 h = 1131 lower positive = 90 minimum = 400721
+t <= 1 h = 1131 upper positive = 91 minimum = 76154
+t <= 1 h = 1214 lower positive = 90 minimum = 400721
+t <= 1 h = 1214 upper positive = 91 minimum = 76154
+t >= 1 h = 1131 lower positive = 76 minimum = 31255875
+t >= 1 h = 1131 upper positive = 75 minimum = 14401800
+t >= 1 h = 1214 lower positive = 76 minimum = 31255875
+t >= 1 h = 1214 upper positive = 75 minimum = 14401800
+Synthetic comparisons: 5 exact equalities, 2 support checks
+(15, 12, 2) d = 49 J = 141 eta = 1 delta = -26 certified W,S = 48 48
+(15, 12, 1, 1) d = 49 J = 142 eta = 1/2 delta = -26 certified W,S = 48 48
+(36, 14, 3) d = 109 J = 381 eta = 1 delta = 47237 certified W,S = 109 109
+(81, 15, 5, 2) d = 255 J = 1076 eta = 1/2 delta = 2499401622337105 certified W,S = 255 255
+(17, 5, 2) d = 34 J = 81 eta = 1 delta = 0 certified W,S = 34 33
+(17, 5, 1, 1) d = 34 J = 82 eta = 1/2 delta = 0 certified W,S = 34 33
+(22, 18) d = 76 J = 236 differences at J-3,J = -5174 2372
+Screen: both skip branches and both audit outcomes checked
+10^5000 with nine singletons. h bits = 16611 delta bits = 83046 sign = -1
+Residues modulo 1000000007: 996378627 937226294
