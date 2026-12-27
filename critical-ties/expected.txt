@@ -1,0 +1,10 @@
+m=31 s=0 K=3 D=961 upper_shift=959
+B2=60544 B4=178299136 N=145 c_N=-525085646
+coefficients 0..7 1 1 2 3 5 7 11 15
+h=2 d=957 c_d=0
+h=4 d=953 c_d=0
+h=6 d=949 c_d=0
+m=31..40 pairs=365 critical_ties=0
+K=1 triples=0 gap_triples=0 pairs_with_multiple_ties=0
+K=2 triples=0 gap_triples=0 pairs_with_multiple_ties=0
+K=3 triples=53778 gap_triples=52062 pairs_with_multiple_ties=324

@@ -1,0 +1,1155 @@
+% Compile twice with pdfLaTeX. All definitions and references are in this file.
+\documentclass[a4paper,11pt]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[width=162mm,height=243mm,top=26mm,headsep=7mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,67,95}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered=true,
+ pdfauthor={},pdfcreator={},pdfproducer={},
+ pdftitle={Sparse critical ties for q-super Catalan polynomials}]{hyperref}
+\makeatletter
+\def\ps@papers{%
+ \let\@evenfoot\@empty\let\@oddfoot\@empty
+ \def\@oddhead{\small\itshape Sparse critical ties for \(q\)-super Catalan polynomials\hfil\normalfont\small\thepage}%
+ \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{papers}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sm}{\smallskip\noindent}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\He}{He}
+\DeclareMathOperator{\ord}{ord}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Sparse critical ties for \(q\)-super Catalan polynomials\par}
+\end{center}
+
+\begin{abstract}
+A critical tie for the \(q\)-super Catalan polynomial \(T_{m,s}\)
+occurs when the lower middle coefficient of \((1+q^N)T_{m,s}\)
+equals its predecessor at a prescribed shift \(N=N(m,s)\).
+This is precisely when two universal width bounds for unimodality
+differ. For every \(\eps>0\), the number of pairs \((m,s)\) giving
+a critical tie is \(O_\eps(X^{1/2+\eps})\) for \(31\le m\le X\),
+\(0\le s\le m\), and \(O_\eps(m^\eps)\) in each row \(m\).
+For each fixed \(K>0\) and all sufficiently large \(m\), equality
+in the same comparison for \((1+q^d)T_{m,s}\) at any integer shift
+\(0\le d\le K m^{3/2}\sqrt{\log m}\) forces \(d=N\).
+At equality we expand \(d^2/m^3\) to arbitrary order in \(t=1/m\).
+Poles of increasing order after reduction modulo primes show that
+the formal series is transcendental over \(\C((t))(x)\), where
+\(x\) stands for \(s/m\). We use this fact to control interpolation
+determinants uniformly across rows. The bounds leave open whether
+a critical tie ever occurs.
+\end{abstract}
+
+\section{Central ties}\label{sec:ties}
+For integers \(m\ge31\) and \(0\le s\le m\), let
+\[
+ T(q)=T_{m,s}(q)=\frac{[2m]!\,[2s]!}{[m]!\,[s]!\,[m+s]!},
+ \qquad [n]!=\prod_{j=1}^n(1+q+\cdots+q^{j-1}).
+\]
+This is a reciprocal polynomial of degree \(D=m^2-ms+s^2\),
+as we recall in Section~\ref{sec:fourier}. For an integer \(d\ge0\) set
+\[
+ J_d=\left\lfloor\frac{D+d}{2}\right\rfloor,\qquad
+ c_d=[q^{J_d}](1-q)(1+q^d)T(q).
+\]
+We call \(c_d=0\) a \emph{tie}. In both parities we compare the
+coefficients of \((1+q^d)T\) at \(J_d-1\) and \(J_d\).
+For odd \(D+d\), equality at \(J_d\) and \(J_d+1\) is automatic by reciprocity.
+
+The width theorem \cite[Theorem~1]{width} singles out the shift
+\(N\) below. With \(S_k(n)=\sum_{j=1}^n j^k\), put
+\begin{align}
+ B_k&=S_k(2m)+S_k(2s)-S_k(m)-S_k(s)-S_k(m+s)+1,\notag\\
+ Z&=\sqrt{B_2/3}\left(1+\frac{2B_4}{5B_2^2}\right),\qquad
+ N=N(m,s)=\lfloor Z+1/2\rfloor .
+ \label{eq:N}
+\end{align}
+We call \(c_N=0\) a \emph{critical tie} and write
+\(\mathcal C_m=\{s\in\Z\mid 0\le s\le m,\ c_N=0\}\).
+For \((m,s)=(32,17)\), we have \(D=769\), \(N=132\) and \(J_N=450\).
+The coefficients at 450 and 451 agree, but the coefficient at 450
+exceeds its predecessor by \(8\,872\).
+
+\begin{theorem}\label{thm:critical}
+For every \(\eps>0\),
+\begin{align}
+ \#\mathcal C_m&\ll_\eps m^\eps &&(m\ge31),\label{eq:row}\\
+ \sum_{31\le m\le X}\#\mathcal C_m
+   &\ll_\eps X^{1/2+\eps} &&(X\ge31).\label{eq:all}
+\end{align}
+\end{theorem}
+
+The width of a nonzero polynomial is the difference between the
+largest and smallest exponents with nonzero coefficients. Let \(L\)
+be the largest integer such that \(PT\) is unimodal for every nonzero
+polynomial \(P\) of width at most \(L\) with nonnegative real
+coefficients. Define \(L_{\rm s}\) in the same way, requiring also
+that at most two indices attain the maximum. By \cite[Theorem~1]{width},
+\[
+ L=N-1+\mathbf1_{\{c_N\ge0\}},\qquad
+ L_{\rm s}=N-1+\mathbf1_{\{c_N>0\}}.
+\]
+Thus \(L-L_{\rm s}=\mathbf1_{\{c_N=0\}}\).
+By \eqref{eq:all}, the two cutoffs agree for every \(s\) in the row
+for all but \(O_\eps(X^{1/2+\eps})\) integers \(31\le m\le X\).
+The finite verification in \cite[\S7.2]{width} reports no critical
+ties for \(31\le m\le269\). We do not know of any example for larger \(m\).
+
+\subsection*{Allowing a range of shifts}
+For \(K>0\) let \(\mathcal W_m(K)\) consist of all pairs of integers
+\((s,d)\) with \(0\le s\le m\) and
+\begin{equation}\label{eq:range}
+ 0\le d\le K m^{3/2}\sqrt{\log m},\qquad c_d=0 .
+\end{equation}
+
+\begin{theorem}\label{thm:window}
+Fix \(K>0\). There exists \(m_0(K)\) such that for \(m\ge m_0(K)\)
+the shift \(N(m,s)\) lies in the window for every \(0\le s\le m\),
+and every tie in the window has \(d=N(m,s)\). In particular,
+\begin{equation}\label{eq:identification}
+ \mathcal W_m(K)=\{(s,N(m,s))\mid s\in\mathcal C_m\}
+ \qquad (m\ge m_0(K)).
+\end{equation}
+For every \(\eps>0\), the counts in a row and up to \(X\) satisfy
+\[
+ \#\mathcal W_m(K)\ll_{K,\eps} m^\eps,\qquad
+ \sum_{31\le m\le X}\#\mathcal W_m(K)\ll_{K,\eps} X^{1/2+\eps}.
+\]
+\end{theorem}
+
+We prove Theorem~\ref{thm:window} directly. By \eqref{eq:identification}
+the counts agree in all sufficiently large rows, so their sums up to
+\(X\) differ by \(O_K(1)\). Taking \(K=1\) gives
+Theorem~\ref{thm:critical}. To see why the window eventually contains
+\(N\), put \(x=s/m\). Then
+\begin{equation}\label{eq:F}
+ B_2=m^3F(x)+m^2(1-x+x^2)+1,\qquad
+ F(x)=(1+x)(2-3x+2x^2).
+\end{equation}
+Since \(F(x)\ge7/8\) for \(x\ge0\) and \(B_4=O(m^5)\),
+we have \(Z\asymp m^{3/2}\) uniformly in \(s\).
+
+For \(m\ge31\) and \(0\le d\le3M_0\), where \(M_0^2=B_2/12\),
+the implication \(c_d=0\Rightarrow d=N\) already follows from
+\cite[Theorem~1(iii)]{width}. Indeed a tie then gives
+\(L_{\rm s}<d\le L\). For \(d>3M_0\) the same theorem gives
+nonunimodality of the product, which leaves the central comparison
+undetermined. Our proof of \eqref{eq:identification} works throughout
+the larger asymptotic window and is independent of the width theorem.
+
+\paragraph{Why the lower bound on \(m\) matters.}
+A gap in the support gives \(c_d=0\) whenever \(d\ge D+4\).
+Several ties can occur in one window even with \(d<D\).
+Take \(m=31,\ s=0,\ K=3\), so \(D=961\). In \eqref{eq:N},
+\(B_2=60\,544\) and \(B_4=178\,299\,136\) give \(N=145\).
+Writing \(a_j=[q^j]T(q)\), we have
+\[
+ (a_0,\ldots,a_7)=(1,1,2,3,5,7,11,15),
+ \qquad T(q)\equiv\prod_{j=1}^7(1-q^j)^{-1}\pmod{q^8}.
+\]
+If \(d=D-2h\) with \(1\le h\le D/2\), then \(J_d=D-h\), so reciprocity gives
+\[
+ c_{D-2h}=2a_h-a_{h-1}-a_{h+1}.
+\]
+Taking \(h=2,4,6\) gives \(c_{957}=c_{953}=c_{949}=0\).
+All three shifts satisfy \eqref{eq:range}, since
+\[
+ \log31=5\log2-\log(32/31)>
+ \frac{280}{81}-\frac1{31}>\frac{957^2}{9\cdot31^3}.
+\]
+Here \(\log2>56/81\) follows from the first two terms of the
+series for \(2\operatorname{arctanh}(1/3)\).
+
+\subsection*{Related work and method}
+In Allen's notation \cite[pp.~8, 23]{allen}, \(S_q(s,m)=T\)
+and \(T_q(s,m)=T/(1+q^m)\). Thus the left side of her identity
+\cite[Proposition~2, (3.3)]{allen} is \((1+q^{m-s})T\).
+This gives a shift at most \(m\), whereas \(N\asymp m^{3/2}\).
+Allen's unimodality conjecture for \(S_q\)
+\cite[\S4.3, Conjecture~1]{allen} was proved by
+Qin \cite[Theorem~1.1]{qin}. To decide a tie we must compare two
+first differences, even when both are positive. Extending \(a_j\)
+by zero and writing
+\(\Delta a_j=a_j-a_{j-1}\), reciprocity gives
+\[
+ c_d=\Delta a_k-\Delta a_{k+1+r},\qquad
+ k=\lfloor(D-d)/2\rfloor,\qquad r=(D+d)\bmod 2.
+\]
+
+We adapt the Fourier product and radial comparison of
+\cite[\S3 and Appendix~A]{width}. A second sinc factor accounts
+for the parity of \(D+d\). At a tie we obtain an expansion of
+\(d^2/m^3\) to any fixed order in \(t=1/m\). The first two terms
+give \eqref{eq:identification}. For counting we use the full formal
+series \(y(x,t)\). Section~\ref{sec:pole} proves its transcendence
+over \(\C((t))(x)\) by studying the first coefficient whose
+denominator contains a given large prime.
+
+We use the determinant method of Bombieri and Pila
+\cite[\S\S2--3]{bp}. Their fixed arc theorem \cite[Theorem~1]{bp}
+does not apply directly. The graph varies with \(m\), its limit is
+polynomial, and every finite truncation is rational. For the role of
+the algebraic part in estimates for nearby rational points,
+see Habegger \cite[Example~3 and Theorem~4]{hab}. Pila
+\cite[Theorem~1.3]{pila} counts rational points uniformly on varying
+smooth graphs under a differential nonvanishing condition.
+In Section~\ref{sec:interpolation} we use formal transcendence
+and evaluation at fixed points to bound derivatives of the
+normalized relations \emph{before} choosing the truncation order.
+
+Summing \eqref{eq:row} alone gives only \(O_\eps(X^{1+\eps})\).
+For \eqref{eq:all} we vary \(m\) and \(s\) together. We cover the
+points by algebraic surfaces and show that their projections lie
+very close to plane curves. A second interpolation puts the
+projections on exact plane curves of bounded degree.
+
+After semialgebraic cell decomposition, Habegger
+\cite[\S6, Lemma~22]{hab} gives all three global covers by
+algebraic hypersurfaces of bounded degree. His lemma applies to
+rational points sufficiently close to either truncated graph
+(a single row or a dyadic shell) or to an intermediate plane curve.
+The degree bound and the required approximation exponent can be fixed
+before choosing the truncation order. We give direct determinant proofs
+for our grids.
+
+For coverings of rational points on smooth parametrizations see
+Pila and Wilkie \cite[Corollary~5.2 and Proposition~6.1]{pw}.
+For auxiliary equations near algebraic curves see Heath-Brown
+\cite[\S2]{hb} and Adiceam and Marmon \cite[\S2]{am}.
+Our intermediate curves vary with the scale and may be singular
+or reducible. For nonlinear components of the final cover we prove
+directly the estimate we need from \cite[Theorem~5]{bp}.
+On lines we use the additional condition that \(d^2\) is a square.
+
+\section{Fourier analysis}\label{sec:fourier}
+Cancelling factors as in Qin \cite[\S2, p.~4]{qin} and
+\cite[\S3.1]{width}, we obtain
+\begin{equation}\label{eq:cancel}
+ T(q)=\frac{\prod_{u\in U}(1-q^u)}{\prod_{v\in V}(1-q^v)},\qquad
+ \begin{aligned}
+ U&=(m+s,2m]\cup(m,2s],\\
+ V&=(0,s]\cup(2s,m].
+ \end{aligned}
+\end{equation}
+The intervals contain integers, with reversed intervals empty.
+Both sets have size \(\max(s,m-s)\). We have \(1\in V\)
+and \(v\le m<u\) for every \(v\in V,\ u\in U\).
+For \(k\ge1\), if \(a,b'\) are the fractional parts of \(m/k,s/k\),
+the multiplicity at a primitive \(k\)-th root is
+\(\lfloor2a\rfloor+\lfloor2b'\rfloor-\lfloor a+b'\rfloor\in\{0,1\}\).
+Thus \(T\) is a polynomial with roots on the unit circle. The factorial
+formula gives reciprocity of degree \(D\), so
+\[
+ \phi(\theta)=\ee^{-\ii D\theta/2}T(\ee^{\ii\theta})/T(1)
+\]
+is real and even. Put \(b=D+d+1-2J_d\), so \(b=1\) for \(D+d\)
+even and \(b=2\) otherwise. Define
+\[
+ C_{2r}=B_{2r}+b^{2r},\quad
+ M=\sqrt{C_2/12},\quad z=d/(2M),\quad u_*=z^2=3d^2/C_2,
+ \quad I=\sqrt{\pi/2}.
+\]
+Our scale includes the parity correction, so
+\(M^2=M_0^2+b^2/12\). Write
+\(\sinc h=\sin(h)/h\), with value 1 at zero, and put
+\[
+ H(w)=\sinc(w/(2M))\sinc(bw/(2M))\phi(w/M).
+\]
+Fourier inversion gives
+\begin{equation}\label{eq:int}
+ c_d=\frac{bT(1)}{\pi M^3}\int_0^{\pi M} w^2\cos(zw)H(w)\dd w .
+\end{equation}
+Indeed, centering the shift factor gives \(2\cos(d\theta/2)\).
+The two indices have distances \((b-1)/2\) and \((b+1)/2\) from
+the center. Subtracting the corresponding cosines gives
+\(2\sin(b\theta/2)\sin(\theta/2)\), and we put \(w=M\theta\).
+
+\begin{lemma}\label{lem:arc}
+For some \(c>0\), uniformly in \(0\le s\le m\) and all large \(m\),
+\[
+ |\phi(\theta)|\le\ee^{-cm}\qquad(\pi/m\le\theta\le\pi).
+\]
+\end{lemma}
+\begin{proof}
+We give an asymptotic version of the radial argument of
+\cite[Appendix~A]{width}. For \(\sigma>0\) write
+\(q=\ee^{-\sigma+\ii\theta}\). For each root \(\ee^{\ii\alpha}\),
+\[
+ \ee^\sigma|q-\ee^{\ii\alpha}|^2
+ =2(\cosh\sigma-\cos(\theta-\alpha))
+ \ge |\ee^{\ii\theta}-\ee^{\ii\alpha}|^2 .
+\]
+Multiplying over the roots and using \eqref{eq:cancel} gives
+\begin{equation}\label{eq:radial}
+ |\phi(\theta)|\le
+ \frac{\ee^{D\sigma/2}|T(q)|}{T(1)}
+ =\frac1{T(1)}
+ \frac{\prod_U|\sinh(u(\sigma-\ii\theta)/2)|}
+      {\prod_V|\sinh(v(\sigma-\ii\theta)/2)|}.
+\end{equation}
+Also
+\[
+ T(1)=\binom{2m}{m}\binom{2s}{s}\bigg/\binom{m+s}{s}
+ \ge\frac{3^m}{(2m+1)(2s+1)}
+\]
+by the central binomial bound \(4^n/(2n+1)\) and
+\(\binom{m+s}{s}(1/4)^s(3/4)^m\le1\).
+
+Consider any sequence with \(m\to\infty\) and
+\(\pi/m\le\theta\le\pi\). It suffices to find a subsequence with
+\(\limsup m^{-1}\log|\phi(\theta)|\le1-\log3\). Indeed, fix any \(0<c<\log3-1\).
+If the bound failed for arbitrarily large \(m\), a sequence of
+violations would preclude such a subsequence. Pass to a subsequence on which
+\(m\theta\) has a limit in \([\pi,\infty]\) and \(\theta\) has
+a limit \(\theta_0\).
+
+\sm\emph{Bounded \(m\theta\).}
+Suppose \(m\theta\to a<\infty\) and take \(\sigma=1/(2m)\).
+By \(|\sinh(z+\ii y)|^2=\sinh^2 z+\sin^2 y\) for real \(z,y\),
+the log of the numerator product in \eqref{eq:radial} is at most
+\(m\log\cosh(1/2)\le m/8\). The negative log of the denominator
+divided by \(m\) is at most the Riemann sum over \(x=v/m\),
+\(1\le v\le m\), of
+\[
+ \max\{0,-\log|\sinh(x/4-\ii m\theta x/2)|\}.
+\]
+The summands converge uniformly away from zero. Near zero,
+\(\log(4/x)\) bounds them and its integral bounds its right-endpoint
+sums. The limiting integral is at most
+\[
+ \frac1A\int_0^A-\log|\sin\pi y|\dd y,\qquad A=a/(2\pi)\ge1/2 .
+\]
+To bound this average, put \(P(A)=\int_0^A-\log|2\sin\pi y|\dd y\).
+Symmetry and the double-angle formula give \(P(1/2)=P(1)=0\).
+Thus \(P\) has period one, and the sign of the integrand gives
+\(P(A)\le0\) for \(1/2\le A\le1\). For \(A\ge1\),
+\[
+ P(A)/A\le P(1/6)\le\int_0^{1/6}-\log(6y)\dd y=1/6,
+\]
+using concavity of the sine on the last interval.
+Hence the total bound before subtracting \(m^{-1}\log T(1)\)
+is at most \(1/8+\log2+1/6<1\) in the limit.
+
+\sm\emph{Unbounded \(m\theta\).}
+Now suppose \(m\theta\to\infty\). Take \(\sigma=1/m\).
+For the analytic logarithm in the open unit disk that vanishes at
+zero, expansion of the factorials and geometric summation give
+\begin{equation}\label{eq:Lambert}
+ \log T(q)=\sum_{\ell\ge1}
+ \frac{1-q^{s\ell}-q^{m\ell}-q^{(m+s)\ell}+q^{2s\ell}+q^{2m\ell}}
+      {\ell(q^{-\ell}-1)}.
+\end{equation}
+After division by \(m\), the absolute value of each term is at
+most \(6/\ell^2\), since \(|q^{-\ell}-1|\ge\ee^{\ell/m}-1\ge\ell/m\).
+For fixed \(\ell\) the normalized term tends to zero if
+\(\ee^{\ii\ell\theta_0}\ne1\). This also holds when \(\theta_0=0\),
+since then \(m|q^{-\ell}-1|\ge2m|\sin(\ell\theta/2)|\to\infty\).
+If \(\theta_0/(2\pi)\) is zero or irrational, dominated convergence
+therefore gives \(m^{-1}\log T(q)=o(1)\).
+
+It remains to treat nonzero rational \(\theta_0/(2\pi)\).
+Let \(k\ge2\) be its reduced denominator. The terms
+with \(k\nmid\ell\) still contribute \(o(1)\), and the others sum
+before normalization to \(k^{-1}\log T(q^k)\). From \eqref{eq:cancel},
+\[
+ \log |T(q^k)|\le
+ m\log(1+\ee^{-k})+\sum_{v\ge1}-\log(1-\ee^{-kv/m})
+ \le m\log(1+\ee^{-k})+\frac{\pi^2m}{6k}.
+\]
+The last estimate integrates the decreasing summand from zero.
+Since \(D\le m^2\), the limsup of \(m^{-1}\log(\ee^{D\sigma/2}|T(q)|)\)
+is at most \(1/2\) in the first case and at most
+\[
+ \frac12+\frac{\log(1+\ee^{-k})}{k}+\frac{\pi^2}{6k^2}
+ \le\frac12+\frac{\ee^{-2}}2+\frac{\pi^2}{24}<1
+\]
+in the rational case. This completes the subsequence argument.
+\end{proof}
+
+\section{A formal expansion at equality}\label{sec:series}
+Fix \(b\), set \(t=1/m,\ x=s/m\), and use Faulhaber's formula to obtain
+\[
+ A_r(x,t)=t^{2r+1}C_{2r}\in\Q[x,t],\qquad
+ A_r(x,0)=\frac{(2^{2r+1}-1)(1+x^{2r+1})-(1+x)^{2r+1}}{2r+1}.
+\]
+In particular \(A_1=F+(1-x+x^2)t+(1+b^2)t^3\).
+
+\begin{lemma}\label{lem:expansion}
+For each \(b\in\{1,2\}\) there is a formal power series
+\[
+ y(x,t)=\sum_{j\ge0} y_j(x)t^j\in\Q[x,1/F][[t]],\qquad y_0=F/3,
+\]
+such that for fixed \(K>0\) and integer \(R\ge0\), uniformly
+over ties of parity \(b\) in \eqref{eq:range},
+\begin{equation}\label{eq:asymptotic}
+ \frac{d^2}{m^3}=\sum_{j=0}^R y_j(s/m)m^{-j}
+                    +O_{K,R}(m^{-R-1}).
+\end{equation}
+The coefficients through order one are independent of \(b\).
+\end{lemma}
+
+\begin{proof}
+In the sinc product for \(\phi(w/M)\) obtained from
+\eqref{eq:cancel}, replace \(1\in V\) by zero, pair the original
+numerator indices with the modified denominator indices in any
+order, and append the pair \((b,0)\). On \(0\le w<\pi M/m\),
+the product of \(\sinc(uw/(2M))/\sinc(vw/(2M))\) over these
+pairs is \(H(w)\). Each \(u>v\), and the sum of \(u^{2r}-v^{2r}\)
+is \(C_{2r}\). For the associated power sums in cyclotomic
+cumulants see Hwang and Zacharovas \cite[\S4.1]{hz} and
+Billey and Swanson \cite[Theorem~9]{bs}.
+Writing \(\mathcal B_j\) for the Bernoulli numbers with
+\(\mathcal B_1=-1/2\), we obtain
+\begin{equation}\label{eq:log}
+ -\log H(w)=\frac{w^2}2+\sum_{r\ge2}
+ t^{r-1}\lambda_r\,\frac{A_r(x,t)}{A_1(x,t)^r}w^{2r},\qquad
+ \lambda_r=\frac{(-1)^{r+1}12^r\mathcal B_{2r}}{2r(2r)!}.
+\end{equation}
+Indeed, the coefficient of \(h^{2r}\) in \(-\log(\sin h/h)\) is
+\(\zeta(2r)/(r\pi^{2r})\) by the sine product, and the Bernoulli
+formula for \(\zeta(2r)\) gives \(\lambda_r\) after rescaling.
+All summands in \eqref{eq:log} are nonnegative. Thus
+\(0\le H(w)\le\ee^{-w^2/2}\), including the endpoint by continuity.
+
+Let \(P_j(x,w)\) be the coefficient of \(t^j\) in the formal
+exponential of the negative of the sum starting at \(r=2\).
+Define a linear operation on even polynomials in \(w\) by
+\begin{equation}\label{eq:hermite}
+ (\mathcal T w^{2k})(u)=(-1)^{k+1}\He_{2k+2}(\sqrt u),
+ \qquad
+ \mathcal E(x,t,u)=\sum_{j\ge0}(\mathcal T P_j)(x,u)t^j=1-u+O(t).
+\end{equation}
+Here the probabilists' Hermite polynomials are defined by
+\((\dd/\dd z)^j\ee^{-z^2/2}=(-1)^j\He_j(z)\ee^{-z^2/2}\).
+Thus \(\mathcal T w^{2k}\in\Z[u]\). Differentiating
+\(\int_0^\infty\cos(zw)\ee^{-w^2/2}\dd w=I\ee^{-z^2/2}\)
+a total of \(2k+2\) times accounts for the extra \(w^2\) in
+\eqref{eq:int}. We obtain, with \(u_*=z^2\),
+\begin{equation}\label{eq:integralexpansion}
+ \frac1I\int_0^{\pi M}w^2\cos(zw)H(w)\dd w
+ =\ee^{-u_*/2}\sum_{j=0}^R(\mathcal T P_j)(x,u_*)t^j+O_R(t^{R+1}),
+\end{equation}
+with absolute error uniform in real \(z\).
+
+We justify the truncation in \eqref{eq:integralexpansion}.
+Beyond \(\pi M/m\), Lemma~\ref{lem:arc} gives \(O(M^3\ee^{-cm})\).
+Between \(m^{1/10}\) and \(\pi M/m\) the Gaussian tail gives
+\(O_R(t^{R+1})\). On the inner interval the \(r\)-th summand in
+\eqref{eq:log} is at most \(C m(Cw^2/m)^r\) for an absolute \(C\),
+since \(C_{2r}\le(m+1)(2m)^{2r}\) and \(M^2\gg m^3\).
+Here \(Cw^2/m\le C m^{-4/5}\). Cutting after \(r=R+1\)
+therefore costs \(O_R(t^{R+1}w^{2R+4})\) in the exponent.
+The map \(a\mapsto\ee^{-a}\) is 1-Lipschitz for \(a\ge0\).
+The retained sum starting at \(r=2\) is \(O(tw^4)\), so expanding
+its negative exponential through degree \(R\) introduces another
+error \(O_R(t^{R+1}w^{4R+4})\). Expanding the finitely many
+rational coefficients to the required orders is uniform,
+since \(A_1\) stays away from zero for small \(|t|\) and
+\(x\in[0,1]\). The discarded integrand is bounded by
+\(t^{R+1}\ee^{-w^2/2}\) times a fixed polynomial in \(w\).
+Extending each retained moment to infinity proves
+\eqref{eq:integralexpansion}.
+
+The error in \eqref{eq:integralexpansion} is absolute. To divide
+by the Gaussian in the full window, first use \eqref{eq:F} to get
+\(u_*\le(24K^2/7)\log m\). Take \(R=R_0\) with \(R_0+1>12K^2/7\).
+Then \(t^{R_0+1}\ee^{u_*/2}=o(1)\). Each term of positive order
+in the finite sum is bounded by \(m^{-1}\) times a fixed polynomial
+in \(\log m\). Thus at equality \eqref{eq:int} gives \(u_*=1+o(1)\)
+uniformly. We may now use any fixed \(R\ge0\) in
+\eqref{eq:integralexpansion}, since \(\ee^{u_*/2}=O(1)\).
+
+Because the leading \(u\)-derivative is \(-1\), the equation
+\(\mathcal E(x,t,U_*)=0\) has a unique formal solution \(U_*=1+O(t)\)
+in \(\Q[x,1/F][[t]]\), obtained recursively without further division.
+Both \(u_*\) and the degree-\(R\) truncation of \(U_*\) solve
+the truncated equation up to \(O_{K,R}(t^{R+1})\). The derivative
+of that polynomial in \(u\) is \(-1+O_R(t)\) near 1.
+The mean value theorem bounds the difference of the two
+arguments by \(O_{K,R}(t^{R+1})\). As \(d^2/m^3=A_1u_*/3\),
+we get \eqref{eq:asymptotic} with
+\begin{equation}\label{eq:y}
+ y=A_1U_*/3.
+\end{equation}
+In particular, \(\lambda_2=1/20\) and
+\((\mathcal T w^4)(1)=-16\) give \([t]U_*=4A_2(x,0)/(5F^2)\).
+Hence
+\begin{equation}\label{eq:yfirst}
+ y_1=\frac{1-x+x^2}3+\frac{4A_2(x,0)}{15F(x)}
+\end{equation}
+is independent of \(b\).
+\end{proof}
+
+\paragraph{Identification of the shift.}
+By \eqref{eq:F} and \(B_4=m^5A_2(x,0)+O(m^4)\), the square of
+the number rounded in \eqref{eq:N} satisfies
+\[
+ Z^2=\frac{B_2}{3}+\frac{4B_4}{15B_2}+\frac{4B_4^2}{75B_2^3}
+    =m^3y_0(x)+m^2y_1(x)+O(m)
+\]
+uniformly in \(s\). At any tie in \eqref{eq:range}, the expansion
+\eqref{eq:asymptotic} with \(R=1\) therefore gives \(d^2-Z^2=O_K(m)\).
+Since \(d\ge0\) and \(Z\asymp m^{3/2}\), it follows that
+\[
+ |d-Z|=\frac{|d^2-Z^2|}{d+Z}=O_K(m^{-1/2})<1/2
+\]
+for all sufficiently large \(m\), regardless of parity.
+Thus \(d=N\). Conversely, every critical tie then contributes to
+\(\mathcal W_m(K)\) since \(N\) lies in the window.
+This proves \eqref{eq:identification}.
+
+\section{A pole at a fixed point}\label{sec:pole}
+For the determinant argument we need independence even when the
+coefficients of a proposed relation can vary with \(t\). We work
+inside \(\C(x)((t))\), containing \(\C((t))(x)\) by expansion in
+\(t\). This embedding is injective since the first nonzero coefficient
+of a polynomial in \(x\) over \(\C((t))\) remains nonzero as a
+polynomial in \(x\) over \(\C\).
+
+\begin{theorem}\label{thm:transcendence}
+For either parity \(b\), the series \(y(x,t)\) of \eqref{eq:y}
+is transcendental over \(\C((t))(x)\).
+\end{theorem}
+
+Poles of increasing order in the \(t\)-coefficients alone would
+not suffice. For instance, \(\ee^t/(1+x-t)\) lies in \(\C((t))(x)\),
+yet its \(j\)-th coefficient has a pole of order \(j+1\) at \(-1\)
+and the denominators involve arbitrarily large primes. The key
+is to detect high pole orders \emph{after reduction} at the first
+coefficient that fails to be integral at each prime.
+
+\begin{proof}
+Let \(p=2r+1\ge7\) be prime, \(n=r-1=(p-3)/2\), and set
+\[
+ \mathcal R_p=\Z_{(p)}[x,1/F],\qquad
+ H_p(x)=A_r(x,0)=\frac{(2^p-1)(1+x^p)-(1+x)^p}{p}.
+\]
+Here \(\Z_{(p)}\) consists of rationals with denominator prime to
+\(p\). Fermat's congruence and the binomial coefficients give
+\(H_p\in\Z[x]\). Reduction of \(\mathcal R_p\) takes values in
+\(\Fp[x,1/\bar F]\).
+
+\sm\emph{The first denominator divisible by \(p\).}
+We claim
+\begin{equation}\label{eq:denominator}
+ y_j\in\mathcal R_p\ (j<n),\qquad p\,y_n\in\mathcal R_p,\qquad
+ \overline{p\,y_n}=\gamma_p\frac{\bar H_p}{\bar F^n},\qquad
+ \gamma_p=\frac{12^r}3\in\Fp^\times .
+\end{equation}
+Indeed, the recursion
+\(\sum_{j=0}^k\binom{k+1}{j}\mathcal B_j=0\) for \(k\ge1\) gives
+\(\mathcal B_j\in\Z_{(p)}\) through \(p-2\), and
+\(p\mathcal B_{p-1}\equiv-1\bmod p\). For \(a<r\), Faulhaber's
+formula for \(A_a\) uses Bernoulli numbers through \(2a\le p-3\)
+and division by \(2a+1<p\). Also \(A_1^{-1}\in\mathcal R_p[[t]]\)
+since \(A_1(x,0)=F(x)\). Thus all summands with \(2\le a<r\)
+in \eqref{eq:log} have \(t\)-coefficients in \(\mathcal R_p[w]\).
+Expanding the exponential through order \(n\) uses only factorials
+up to \(n!\). At order \(n\) the new term enters \(P_n\) just once,
+as
+\[
+ -\lambda_r H_p(x) w^{2r}/F(x)^r.
+\]
+By Wilson's congruence \((p-1)!\equiv-1\bmod p\),
+\(p\lambda_r\equiv(-1)^r12^r\bmod p\).
+Also \((\mathcal T w^{2r})(1)\equiv(-1)^{r+1}\bmod p\),
+since
+\[
+ \He_{p+1}(z)=\sum_{h=0}^{(p+1)/2}
+ (-1)^h\frac{(p+1)!}{2^h h!(p+1-2h)!}\,z^{p+1-2h}
+ \equiv z^{p+1}\pmod p.
+\]
+Indeed, for \(h\ge1\) the displayed factorials in the denominator
+are prime to \(p\). The operator \(\mathcal T\) preserves integrality,
+and the equation for \(U_*\) has leading term \(1-U_*\).
+Consequently its earlier coefficients belong to \(\mathcal R_p\),
+and \([t^n]U_*\) differs from
+\(-\lambda_r H_p(\mathcal T w^{2r})(1)/F^r\) by an element of
+\(\mathcal R_p\). Multiplication by \(F/3\) gives the contribution
+to \(y_n\) in \eqref{eq:denominator}, including its sign.
+Now \(H_p(-1)=0\) and \(H_p'(-1)=2^p-1\equiv1\bmod p\).
+As \(F'(-1)=7\), for \(p>7\) the right side of
+\eqref{eq:denominator} has pole order exactly \(n-1\) at \(-1\).
+
+\sm\emph{Choosing a relation.}
+Suppose \(y\) is algebraic. Clear denominators and choose
+a nonzero relation of least degree in \(Y\), then of least
+support among those of that degree. Write
+\[
+ P(t,x,y)=0,\qquad
+ P(t,x,Y)=\sum_{i=1}^k c_i(t)x^{a_i}Y^{b_i},
+ \qquad c_i(t)\in\C((t)).
+\]
+The exponent pairs \((a_i,b_i)\) are distinct.
+The monomials \(x^{a_i}y^{b_i}\) have rank \(k-1\) over
+\(\C((t))\), since dependence on a proper subset would improve
+the choice. The degree in \(Y\) is positive, so
+\(P_Y(t,x,y)\ne0\) by minimality in characteristic zero.
+
+The vectors \((\xi^{a_i}y(\xi,t)^{b_i})_{i=1}^k\) for rational
+\(\xi\in(0,1)\) span a space of dimension \(k-1\). Indeed, every
+annihilator gives, coefficient by coefficient in \(t\), rational
+functions of \(x\) with complex coefficients vanishing at all those
+rational points. Each vanishes identically, so the kernel agrees with
+that of the formal relation. Choose \(k-1\) independent rows.
+Replace the \(c_i(t)\) by the signed maximal minors of these
+rows. The resulting vector is nonzero and spans the same kernel,
+so this only scales the relation and its derivative. The new
+coefficients are in \(\Q[[t]]\). Outside finitely many primes
+the chosen abscissae and the reciprocals of their \(F\)-values
+are \(p\)-integral. It follows from \eqref{eq:denominator}
+that the coefficients of each minor in degrees less than \(n\)
+are \(p\)-integral.
+
+\sm\emph{Bounding the pole.}
+For this fixed relation put \(e=\ord_t P_Y(t,x,y)\ge0\) and
+\(D_0(x)=[t^e]P_Y(t,x,y)\in\Q[x,1/F]\setminus\{0\}\).
+Take \(p\) large enough that \(n>e\) and \(D_0\in\mathcal R_p\).
+Truncate \(y\) and all the \(c_i\) at degrees less than \(n\),
+giving \(y_<\) and \(P_<\). At order \(n+e<2n\) the omitted
+terms enter only linearly. The multiplier of \(y_{n+j}\),
+for \(0\le j\le e\), is \([t^{e-j}]P_Y(t,x,y)\), unchanged
+by truncation. This vanishes for \(j>0\). Hence
+\begin{equation}\label{eq:linear}
+ \begin{split}
+ 0={}&[t^{n+e}]P_<(t,x,y_<)+D_0(x)y_n(x)\\
+ &+\sum_{i=1}^k\sum_{j=0}^e [t^{n+j}]c_i(t)
+       \,\cdot\,x^{a_i}[t^{e-j}]y^{b_i}.
+ \end{split}
+\end{equation}
+Denote the double sum by \(S\). The first term in
+\eqref{eq:linear} belongs to \(\mathcal R_p\), so
+\eqref{eq:denominator} gives
+\[
+ pS\in\mathcal R_p,\qquad
+ \overline{pS}=-\bar D_0\gamma_p\bar H_p/\bar F^n .
+\]
+Only the sum after multiplication by \(p\) needs to be integral.
+In fact the functions \(x^{a_i}[t^{e-j}]y^{b_i}\) form a fixed
+finite list with common denominator \(F^L\) for some \(L\).
+Thus \(F^L pS\in\Q[x]\cap\mathcal R_p=\Z_{(p)}[x]\).
+For the last equality, multiplying a polynomial by \(F\) preserves
+the minimum \(p\)-adic valuation of its coefficients, as is seen
+by scaling that minimum to zero and reducing modulo \(p\).
+
+It follows that \(\overline{pS}\) has pole order at most \(L\)
+at \(-1\) for \(p>7\). But the order of the fixed nonzero
+\(D_0\) there is unchanged on reduction outside finitely many
+primes, by factoring its numerator and denominator at \(-1\).
+The displayed formula therefore gives a pole of order
+\(n-1-\ord_{x=-1}D_0\) for all sufficiently large \(p\).
+This tends to infinity, a contradiction.
+\end{proof}
+
+\section{Interpolation on moving graphs}\label{sec:interpolation}
+A polynomial relation fitted at one value of \(t\) can have
+coefficients that vary with \(t\). The next lemma gives a uniform
+derivative bound for all such choices after rescaling. Let \(B\)
+be a compact interval or rectangle with nonempty interior, and
+fix a larger compact box containing \(B\) in its interior. The
+\(C^l\) norm includes derivatives of total order through \(l\).
+A rational function is regular on a box if it admits a polynomial
+denominator without zeros there.
+
+\begin{lemma}\label{lem:normal}
+Let \(\Phi(\xi,t)\) be a column of \(k\) formal power series in
+\(t\) whose coefficients are real rational functions of \(\xi\)
+regular on the larger box. Suppose the entries are linearly
+independent over \(\C((t))\).
+There exist integers \(\nu\ge0\) and \(L\ge1\) with the following
+property. For any fixed \(R\ge\nu\), choose a polynomial vector
+\(\Phi_R\) in \(t\) with such coefficients agreeing with \(\Phi\)
+through order \(R\). Then, for small positive \(t\) and any real
+unit row \(a\), some \(\rho\gg t^\nu\) makes \(h=a\Phi_R/\rho\)
+satisfy
+\begin{equation}\label{eq:derivs}
+ \|h\|_{C^{L+1}}\ll1,\qquad
+ \max_{|\alpha|\le L}|\partial^\alpha h(\xi)|\gg1
+\end{equation}
+on the enlarged box. The bounds may depend on the chosen polynomial
+vector and the original family, and are uniform in \(t,a,\xi\).
+\end{lemma}
+
+\begin{proof}
+The columns \(\Phi(\xi,t)\) at rational interior points of \(B\)
+span \(\C((t))^k\). Indeed, any relation there vanishes identically
+coefficient by coefficient, by density. Among nonsingular matrices
+of \(k\) such columns choose \(B_0\) minimizing
+\(\nu=\ord_t\det B_0\ge0\). Each numerator in Cramer's rule for
+\(B_0^{-1}\Phi(\xi,t)\) has order at least \(\nu\), since its
+coefficients below that order vanish at every rational interior
+point by minimality.
+The vector \(\psi(\xi)\) of constant terms has linearly independent
+entries, since its values at the chosen points are the coordinate
+vectors.
+
+Form \(B_R\) from \(\Phi_R\) at the same points. All determinants
+through order \(\nu\) are unchanged. Dividing numerator and denominator
+by \(t^\nu\) gives
+\[
+ B_R^{-1}\Phi_R=\psi+O(t)
+\]
+in every fixed \(C^l\) norm on the enlarged box, since the new
+denominator has nonzero constant term independent of \(\xi\).
+The adjugate gives \(\|B_R^{-1}\|\ll t^{-\nu}\). Hence
+\(\rho=\|aB_R\|\gg t^\nu\), and \(h=(aB_R/\rho)\psi+O(t)\).
+
+Choose \(L\ge1\) bounding the degrees of the numerators of the
+entries of \(\psi\) after clearing a common denominator. For any unit
+row \(a'\), the numerator of \(a'\psi\) is nonzero. At each point
+some derivative of \(a'\psi\) through order \(L\) must be nonzero
+by Taylor's formula for that numerator. Compactness of the enlarged
+box and the unit sphere gives a uniform lower bound for the maximum
+absolute derivative. This proves \eqref{eq:derivs} by the
+\(C^{L+1}\) estimate, with \(L,\nu\) fixed before \(R\).
+\end{proof}
+
+\paragraph{Separated small values.}
+On a bounded interval with \eqref{eq:derivs} one may partition into
+\(O(1)\) pieces on each of which a fixed derivative of order
+\(j\le L\) has magnitude bounded below. Indeed, take pieces short
+compared with the ratio of the lower bound to the upper bound on the
+next derivatives. For large \(H\), at most \(L\) points spaced at
+least \(1/H\) apart on such a piece can satisfy
+\(|h|\ll H^{-L-1}\). Order zero is immediate. For \(j\ge1\),
+any \(j+1\) such points \(\xi_i\) would give a divided difference
+\[
+ \left|\sum_{i=0}^j\frac{h(\xi_i)}{\prod_{r\ne i}(\xi_i-\xi_r)}\right|
+ \ll H^{j-L-1},
+\]
+whereas Rolle's theorem applied repeatedly to the interpolation
+error gives the magnitude of \(h^{(j)}(\xi)/j!\) somewhere between
+the points.
+
+\paragraph{A determinant estimate.}
+Let \(k\ge2\) functions have uniformly bounded derivatives of
+orders \(0,\ldots,k-1\) on an interval. The determinant of their
+values at \(k\) arguments within a subinterval of length \(\eta\le1\)
+is \(O(\eta^{\binom k2})\). Expand each row about the first argument
+through Taylor order \(k-2\). In a nonvanishing multilinear term
+the Taylor vectors must have distinct orders, while each remainder
+costs \(\eta^{k-1}\). The smallest total exponent is
+\(0+1+\cdots+(k-1)\). Entrywise errors \(O(\delta)\) add \(O(\delta)\)
+for \(0<\delta\le1\) by multilinearity and boundedness.
+
+\subsection{A single row}
+Fix \(K,\eps>0\) and a parity \(b\). For ties in \eqref{eq:range}
+put \(x=s/m,\ w=d^2/m^3\). Choose an integer \(a\) so large that,
+with \(k=(a+1)^2\) and \(W=2ak\), we have
+\(\eps\binom{k}{2}>W\). Use the \(k\) monomials
+\(x^i w^j\) for \(0\le i,j\le a\). After substituting \(y(x,t)\)
+for \(w\), these are independent over \(\C((t))\) by
+Theorem~\ref{thm:transcendence}. Apply Lemma~\ref{lem:normal}
+on \([0,1]\) with a slight enlargement avoiding the zeros of \(F\).
+Fix \(R>\max(W,\nu+L)\) and use the degree-\(R\) truncation of \(y\)
+in the monomials. This gives an admissible \(\Phi_R\).
+By \eqref{eq:asymptotic}, \(w\) is bounded at ties and the entries
+of \(\Phi_R\) there differ from the actual monomials by
+\(O_{K,R,a}(m^{-R-1})\).
+
+In an interval of length \(m^{-\eps}\), every determinant of
+\(k\) rows of actual monomial values is
+\(O(m^{-\eps\binom{k}2}+m^{-R-1})=o(m^{-W})\).
+Multiplying column \(x^i w^j\) by \(m^{i+3j}\) gives integers,
+with total exponent \(\sum_{i,j}(i+3j)=W\). Hence each determinant
+is zero for sufficiently large \(m\).
+
+All points in the interval therefore satisfy one polynomial relation
+in the chosen monomials with a real unit coefficient row. With fewer than
+\(k\) points this follows directly by dimension.
+
+By Lemma~\ref{lem:normal}, substituting the truncation into this
+relation and normalizing gives \(h\) satisfying \eqref{eq:derivs}
+with \(|h|\ll m^{-R-1+\nu}\ll m^{-L-1}\) at all these points.
+By \eqref{eq:identification} the abscissae are \(1/m\)-separated
+for large \(m\). The argument for separated small values bounds their
+number by a constant independent of the interval and of \(m\).
+Summing over \(O(m^\eps)\) intervals and both parities proves the
+row bound of Theorem~\ref{thm:window}, after absorbing finitely
+many small rows into the constant.
+
+\section{From a shell to plane curves}\label{sec:shell}
+Keep \(K,\eps>0\) fixed, take \(0<\delta<\min(1/8,\eps/6)\),
+and fix the parity \(b\). All lower bounds on \(H\) in this section
+and the next may depend on \(K\) and \(\delta\). For \(H\) a power
+of two consider \(H\le m<2H\) and write
+\[
+ \tau=H^{-1},\qquad u=m/H,\qquad v=s/H,\qquad w=d^2/H^3.
+\]
+The projections lie in
+\(\mathcal K=\{1\le u\le2,\ 0\le v\le u\}\). Let
+\[
+ Y(u,v,\tau)=u^3y(v/u,\tau/u)
+     =\sum_{j\ge0}u^{3-j}y_j(v/u)\tau^j,
+ \qquad
+ Y_0(u,v)=\frac{(u+v)(2u^2-3uv+2v^2)}3.
+\]
+Write \(Y_R\) for the truncation through order \(R\).
+Lemma~\ref{lem:expansion} gives
+\begin{equation}\label{eq:shell}
+ w=Y_R(u,v,\tau)+O_{K,R}(H^{-R-1})
+\end{equation}
+at every tie in \eqref{eq:range}.
+The coefficients are regular on a fixed enlargement of
+\([1,2]\times[0,2]\). Moreover \(Y\) is transcendental over
+\(\C((\tau))(u,v)\). In a nonzero polynomial relation after clearing
+denominators, specialize \(u\) to a rational \(u_0\in(1,2)\) where
+the polynomial remains nonzero. Only finitely many values are
+excluded, by taking a single nonzero coefficient in \(\tau\).
+Putting \(v=u_0x,\ \tau=u_0t\)
+then replaces \(Y\) by \(u_0^3y(x,t)\), yielding a nonzero
+relation contrary to Theorem~\ref{thm:transcendence}.
+
+\subsection{First interpolation}
+Take the \(k=(a+1)^3\) monomials \(u^i v^j w^\ell\),
+\(0\le i,j,\ell\le a\). The total denominator exponent is
+\(W=\sum(i+j+3\ell)=5ak/2\), so the determinant of any \(k\)
+rows is zero or has size at least \(H^{-W}\).
+For an upper bound substitute \(Y_R\) for \(w\). On a square of
+side \(H^{-\delta}\) expand this vector at one point through total
+degree \(q-1\), with \(q=\lfloor\sqrt{k}/2\rfloor\). For large \(a\),
+the Taylor vectors span a space of dimension at most
+\(q(q+1)/2\le k/2\). In the multilinear expansion each nonzero
+term must thus use at least \(k/2\) remainders, each of size
+\(O(H^{-\delta q})\) by uniform boundedness of the derivatives.
+Including \eqref{eq:shell}, the determinant is
+\[
+ O_{a,R,K}\big(H^{-\delta q k/2}+H^{-R-1}\big).
+\]
+Choose \(a\) so large that \(\delta q k/2>W\), possible since
+\(q\asymp a^{3/2}\). For \(R>W\) each square therefore has all its
+points on a single polynomial surface of degree at most \(3a\),
+with a unit coefficient row in our monomial space. This includes
+the case of fewer than \(k\) points. We use \(O(H^{2\delta})\)
+squares.
+
+\subsection{Restriction to thin neighborhoods}
+Choose an integer \(e\) and then an integer \(B\) with
+\[
+ k_1=(e+1)^2,\qquad W_1=e k_1,\qquad
+ \delta\binom{k_1}{2}>W_1,\qquad B>W_1+2 .
+\]
+These choices depend only on \(\delta\), independently of the
+degree of the intermediate plane curves. Apply
+Lemma~\ref{lem:normal} to \((u^iv^jY^\ell)_{0\le i,j,\ell\le a}\),
+whose entries are independent by transcendence. Having obtained
+\(\nu,L\), we now fix an integer
+\[
+ R>\max(W,\nu+BL+2).
+\]
+For a surface in the first interpolation, substitute \(Y_R\) for
+\(w\) and divide by \(\rho\) from Lemma~\ref{lem:normal}. The
+resulting rational function \(h\) satisfies \eqref{eq:derivs}
+on the enlarged box and
+\[
+ |h(u,v)|\ll H^{-R-1+\nu}
+\]
+at our projected points. The numerator and denominator degrees
+are bounded solely in terms of \(a,R\) and the fixed expansion
+coefficients. Their coefficients may vary with \(H\) and the surface.
+
+At a projected point \(P\), the value of \(h\) tends uniformly to
+zero. Thus \eqref{eq:derivs} gives a derivative of positive order
+\(r\le L\) bounded away from zero. We can choose a directional
+derivative \(D_\xi^r h\) with \(\xi=(1,j)\), \(0\le j\le r\) integral.
+Indeed the \(r+1\) operators \((\partial_u+j\partial_v)^r\)
+give an invertible Vandermonde matrix times a diagonal matrix
+of nonzero binomial coefficients. The segment from \(P\) to
+\(P+rH^{-B}\xi\) stays in the enlarged box for large \(H\).
+The \(C^{L+1}\) bound in \eqref{eq:derivs} keeps this derivative
+of constant sign and bounded away from zero on the segment.
+
+Put \(\omega=H^{-BL-1}\). We have \(|h(P)|<\omega\).
+If the whole segment lay in \(|h|\le\omega\), the forward difference
+of order \(r\) with step \(H^{-B}\xi\) would have size at most
+\(2^r\omega\). Iterating the fundamental theorem of calculus
+expresses that difference as the integral of
+\(D_\xi^r h(P+(t_1+\cdots+t_r)\xi)\) over \([0,H^{-B}]^r\).
+Its magnitude is at least \(cH^{-Br}\), a contradiction.
+By continuity \(P\) lies within \(O_L(H^{-B})\) of one of the
+real level sets \(h=\pm\omega\).
+After clearing denominators these are plane curves of bounded degree.
+Neither equation is identically satisfied when the surface has a
+point under consideration, since \(|h(P)|<\omega\).
+
+\subsection{Second interpolation}
+We claim that grid points \((m/H,s/H)\) within \(O(H^{-B})\)
+of the zero set of a nonzero polynomial of degree at most \(D_1\)
+in a fixed box are contained in
+\begin{equation}\label{eq:cover}
+ O_{D_1,e,\delta}(H^\delta\log H)
+ \quad\text{plane curves of degree at most }2e .
+\end{equation}
+The implied constant may depend on the box and on the constant
+in the distance bound. Enlarge the box slightly so it contains
+all the approximating points.
+
+Factor over \(\C\). An irreducible factor not proportional to a
+real polynomial has its real zeros on its intersection with
+its distinct conjugate. B\'ezout gives \(O_{D_1}(1)\) such zeros.
+Since \(B>1\), grid points near them lie on \(O_{D_1}(1)\)
+vertical grid lines. The same holds for vertical components.
+
+For a real absolutely irreducible nonvertical factor \(P\), we
+have \(P_v\not\equiv0\). A horizontal boundary component is
+already a constant graph. Otherwise remove the abscissae where
+\(P=P_v=0\) or the curve intersects the top or bottom of the box.
+Between these abscissae the distinct real roots in the box are
+simple and cannot cross the horizontal boundaries. By ordering
+the roots and applying the implicit function theorem we obtain
+at most \(D_1\) bounded smooth graphs \(v=f(u)\) on each interval.
+By implicit differentiation \(f^{(j)}\) has denominator a power
+of \(P_v\) and numerator degree bounded in terms of \(D_1,j\).
+For orders \(j=2,\ldots,k_1\) cut again at abscissae where a
+numerator vanishes, unless it vanishes identically on the factor.
+B\'ezout bounds the number of cuts in terms of \(D_1,k_1\).
+On each resulting interval \(f^{(j)}\) for \(1\le j\le k_1-1\)
+is monotone, possibly constant.
+
+If \(u\) has distance \(r>0\) from the nearer interval endpoint, then
+\[
+ |f^{(j)}(u)|\ll_j r^{-j}\qquad(1\le j\le k_1-1).
+\]
+For a nonzero derivative value choose the side where it keeps
+its sign and its magnitude cannot decrease. Take \(j\) steps of size
+\(r/(2j)\). Iterated integration bounds the absolute difference
+below by \(|f^{(j)}(u)|(r/(2j))^j\), while it is at most
+\(2^j\sup|f|\).
+
+Near the removed fibers, vertical lines, or portions within \(1/H\)
+horizontally of the endpoints, our grid points are covered by
+\(O_{D_1,k_1}(1)\) vertical grid lines. On each remaining
+half-interval split into \(O(\log H)\) pieces where the endpoint
+distance is between \(r\) and \(2r\), on dyadic scales \(r\gg1/H\).
+Write \(u=u_*+r z\) on each piece with \(z\) in a bounded interval.
+The \(k_1\) monomials \(u^i v^j\), \(0\le i,j\le e\), along the
+graph then have uniformly bounded derivatives in \(z\) through order
+\(k_1-1\).
+
+Subdivide into \(O(H^\delta)\) intervals of \(z\)-length at most
+\(H^{-\delta}\). Assign each nearby grid point to any one
+approximating graph point. The determinant at any \(k_1\) assigned
+grid points of a subinterval is
+\[
+ O\big(H^{-\delta\binom{k_1}{2}}+H^{-B}\big)=o(H^{-W_1})
+\]
+by the determinant estimate. We use \(z\) only to bound the
+determinant along the graph. Returning to the grid changes each
+monomial by \(O(H^{-B})\) in the original coordinates \(u,v\).
+Multiplying the grid columns by \(H^{i+j}\), with total exponent
+\(W_1\), gives integer entries. Thus the determinant vanishes,
+giving an exact relation of degree at most \(2e\) per subinterval.
+This proves \eqref{eq:cover}. There are at most two level sets
+per square of the first interpolation. In total the projected
+points lie on \(O_{K,\delta}(H^{3\delta}\log H)\) plane curves
+of degree at most \(2e\).
+
+\section{Counting on the auxiliary curves}\label{sec:curves}
+We show that each curve of the last cover contains
+\(O_{K,\delta}(H^{1/2+\delta})\) projected ties of the chosen parity.
+Factor as in Section~\ref{sec:shell}. It suffices to consider real
+absolutely irreducible components.
+
+\subsection{Nonlinear components}
+For a component of degree \(j\ge2\), dilation by \(H\) places the
+points in the integer square \([0,2H]^2\). By \cite[Theorem~5]{bp}
+there are \(O_{j,\delta}(H^{1/j+\delta})\) of them. Here is a
+direct proof of the weaker bound we need.
+Shear by \(x=u+h v,\ y=v\), where
+\(0\le h\le j\) is an integer such that the degree-\(j\) homogeneous
+part of the equation is nonzero at \((-h,1)\). Such an integer
+exists by the root bound for a univariate polynomial. The transformed
+polynomial remains absolutely irreducible and has degree \(j\) in
+\(y\). The points are still on a grid of denominator \(H\) in a
+bounded box.
+
+Use the graph decomposition and dyadic rescaling of
+Section~\ref{sec:shell}. Removed fibers and portions near endpoints
+require only boundedly many vertical lines, each meeting the
+curve in at most \(j\) points. On the other pieces interpolate
+\(x^i,x^i y\), \(0\le i\le \ell\), for \(\ell\) so large that
+\[
+ (1/2+\delta/2)\binom{2(\ell+1)}{2}>(\ell+1)^2 .
+\]
+Use the decomposition with derivatives through order \(2(\ell+1)-1\)
+after rescaling. The denominator exponent of these columns is
+\((\ell+1)^2\), so subintervals of length \(H^{-1/2-\delta/2}\) give
+relations \(A(x)+B(x)y=0\) with \(\deg A,\deg B\le \ell\).
+None can contain the component since their degree in \(y\) is at
+most one. B\'ezout gives at most \(j(\ell+1)\) intersections per
+subinterval. There are \(O_{e,\delta}(H^{1/2+\delta/2}\log H)\)
+subintervals, which suffices.
+
+\subsection{Lines}
+Use \(z=u\) or \(z=v\), choosing the coordinate for which the
+other is \(\alpha z+\beta\) with \(|\alpha|\le1\).
+The parameters of lines meeting \(\mathcal K\) form a compact
+set for each choice, by projection of the compact incidence set
+with \(|\beta|\le4\). Since \(\mathcal K\) is convex, the admissible
+\(z\)'s form an interval of length at most 2. Distinct projected
+grid points have spacing at least \(1/H\) in \(z\).
+
+Let \(f_{\alpha,\beta}\) be the restriction of \(Y_0\) to the line.
+This is never a square in \(\R(z)\). If \(\alpha\ne-1\) it is cubic
+with leading coefficient
+\[
+ (1+\alpha)(2-3\alpha+2\alpha^2)/3\ne0.
+\]
+If \(\alpha=-1\), then \(u+v=\beta\ge1\) and
+\[
+ f_{\alpha,\beta}(z)=\frac{\beta}{3}(7z^2-7\beta z+2\beta^2).
+\]
+The quadratic in parentheses has discriminant \(-7\beta^2<0\).
+Neither restriction is a polynomial square, and a rational function
+whose square is a polynomial must itself be a polynomial.
+
+Choose \(\ell\) sufficiently large that
+\[
+ k_2=2(\ell+1),\qquad W_2=\ell(\ell+1)+3(\ell+1)/2,\qquad
+ (1/2+\delta)\binom{k_2}2>W_2.
+\]
+This is possible since the ratio of \(W_2\) to \(\binom{k_2}2\)
+tends to \(1/2\). Take \(R_2>\max(W_2,2\ell+3)\).
+On \(\mathcal K\) the leading polynomial \(Y_0\) has positive
+minimum. Thus \eqref{eq:shell} gives
+\[
+ p_*=d/H^{3/2}=\sqrt{Y_{R_2}}+O(H^{-R_2-1})
+\]
+at each tie. Along these lines the derivatives through order \(k_2-1\)
+of the square root are bounded uniformly by compactness,
+\(|\alpha|\le1\) and positivity on a fixed neighborhood for large \(H\).
+
+Use the columns \(z^i,z^i p_*\), \(0\le i\le \ell\).
+In any subinterval of length \(H^{-1/2-\delta}\) the determinant
+at \(k_2\) ties is
+\(O(H^{-(1/2+\delta)\binom{k_2}2}+H^{-R_2-1})=o(H^{-W_2})\).
+Scaling columns by \(H^i,H^{i+3/2}\), respectively, gives integer
+entries even when \(H\) is not a square. All projected ties in
+the interval therefore satisfy
+\[
+ A(z)+B(z)p_*=0,\qquad \deg A,\deg B\le \ell
+\]
+with a real unit coefficient vector. The polynomial
+\[
+ A(z)^2-B(z)^2f_{\alpha,\beta}(z)
+\]
+is nonzero by the nonsquare property and has degree at most
+\(L_2=2\ell+3\). At any \(z\) at least one derivative of order
+\(0,\ldots,L_2\) is nonzero. By compactness of the coefficient
+and line parameters and of \([0,2]\), the maximum magnitude of
+these derivatives has a uniform positive lower bound.
+
+On the line segment in \(\mathcal K\) replace \(f_{\alpha,\beta}\)
+by the restriction of \(Y_{R_2}\). This changes the derivatives
+through order \(L_2+1\) by \(O(H^{-1})\), so \eqref{eq:derivs}
+holds with \(L=L_2\). At a tie the exact relation gives
+\[
+ A^2-B^2Y_{R_2}=B^2(p_*^2-Y_{R_2})=O_{K,\delta}(H^{-R_2-1})
+\]
+by \eqref{eq:shell}. Since \(R_2>L_2\), the argument for separated
+small values in Section~\ref{sec:interpolation} gives
+\(O_{K,\delta}(1)\) points per interval. Thus the line contains
+\(O_{K,\delta}(H^{1/2+\delta})\) projected ties, uniformly.
+
+\paragraph{Completion of the proof.}
+By \eqref{eq:identification} at most one shift occurs at each
+projected point for large \(H\). Summing over the curves and both
+parities gives
+\[
+ \sum_{H\le m<2H}\#\mathcal W_m(K)
+ \ll_{K,\delta} H^{3\delta}\log H\cdot H^{1/2+\delta}.
+\]
+The shells with \(H\le X\) contribute
+\(O_{K,\delta}(X^{1/2+4\delta}\log X)\) in all, including the
+finitely many small rows. Since \(4\delta<\eps\), the logarithm
+is absorbed in the remaining power of \(X\). This proves
+Theorem~\ref{thm:window} and hence Theorem~\ref{thm:critical}.\hfill\(\square\)
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{am}
+F.~Adiceam and O.~Marmon,
+\href{https://arxiv.org/pdf/2204.11607v2}{\emph{Rational points
+close to non-singular algebraic curves}}.
+arXiv:2204.11607v2~(2023).
+
+\bibitem{allen}
+E.~Allen,
+\href{https://ndownloader.figshare.com/files/12248243}{\emph{Combinatorial
+interpretations of generalizations of Catalan numbers and
+ballot numbers}}. Ph.D. thesis, Carnegie Mellon University (2014).
+\href{https://doi.org/10.1184/R1/6715193.v1}{doi:10.1184/R1/6715193.v1}.
+
+\bibitem{bs}
+S.~C.~Billey and J.~P.~Swanson,
+\href{https://arxiv.org/pdf/2305.07620v3}{\emph{Cyclotomic
+generating functions}}. arXiv:2305.07620v3 (2024).
+
+\bibitem{bp}
+E.~Bombieri and J.~Pila,
+\href{https://people.maths.ox.ac.uk/pila/Ovals.pdf}{\emph{The number of
+integral points on arcs and ovals}}.
+\mbox{Duke Math. J. \textbf{59} (1989), 337--357.}
+
+\bibitem{hab}
+P.~Habegger,
+\href{https://arxiv.org/pdf/1608.04547v1}{\emph{Diophantine
+approximations on definable sets}}. arXiv:1608.04547v1 (2016).
+
+\bibitem{hb}
+D.~R.~Heath-Brown,
+\href{https://arxiv.org/pdf/0806.4330v1}{\emph{Sums and differences
+of three \(k\)-th powers}}. arXiv:0806.4330v1 (2008).
+
+\bibitem{hz}
+H.-K.~Hwang and V.~Zacharovas,
+\href{https://arxiv.org/pdf/1301.2021v1}{\emph{Limit laws of the
+coefficients of polynomials with only unit roots}}.
+arXiv:1301.2021v1 (2013).
+
+\bibitem{pila}
+J.~Pila,
+\href{https://www.numdam.org/item/AIF_2005__55_5_1501_0.pdf}{\emph{Rational
+points on a subanalytic surface}}.
+\mbox{Ann. Inst. Fourier (Grenoble) \textbf{55} (2005), 1501--1516.}
+
+\bibitem{pw}
+J.~Pila and A.~J.~Wilkie,
+\href{https://www.math.ens.psl.eu/~zchatzid/papiers/o-min-21/Pila-WIlkie.pdf}{\emph{The
+rational points of a definable set}}.
+\mbox{Duke Math. J. \textbf{133} (2006), 591--616.}
+
+\bibitem{qin}
+C.~Qin,
+\href{https://arxiv.org/pdf/2611.38062v1}{\emph{Unimodality of the
+\(q\)-super Catalan polynomials}}. arXiv:2611.38062v1 (2026).
+
+\bibitem{width}
+\href{https://github.com/zheng-2526/q-polynomial-coefficients/tree/bdc65c84155aa3e9beaf783167aff3bd77a6388b/super-catalan-widths}{\emph{Exact multiplier widths for unimodality of
+\(q\)-super Catalan polynomials}}.
+Research note, revision \texttt{bdc65c8}.
+\end{thebibliography}
+\end{document}

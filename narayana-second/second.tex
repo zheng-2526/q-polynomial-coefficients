@@ -1,0 +1,1683 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9in,headheight=14pt,
+            headsep=15pt,footskip=27pt,centering]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163B56}
+\definecolor{linkink}{HTML}{154E77}
+\usepackage[unicode,colorlinks,linkcolor=linkink,citecolor=linkink,
+            urlcolor=linkink,bookmarksnumbered=true]{hyperref}
+\hypersetup{
+ pdftitle={Second sharp constants for the Tur\'an gap of individual q-super Narayana polynomials},
+ pdfauthor={},pdfsubject={Variance normalization, tail minima and weighted power means},
+ pdfcreator={},pdfproducer={}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Second sharp constants for \(q\)-super Narayana coefficients}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.2em}
+\setcounter{secnumdepth}{1}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Lcal}{\mathcal L}
+\newcommand{\gap}{\Gamma_j}
+\newcommand{\cond}[1]{\E_y\big[#1\big]}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Var}{Var}
+\widowpenalty=8000
+\clubpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Second sharp constants for the Tur\'an gap of\\[4pt]
+individual \(q\)-super Narayana polynomials\par}
+\end{center}
+\begin{abstract}
+We scale the relative Tur\'an gap of three consecutive coefficients
+of one \(q\)-super Narayana polynomial by the variance of the exponent,
+at zero tilt or after tilting the mean to the middle index.
+Outside the families \((m,a)=(0,2),(2,2)\), both products have sharp
+interior constant \(1/24\). Deleting the two extremal positions
+for \((m,a)=(2,1)\) gives distinct limiting infima \(8/75\) and
+\(c=0.082903456\ldots\), respectively. We characterize all sequences
+approaching them. Beyond a fixed distance from the ends, the tilted
+product falls below \(c\) exactly when \(m=4,\ a=2,\ 6\mid b\) and
+the nearer end is \(b-1\) steps away. The first such reflected pair
+minimizes the tilted product on every sufficiently deep tail.
+One cutoff suffices to locate the minimizers of all weighted power
+means of the two products, for every real order. The least order
+at which positive weights can select each nondominated vector on
+these tails is \(135.7016823\ldots\).
+\end{abstract}
+
+\section{Two normalizations of a coefficient gap}\label{sec:intro}
+
+Set \([i]=1+q+\cdots+q^{i-1}\) for \(i\ge1\),
+\([n]!=\prod_{i=1}^n[i]\) and \([0]!=1\).
+For nonnegative integers \(m,a,b\) with \(a\le b\), define
+\begin{equation}\label{eq:def}
+ F(q)=F_{m,a,b}(q)=
+ \frac{[2m]![m+a+b]![a+b]!}{[m]![a]![b]![m+a]![m+b]!}
+ =\sum_{j=0}^D f_jq^j,\qquad D=m^2+2ab .
+\end{equation}
+This is the \(q\)-Narayana number of type \(m\) in
+Rodelet--Causse and Tevlin \cite[Definition~5, (87)]{RT}
+with \(n=m+a+b,\ k=a\). Their Conjecture~2 compares neighboring
+entries as \(k\) varies. We fix the entry and compare its own
+coefficients. A \emph{test} is a tuple \((m,a,b,j)\) with integer
+\(1\le j<D\). Write
+\[
+ r=\min(j,D-j),\qquad \gap=1-\frac{f_{j-1}f_{j+1}}{f_j^2}.
+\]
+Under the law \(\Prob_t(J=i)=f_i e^{-ti}/F(e^{-t})\), the exponential
+factors cancel in the ratio defining \(\gap\). The gap is invariant
+under tilting, while the variance can change considerably.
+Set \(\Lcal(t)=\log F(e^{-t})\) and choose \(t\in\R\) so that
+\(\E_tJ=-\Lcal'(t)=j\). We study the pair
+\begin{equation}\label{eq:pair}
+ \begin{aligned}
+ X&=V_0\gap,\qquad &V_0&=\Lcal''(0)
+    =\frac{m^2(2m+1)+2ab(m+a+b+1)}{12},\\
+ Y&=V\gap, &V&=\Lcal''(t).
+ \end{aligned}
+\end{equation}
+The companion paper \cite[\S2, (2.4)]{N} proves coefficient
+positivity, reciprocity, uniqueness of the tilt and
+\begin{equation}\label{eq:var}
+ V_0-(j-D/2)^2\le V\le V_0 .
+\end{equation}
+
+Reynolds \cite[(1.1), Theorem~1.1 and Corollary~1.3]{R} studies
+the same gap for sums of independent Bernoulli variables of total
+variance \(V\ge1\). The bound at the first descent yields
+\(\Gamma_j\ge 1/(4V+2)\) at an integer mean \(j\).
+Such sums have generating polynomials with only real zeros.
+Both extremal families below have nonreal zeros even after tilting.
+Indeed for \(a>0\) and \(n=m+a+b\ge3\), the numerator in
+\eqref{eq:def} vanishes at a primitive \(n\)-th root of unity and
+all denominator indices are smaller than \(n\). Tilting rescales
+the roots by a positive factor.
+
+\subsection*{Removing the first extremal positions}
+
+All cutoffs \(K\) are positive integers. A \emph{tail} restricts
+a set of tests \(\mathcal S\) only by \(r\ge K\). A statement holds
+\emph{eventually} if it holds on some tail. The \emph{sharp constant}
+\(\lim_{K\to\infty}\inf_{\mathcal S,\,r\ge K}H\) of a quantity \(H\)
+need not bound \(H\) from below on any tail.
+
+By \cite[Theorem~1]{N}, the two families \((m,a)=(0,2),(2,2)\)
+have \(\gap<0\) at every odd \(j<b\). Outside them
+\(X\ge Y>1/24\) eventually. As \(r\to\infty\), convergence of
+either product to \(1/24\) is equivalent to eventually having
+\(m=2,\ a=1,\ r=b+1\). The same follows for any mean between
+\(X\) and \(Y\), even one varying along the sequence.
+
+Delete the two exceptional families and just those two reflected
+positions for \((m,a)=(2,1)\). Call the remaining set \(\A\).
+Put \(\C=\{m=3,\ a=1,\ r=b+1\}\) and \(\A^+=\A\setminus\C\).
+For positive multiples \(b\) of six define
+\begin{equation}\label{eq:Pb}
+ P_b=\{(4,2,b,b-1),\, (4,2,b,3b+17)\},\qquad
+ \B=\bigcup_{6\mid b} P_b .
+\end{equation}
+Write \((X_b,Y_b)\) for the common values on \(P_b\). The first
+pair in the tail has index
+\begin{equation}\label{eq:b0}
+ b_0=6\left\lceil\frac{K+1}{6}\right\rceil .
+\end{equation}
+
+Let \(M(z)\) and \(W(z)\) be the mean and variance of the density
+proportional to \(e^{-zw}\) on \(0<w<1\). Thus
+\[
+ M(z)=\frac1z-\frac1{e^z-1},\qquad W(z)=-M'(z),\qquad
+ M(0)=\tfrac12,\quad W(0)=\tfrac1{12}.
+\]
+Since \(M\) decreases strictly to zero, \(M(z_*)=1/4\) defines
+a unique \(z_*>0\). Put
+\begin{equation}\label{eq:constants}
+ c=\frac3{28}\left(3-\frac8{z_*}\right)=0.082903456\ldots,
+ \qquad d=\frac8{75},\qquad u=\frac17 .
+\end{equation}
+We have \(1/24<c<1/12<d<3/28<u\). For \(r\to\infty\) consider
+\begin{equation}\tag{E}\label{eq:E}
+ \text{eventually }m=4,\ a=2,\ r\text{ odd},\qquad r/b\longrightarrow1 .
+\end{equation}
+The displacement \(r-b\) need not be bounded.
+
+\begin{theorem}\label{thm:main}
+On \(\A\) the sharp constants for \(X,Y\) are \(d,c\), respectively.
+Along any sequence in \(\A\) with \(r\to\infty\),
+\[
+ X\to d\quad\Longleftrightarrow\quad\text{eventually in }\C,\qquad
+ Y\to c\quad\Longleftrightarrow\quad\eqref{eq:E}.
+\]
+On \(\A^+\) the sharp constants are \(u,c\).
+Convergence to either is equivalent to \eqref{eq:E}, hence to
+\((X,Y)\to(u,c)\). For equality in a lower limit, the corresponding
+condition need only hold on a subsequence.
+
+For all sufficiently large \(K\), on either tail the infimum of
+\(X\) equals its sharp constant and is unattained. The minimum of
+\(Y\) is \(Y_{b_0}<c\), attained precisely at \(P_{b_0}\). On these tails
+\[
+ Y<c\ \text{on }\B,\qquad Y>c\ \text{off }\B .
+\]
+\end{theorem}
+
+\subsection*{Two candidates and the direction of approach}
+
+The two candidate limits are already implicit in \cite{N}.
+Section~8 there gives \(8/75\) as a branch bound, with the first
+row below obtained by setting \(m=3\). The second row follows by
+evaluating the four-factor profile of \cite[\S7]{N} at the knot
+\(r/b\to1\) with odd \(r\).
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\((m,a)\) & Position as \(b\to\infty\)& \(V/V_0\)& \(X\)& \(Y\)\\
+\midrule
+\((3,1)\)& \(r=b+1\) & \(1\)& \(8/75\)& \(8/75\)\\
+\((4,2)\)& \(r=b,\ b\) odd & \(7c\)& \(1/7\)& \(c\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row the distance from the center is \(7/2\), so
+\eqref{eq:var} controls the change in variance. In the second row
+the distance is \(b+8\), and tilting reverses the ranking of the
+two examples. Taking \(r=b-1\) with \(6\mid b\) preserves the
+second row's limits, but changes the side from which \(Y\)
+approaches \(c\).
+
+Two issues remain even with these candidates in hand. The bound
+for smooth limits in \cite[Proposition~9]{N} is below \(c\).
+Section~\ref{sec:limits} raises it to \(1/12\) and proves uniqueness
+of the minimum of the four-factor profile. The bounded error in
+\cite[(7.2)]{N} hides a term of period three. Section~\ref{sec:sign}
+keeps this term and the shift in the tilted mean to decide which
+side of \(c\) occurs, even for unbounded \(r-b=o(b)\).
+
+Section~\ref{sec:tails} locates the minima and separates the two
+critical weights for arithmetic means. For general power means,
+Sections~\ref{sec:power} and \ref{sec:uniform} distinguish a fixed
+order from one varying with the cutoff. Theorem~\ref{thm:all} gives
+one rule for all orders, including adjacent ties.
+Section~\ref{sec:support} identifies the least common order for
+positive weights to recover the entire nondominated set.
+We give no numerical upper bound for the uniform cutoffs.
+
+\section{The limiting pairs}\label{sec:limits}
+
+\subsection*{Inputs from the companion paper}
+
+We specify the intermediate results needed from \cite{N}. They apply
+to sequences with \(r\to\infty\) and variable \(m,a,b,j\) outside the
+two exceptional families. Reflect to \(j=r\), which leaves \(X,Y\)
+unchanged and makes \(t\ge0\). If \(a=0\) first reset \(b=0\),
+since \(F\) is then independent of \(b\). With \(1/0=\infty\), put
+\[
+ h=\min(\max(m,b),1/t),\qquad R=\min(a,h)+\min(m,h)^3/h^2 .
+\]
+By \cite[(3.1), Lemma~3 and Proposition~5]{N}, \(h\to\infty\), and
+\(Y\to1\) if \(R\to\infty\). Then \(\liminf X\ge1\) by
+\eqref{eq:var}.
+
+For bounded \(R\), pass to a subsequence as in \cite[(5.1)]{N}.
+Here \(a\ge1\) is fixed, \(m=O(h^{2/3})\) is fixed or tends to
+infinity, and
+\[
+ b/h\to L\in[1,\infty],\qquad th\to\lambda_0\in[0,1],\qquad
+ \frac{m^2(2m+1)}{12h^2}\to v\in[0,\infty).
+\]
+If \(L>1\) then \(\lambda_0=1\). Let \(U_1,\ldots,U_n\), \(n=2a\),
+be independent variables with common density proportional to
+\(e^{-\lambda_0 w}\) on \((0,L)\), mean \(\mu\) and variance \(\tau^2\).
+Put \(S=\sum_i U_i\) and \(Z=S+N\), with \(N\) independent normal
+of mean \(-\lambda_0 v\) and variance \(v\), equal to zero at \(v=0\).
+Write \(p_Z\) for the density of \(Z\), \(k=-(\log p_Z)''\),
+\(y=n\mu-\lambda_0 v\) and \(v_*=v+n\tau^2\).
+Lemma~7 of \cite{N}, (5.2), and \eqref{eq:pair} give
+\begin{equation}\label{eq:moments}
+ \frac{j-m^2/2}{h}\to y,\quad
+ \frac{V}{h^2}\to v_*>0,\quad
+ \frac{V_0}{h^2}\to v+\frac{aL^2}{6},\quad
+ \mu^2\le3\tau^2 ,
+\end{equation}
+with the third limit infinite for \(L=\infty\). Dividing (5.4)
+of \cite[Proposition~8]{N} by the second limit in
+\eqref{eq:moments} gives
+\begin{equation}\label{eq:smooth}
+ h^2\gap\longrightarrow k(y)
+ \quad\text{if }a\ge3,\quad
+ \text{or }a=2,\ m\to\infty,\quad
+ \text{or }a=1,\ v>0 .
+\end{equation}
+The bound \(v_* k(y)\ge1/(14+4\sqrt6)\) in
+\cite[Proposition~9]{N} suffices for \(1/24\).
+To separate these limits from \(c\) we condition on the sum of
+two variables before estimating their second moments.
+
+\subsection*{A conditional moment estimate}
+
+\begin{lemma}\label{lem:smooth}
+In \eqref{eq:smooth}, \(v_*k(y)\ge1/12\).
+For \(L<\infty\), \((v+aL^2/6)k(y)\ge1/6\).
+\end{lemma}
+
+\begin{proof}
+First let \(v>0\). Put \(Y_i'=U_{2i-1}+U_{2i}\) for \(1\le i\le a\)
+and \(d_L(w)=\min(w,2L-w)\) on \((0,2L)\), with \(d_\infty(w)=w\).
+Use \(\E_y\) for expectation conditional on \(Z=y\).
+The conditional curvature bound \cite[(6.2)]{N} gives
+\begin{equation}\label{eq:cond}
+ 0<\frac1{k(y)}
+ \le v+\sum_{i=1}^a \cond{d_L(Y_i')^2}.
+\end{equation}
+Indeed, the density of each \(Y_i'\) is proportional to
+\(e^{-\lambda_0 w}d_L(w)\). Its negative log has second derivative
+\(d_L(w)^{-2}\) on each smooth piece. The conditional
+Brascamp--Lieb argument of \cite[\S7.1, (7.16)--(7.17)]{SW}
+bounds the inverse curvature above by the conditional expectation
+of the sum of the inverse curvatures.
+The proof in \cite[\S6]{N} handles the corner at \(L<\infty\)
+by piecewise integration by parts.
+
+Under this conditioning, the joint law of the \(U_i\) is reweighted
+by \(\exp(-(S-n\mu)^2/(2v))\). Hence it remains exchangeable, and
+\(\cond{(S-n\mu)^2}\le n\tau^2\), since the weight is decreasing
+in the squared deviation. Now fix all but two variables and
+the sum \(s\) of those two. The joint density is constant along
+this slice. The first variable of the pair is uniform on
+\((\max(0,s-L),\min(s,L))\), centered at \(s/2\), with length at
+most \(s\). The mean square of the difference of the pair is
+therefore at most \(s^2/3\). With \(m_2=\cond{U_1^2}\) and
+\(m_{11}=\cond{U_1U_2}\), integration gives
+\[
+ \cond{(U_1-U_2)^2}\le\tfrac13\cond{(U_1+U_2)^2},
+ \qquad m_2\le2m_{11}.
+\]
+Consequently
+\begin{align*}
+ \sum_{i=1}^a \cond{d_L(Y_i')^2}
+ &\le n(m_2+m_{11})
+ \le\frac3{n+1}\cond{S^2} \\
+ &\le\frac3{n+1}(n\mu+\sqrt n\,\tau)^2
+ \le 12n\tau^2 .
+\end{align*}
+In the second inequality the difference of the two sides, right
+minus left, is \(n(n-2)(2m_{11}-m_2)/(n+1)\).
+The third is the triangle inequality in conditional \(L^2\).
+The last follows from \(\mu\le\sqrt3\,\tau\) and
+\((\sqrt{3n}+1)^2\le4(n+1)\).
+For finite \(L\) the immediate bound \(d_L\le L\) in
+\cite[(6.2)]{N} also gives a sum at most \(aL^2\).
+Thus \(1/k(y)\le 12v_*\) and, for finite \(L\),
+\(1/k(y)\le 6(v+aL^2/6)\).
+
+At \(v=0\) in \eqref{eq:smooth} we have \(n\ge4\). The density of
+\(S\), extended by zero, has bounded continuous derivatives through
+order two by the formula at the end of \cite[\S6]{N}. Convolve with
+the indicated normal and let \(v\downarrow0\). The density and these
+derivatives at the moving mean converge to their values at \(n\mu\),
+where the density is positive. The bounds persist.
+\end{proof}
+
+The smooth limits thus give \(Y\) at least \(1/12\) and \(X\) at
+least \(1/6\). For infinite \(L\) one has \(X\to\infty\).
+
+\subsection*{Two interval factors}
+
+Consider \(a=1,\ v=0\). Write
+\[
+ C_m(q)=\frac{[2m]!}{[m]![m+1]!},\quad C=C_m(1),\quad
+ F=C_m(q)[b+1][b+m+1],\quad e_j=f_j/C .
+\]
+The factorization and slope estimates in
+\cite[(8.1), (8.4)--(8.8)]{N} give
+\(e_j/h\to2\mu\) and \(V/e_j^2\to\tau^2/(2\mu^2)\ge1/6\).
+When \(m\to\infty\), the two alternatives in the final part of
+\cite[\S8]{N}, using Lemma~11 there, give on a further subsequence
+\[
+ e_j^2-e_{j-1}e_{j+1}\ge1-o(1)
+ \quad\text{or}\quad e_j^2-e_{j-1}e_{j+1}\to\infty .
+\]
+Thus \(\liminf Y\ge1/6\) in these alternatives.
+
+For fixed \(m\), write \(k_0=j-b\le\lfloor m^2/2\rfloor\).
+If \(k_0<0\), eventually both first differences of \(e\) are one,
+giving \(e_j^2-e_{j-1}e_{j+1}=1\).
+Otherwise we may fix \(k_0\ge0\) on a subsequence.
+Write \(c_i=[q^i]C_m(q)/C\), extended by zero. The centered
+second difference of \(e\) eventually equals \(-c_{k_0}-c_{k_0-m}\).
+When this is negative the determinant diverges since \(e_j\to\infty\)
+and both slopes are bounded. By \cite[Lemma~10]{N}, the only
+remaining case is \(m\ge2,\ k_0=1\). This gap in the support of the
+\(q\)-Catalan factor also follows from the rectangular case of
+Billey, Konvalinka and Swanson \cite[Theorems~1.1 and 2.11]{BKS}.
+
+Both slopes then equal \(1-1/C\), and \(e_j\sim b\) by the
+factorization. Since \(j-D/2=1-m^2/2\), \eqref{eq:var} yields
+\[
+ X,Y\longrightarrow \frac16(1-1/C)^2 .
+\]
+The positions with \(m=2,\ k_0=1\) have been removed. For
+\(m\ge4\), \(C\ge14\)
+gives at least \(169/1176>1/7\). The \(m=3\) value \(8/75\)
+already occurs as a lower estimate in \cite[\S8]{N}.
+Here \(C_3(q)=1+q^2+q^3+q^4+q^6\) gives, for \(b\ge6\),
+\[
+ (f_{j-1},f_j,f_{j+1})=(5b-10,5b-6,5b-2).
+\]
+Using \(V\ge V_0-49/4\) we obtain
+\begin{equation}\label{eq:C}
+ X\ge Y,\qquad Y-d\ge
+ \frac{1480b-8688}{75(5b-6)^2}>0
+ \qquad\text{on }\C,\ b\ge6 .
+\end{equation}
+
+\subsection*{Four factors and the parity correction}
+
+Let \(a=2\) and \(m\) be fixed. Pass to a subsequence with
+\(j/b\to x\in[0,2]\) and fixed parity of \(j\). Set
+\[
+ \rho_m=\begin{cases}
+ (m+1)\binom m{m/2}/\binom{2m}m,&m\text{ even},\\
+ 0,&m\text{ odd},
+ \end{cases}
+ \qquad \eta=(-1)^j\rho_m .
+\]
+By \cite[\S7, (7.2) and the calculation following it]{N},
+\(\rho_m\le3/7\) with equality only at \(m=4\). Indeed
+\(\rho_4=3/7\) and for even \(m\ge4\) the ratio
+\(\rho_{m+2}/\rho_m=(m+1)(m+3)/((2m+1)(2m+3))\) is less than one.
+If \(x=0\) that calculation gives \(V/j^2\to1/4\) and
+\(j^2\gap\to3+6\eta\), so \(Y\to3/4+3\eta/2\ge3/28\)
+and \(X\to\infty\).
+
+For \(x>0\), \eqref{eq:moments} gives \(L<\infty\) and
+\(tb\to z=\lambda_0 L\), where \(x=4M(z)\). Write \(z=z(x)\) and
+\[
+ g=g(x)=\frac{x^3-4(x-1)_+^3}{6},\qquad
+ C_\eta(x)=\frac{(g')^2-gg''+\eta xg}{g^2}.
+\]
+The coefficient and difference limits \cite[(7.3)]{N} give
+\(b^2\gap\to C_\eta(x)\) by the determinant identity
+\cite[(3.3)]{N}. The correction \(-\eta x\) in the second
+difference enters the determinant with the opposite sign.
+The limits include \(x=1,2\). Thus
+\begin{equation}\label{eq:four}
+ X\to C_\eta(x)/3,\qquad
+ Y\to4W(z(x)) C_\eta(x).
+\end{equation}
+
+\begin{lemma}\label{lem:minimum}
+Each limit in \eqref{eq:four} is minimized only at
+\(x=1,\ \eta=-3/7\), giving \(u,c\), respectively.
+\end{lemma}
+\begin{proof}
+Both expressions increase strictly with \(\eta\).
+For \(0<x\le1\), \(C_{-3/7}(x)=3/(7x^2)\), so the tilted
+expression is \(3W(z)/(28 M(z)^2)\).
+
+To see why \(W/M^2\) increases strictly with \(z>0\), take \(T\)
+uniform on \((0,1)\), \(a_z=1-e^{-z}\) and
+\(Q=-\log(1-a_z T)\). Then \(Q/z\) has mean \(M(z)\) and
+variance \(W(z)\), and
+\[
+ 1+\frac{W(z)}{M(z)^2}=\frac{\E Q^2}{(\E Q)^2},\qquad
+ \partial_{a_z}\log Q=\frac{e^Q-1}{a_z Q}.
+\]
+The latter expression is strictly increasing in \(Q\).
+The derivative of the log of the ratio of moments is twice the
+difference of its averages under weighting by \(Q^2\) and by \(Q\),
+respectively. This is positive by strict positive covariance with
+\(Q\) under the second weighting. Differentiation is justified on
+compact subintervals of \(0<a_z<1\) by boundedness.
+As \(z(x)\) decreases, both minima on this interval require \(x=1\).
+
+For \(1<x\le2\), put \(w=x-1\). Direct expansion gives
+\[
+ g^2(C_{-3/7}(x)-3/7)
+ =\frac w3(2-3w^2+3w^3)-\frac{g(6g-x)}{14}>0.
+\]
+Indeed \(w^2(1-w)\le4/27\), \(g\le g(2)=2/3\) since \(g'\ge0\), and
+\(6g-x=w(2+3w-3w^2)\le11w/4\). Also \(W\) decreases strictly
+for \(z>0\), since
+\[
+ W'(z)=\frac2{z^3}
+ \left(\frac{(z/2)^3\cosh(z/2)}{\sinh^3(z/2)}-1\right)<0
+\]
+as follows by differentiating \(\phi(v)=v^3\cosh v/\sinh^3v\).
+Indeed \(\phi(0+)=1\), and the sign of \(-\phi'(v)\) for \(v>0\)
+is that of \(v(3+2\sinh^2v)-3\sinh v\cosh v\). The latter vanishes
+at zero and has derivative \(4\sinh v(v\cosh v-\sinh v)>0\)
+as in \cite[after (2.5)]{N}. Hence
+\(W(z(x))>W(z_*)\). Finally \(M(z_*)=1/4\) gives
+\(W(z_*)=3/16-1/(2z_*)\), as required.
+\end{proof}
+
+For the rough comparisons used here it suffices that
+\(3.59<z_*<3.60\). Compare \(e^z\) to \((4+3z)/(4-z)\)
+at these endpoints using the degree-ten Taylor polynomial, with
+positive remainder at most \(z^{11}/(11!(1-z/12))\).
+
+\subsection*{Passing from subsequences to sharp constants}
+
+Every sequence of tests with \(r\to\infty\) has a subsequence with
+\(R\to\infty\) or \(R\) bounded. In the latter case the alternatives
+above exhaust all further possibilities after extraction.
+On \(\A^+\), they give \(\liminf X\ge u,\ \liminf Y\ge c\).
+Indeed a violating subsequence bounded away from one of these bounds
+would still admit the same extraction. If either product converges
+to its bound, infinitely many exceptions to the discrete conditions
+in \eqref{eq:E}, or a subsequence with \(r/b\) separated from one
+after those conditions hold, would likewise contradict the strict
+comparisons. Conversely \eqref{eq:E} gives both limits by
+\eqref{eq:four}, using extraction on every subsequence.
+In particular odd \(b\) and \(r=b\) give the point \((u,c)\)
+in the closure of every tail even off \(\B\).
+Adding \(\C\), with limits \((d,d)\), proves the convergence and
+lower limit claims of Theorem~\ref{thm:main}.
+
+\section{A moving index near the knot}\label{sec:sign}
+
+Suppose \(X\le u\) or \(Y\le c\) occurs along a sequence in
+\(\A^+\) with \(r\to\infty\). Pass to a subsequence with one of
+these inequalities throughout. Section~\ref{sec:limits} forces
+\eqref{eq:E}. After reflection we therefore take
+\[
+ m=4,\quad a=2,\quad j=r=b+k\ \text{odd},\quad k=o(b).
+\]
+Set \(T=b+7/2,\ w=j-1,\ v_1=w/T=1+(k-9/2)/T\). Here \(w\)
+accounts for a shift in the mean and \(T\) is the average of the
+four large exponents. We shall keep the first correction uniformly
+for moving \(k\).
+
+\subsection*{A period-three term}
+
+Cancellation in \eqref{eq:def} gives
+\begin{equation}\label{eq:P}
+ F=P(q)\prod_{i\in I}(1-q^{b+i}),\qquad
+ I=\{1,2,5,6\},\qquad P(q)=\frac{[7](1+q^4)}
+ {(1-q)(1-q^2)^2(1-q^3)} .
+\end{equation}
+Write \(p_n=[q^n]P\), zero for \(n<0\). We have
+\((p_0,p_1,p_2)=(1,2,5)\) and, for \(n\ge3\),
+\begin{equation}\label{eq:pn}
+ p_n=a_0(n-1)^3+\left(\frac{91}{24}+\frac{(-1)^n}8\right)(n-1)
+          +\frac{\xi_n}9,\qquad a_0=\frac7{36},
+\end{equation}
+where \(\xi_n=1,0,-1\) for residues \(0,1,2\) modulo three.
+Indeed the denominator of \eqref{eq:P} is
+\((1-q)^4(1+q)^2(1+q+q^2)\). It annihilates the proposed sequence
+from degree \(11\) on. Through degree \(10\) multiplication gives
+\(1,1,1,1,2,2,2,1,1,1,1\), exactly the numerator.
+The alternating term affects the limiting gap. The much smaller
+term of period three will decide its sign relative to \(c\).
+
+For any sequence \(f\) use
+\(\delta f_j=(f_{j+1}-f_{j-1})/2\) and
+\(\Delta f_j=f_{j+1}-2f_j+f_{j-1}\). Put
+\(Q_k=\sum_{i\in I}p_{k-i}\).
+Since \(j+1<2b+3\) eventually, no two numerator shifts can act
+together. Thus \(f_{j+i}=p_{j+i}-Q_{k+i}\) for \(|i|\le1\).
+For odd \(j\), \eqref{eq:pn} yields
+\begin{align*}
+ f_j&=a_0w^3+O(T+(1+|k|)^3),&
+ \delta f_j&=3a_0w^2+O(1+k^2),\\
+ \Delta f_j&=\tfrac53 w-\xi_j/3-\Delta Q_k,&
+ \Delta Q_k&=O(1+|k|).
+\end{align*}
+The relative error in replacing \(f_j\) by \(a_0w^3\) is
+\(O((1+k^2)/T^2)=o(1)\). Using
+\(\gap=(\delta f_j/f_j)^2-\Delta f_j/f_j-(\Delta f_j/(2f_j))^2\)
+gives
+\begin{equation}\label{eq:gap}
+ \gap=\frac3{7w^2}+\frac{\xi_j/3+\Delta Q_k}{a_0 w^3}
+                 +O\left(\frac{1+k^2}{T^4}\right).
+\end{equation}
+
+\subsection*{The mean shift and both signs}
+
+By \eqref{eq:moments}, \(s=Tt\to z_*\). For \(s\) near \(z_*\),
+\begin{equation}\label{eq:tilt}
+ \Lcal(s/T)=\log((7/6)T^4)
+       +4\log\frac{1-e^{-s}}s-\frac{s}{T}+O(T^{-2}).
+\end{equation}
+The remainder has the same bound after one or two derivatives in
+\(s\). Indeed \(P(e^{-t})=(7/6)t^{-4}e^{-t}(1+O(t^2))\) with
+analytic remainder inside the parentheses. The four shifts
+\(i-7/2\) have zero sum. Taylor expansion of the four numerator
+logarithms is analytic in \(s,1/T\) near \((z_*,0)\).
+Consequently
+\[
+ j=1+4TM(s)+O(T^{-1}),\qquad V=4T^2 W(s)+O(1),
+ \qquad s=z(v_1)+O(T^{-2}),
+\]
+the last relation using \(4M(z(v_1))=v_1\) and \(W(z_*)>0\).
+The other variance is exactly \(V_0=T^2/3+95/12\).
+
+Multiplying by \eqref{eq:gap} and expanding at \(v_1=1\) gives
+\begin{equation}\label{eq:sign}
+ \begin{aligned}
+ 7T(X-u)&=9-2k+4\xi_j+12\Delta Q_k
+                +O\left(\frac{1+k^2}T\right),\\
+ \frac{T(Y-c)}{12c}&=\kappa(9/2-k)+\xi_j/3+\Delta Q_k
+                +O\left(\frac{1+k^2}T\right),\\
+ \kappa&=\frac16+\frac{W'(z_*)}{48W(z_*)^2}
+       =\frac{(14-3z_*)(4-z_*)}{3(3z_*-8)^2}.
+ \end{aligned}
+\end{equation}
+In the second line the leading smooth term before expansion is
+\(12W(z(v_1))/(7v_1^2)\). Its derivative at one is \(-12c\kappa\).
+The second term is \(4W(z(v_1))(\xi_j/3+\Delta Q_k)/(a_0v_1^3T)\).
+Replacing \(v_1\) by one in its prefactor costs
+\(O((1+k^2)/T^2)\) before scaling.
+
+The rough bounds on \(z_*\) give \(2/39<\kappa<2/33\).
+If \(k\le-1\), then \(\Delta Q_k=0\). The first main term in
+\eqref{eq:sign} is at least \(5-2k\). The second is positive
+for \(k\le-2\), since \(13\kappa/2>1/3\). At \(k=-1\) it is
+negative exactly when \(\xi_j=-1\), since \(11\kappa/2<1/3\).
+Together with odd \(j\) this says \(j\equiv5\pmod6\), or \(6\mid b\).
+
+For \(n<-1\), \(\Delta p_n=0\). For \(n=-1,\ldots,3\)
+its values are \(1,0,2,1,4\). For \(n\ge4\),
+\[
+ \Delta p_n=\left(\frac76-\frac{(-1)^n}2\right)(n-1)-\xi_n/3
+              \ge (2n-3)/3 .
+\]
+Thus \(\Delta Q_k=1,1,2,3,6\) for \(k=0,\ldots,4\), and
+\(\Delta Q_k\ge\Delta p_{k-1}\ge k/3\) for \(k\ge5\).
+Both main terms are positive for all these \(k\).
+
+Every positive main term just found is bounded below by an
+absolute positive multiple of \(1+|k|\), and the sole negative
+value stays away from zero. The errors are \(o(1+|k|)\) for
+every \(k=o(b)\), including oscillating displacements.
+The expansion applies on \(\B\) since those tests satisfy
+\eqref{eq:E}. Any failure on \(\A^+\setminus\B\) arbitrarily far
+from the ends would give the sequence considered at the start of
+the section. With \eqref{eq:C} we obtain on some common tail
+\begin{equation}\label{eq:separation}
+ \begin{array}{c|c}
+ \text{tests} & \text{strict comparisons}\\
+ \hline
+ \C & X>d,\quad Y>d\\
+ \A^+\setminus\B & X>u,\quad Y>c\\
+ \B & X>u,\quad Y<c .
+ \end{array}
+\end{equation}
+On \(\B\) in particular,
+\begin{equation}\label{eq:A}
+ T(Y_b-c)\longrightarrow A
+ =12c(11\kappa/2-1/3)
+ =\frac{3(15z_*^2-190z_*+488)}{14z_*(3z_*-8)}
+ =-0.02289035\ldots .
+\end{equation}
+
+\subsection*{A finite obstruction}
+
+At \(m=4,\ a=2,\ b=355,\ j=353\), \eqref{eq:pn} gives the triple
+\(8409843,8481831,8554406\). Here
+\(0.08290330195<Y<0.08290330196<c\) although the test is off
+\(\B\). Thus \eqref{eq:separation} requires \(K\ge354\).
+Appendix~\ref{app:series} describes a rational check of the interval.
+This example gives no sufficient cutoff.
+
+\section{Tail minima and two critical weights}\label{sec:tails}
+
+We now compare the distinct pairs in \(\B\). Throughout this section
+\(b\) ranges over multiples of six. Put
+\(T_b=b+7/2,\ x_b=1/T_b\).
+
+\begin{lemma}\label{lem:series}
+There are real analytic functions \(X(x),Y(x)\) near zero with
+\(X_b=X(x_b),\ Y_b=Y(x_b)\) for all sufficiently large \(b\), and
+\begin{equation}\label{eq:series}
+ \begin{aligned}
+ X(x)&=u+x+B_0x^2+C_0x^3+O(x^4),\\
+ Y(x)&=c+Ax+B_1x^2+C_1x^3+O(x^4).
+ \end{aligned}
+\end{equation}
+In the first expansion \(B_0=-1529/98\) and \(C_0=-92207/196\).
+In the second we have \(-10.861<B_1<-10.860\)
+and \(-145<C_1<-144.99\).
+\end{lemma}
+
+The coefficient formulas and proof are in Appendix~\ref{app:series}.
+Analyticity is useful even for comparing consecutive values.
+It gives \(X'(x)>0,\ Y'(x)<0\) near zero, so \(X_b\) decreases and
+\(Y_b\) increases for all sufficiently large \(b\).
+By \eqref{eq:separation} the smallest \(Y\) is now attained
+precisely at \(P_{b_0}\). The \(X\) infima are unattained by
+the same separation and the limiting pairs of Section~\ref{sec:limits}.
+This completes the proof of Theorem~\ref{thm:main}.
+
+For an arithmetic mixture, put
+\[
+ H_\theta=(1-\theta)X+\theta Y,\qquad
+ L_\theta=(1-\theta)u+\theta c,\qquad 0\le\theta\le1 .
+\]
+The two relevant weights are
+\begin{equation}\label{eq:weights}
+ \theta_0=\frac{u-d}{u-c}=0.6036405\ldots,\qquad
+ \theta_1=\frac1{1-A}=0.9776218\ldots .
+\end{equation}
+
+\begin{theorem}\label{thm:linear}
+There is an absolute \(K_0\) such that for every \(K\ge K_0\)
+and every \(\theta\in[0,1]\) simultaneously,
+\begin{equation}\label{eq:linear}
+ \begin{aligned}
+ \inf_{\A,\ r\ge K}H_\theta
+   &=\min\{d,L_\theta,H_\theta(P_{b_0})\},\\
+ \inf_{\A^+,\ r\ge K}H_\theta
+   &=\min\{L_\theta,H_\theta(P_{b_0})\}.
+ \end{aligned}
+\end{equation}
+On either set, attainment occurs exactly when
+\begin{equation}\label{eq:vartheta}
+ \theta\ge\vartheta_{b_0},\qquad
+ \vartheta_b=\frac{X_b-u}{X_b-u+c-Y_b},
+\end{equation}
+and then precisely at \(P_{b_0}\).
+For large \(b\) these thresholds increase strictly to \(\theta_1\)
+from below.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:series}, \(\vartheta_b\) has an analytic extension in
+\(x_b\) after cancellation of \(x_b\), and
+\[
+ \vartheta_b=\theta_1-\frac{AB_0-B_1}{(1-A)^2}x_b+O(x_b^2).
+\]
+The linear coefficient is negative. Hence we can take \(K_0\)
+large enough for strict increase and for \(\vartheta_{b_0}>\theta_0\).
+For \(b>b_0\) we have
+\[
+ 0<\frac{c-Y_b}{c-Y_{b_0}}<
+ \frac{X_b-u}{X_{b_0}-u}<1.
+\]
+Choosing \(t\) strictly between the two ratios makes both coordinates
+of \((X_b,Y_b)\) strictly larger than those of
+\((1-t)(u,c)+t(X_{b_0},Y_{b_0})\).
+Every test outside \(\B\) strictly exceeds one of the two
+limiting pairs in both coordinates by \eqref{eq:separation}.
+These limiting pairs belong to the closure of the corresponding
+tails. This proves \eqref{eq:linear}.
+Finally \(H_\theta(P_{b_0})\le L_\theta\) is equivalent to
+\eqref{eq:vartheta}, and then \(L_\theta<d\).
+\end{proof}
+
+For fixed \(\theta\), the sharp constant on \(\A\) is
+\(\min(d,L_\theta)\). Its approaching sequences change from
+\(\C\) to \eqref{eq:E} at \(\theta_0\), with both allowed at equality.
+The constant is an eventual strict lower bound exactly for
+\(\theta<\theta_1\). Indeed
+\[
+ H_\theta(P_b)-L_\theta
+ =(X_b-u+c-Y_b)(\vartheta_b-\theta).
+\]
+In particular at \(\theta_1\) the first correction vanishes
+but the second is \((B_1-AB_0)x_b^2/(1-A)<0\).
+For \(\theta\ge\theta_1\), eventually the tests below the sharp
+constant are precisely those of \(\B\). On \(\A^+\) the sharp
+constant is always \(L_\theta\), with the same strictness rule.
+
+\subsection*{Geometry of the three candidates}
+
+If \(S_K\) is the set of pairs \((X,Y)\) for the tail on \(\A\),
+the proof gives more generally
+\begin{equation}\label{eq:hull}
+ \overline{\conv(S_K)+\R_{\ge0}^2}
+ =\conv\{(d,d),(u,c),(X_{b_0},Y_{b_0})\}+\R_{\ge0}^2.
+\end{equation}
+The right side is closed by compactness of the finite convex hull,
+and the three generators lie in \(\overline{S_K}\).
+On \(\A^+\) omit \((d,d)\). Thus for any continuous coordinatewise
+nondecreasing function with convex upper level sets, the infimum is
+the least of its values at these generators. If raising both
+coordinates strictly raises the function, only \(P_{b_0}\) can
+attain it. This applies, in particular, to the geometric and
+harmonic means.
+
+\subsection*{How much of each end must be removed?}
+
+On either set write \(D_\theta\) for its sharp constant.
+For \(\varepsilon\ge0\), let \(K_\theta(\varepsilon)\) be the least
+positive integer cutoff giving \(H_\theta>D_\theta-\varepsilon\) everywhere
+on the tail, when such a cutoff exists.
+
+\begin{corollary}\label{cor:tol}
+For \(\varepsilon>0\) and every weight, and also for
+\(\varepsilon=0,\ \theta<\theta_1\), one has uniformly
+\[
+ K_\theta(\varepsilon)
+  =\frac{2h_\theta}{\sqrt{a_\theta^2+4h_\theta\varepsilon}-a_\theta}
+    +O(1),
+ \quad a_\theta=\theta(1-A)-1,\quad
+ h_\theta=-(1-\theta)B_0-\theta B_1 .
+\]
+In particular the required cutoff as \(\varepsilon\downarrow0\)
+is \(-A/\varepsilon+O(1)\) at \(\theta=1\) and
+\(\sqrt{h_{\theta_1}/\varepsilon}+O(1)\) at \(\theta=\theta_1\).
+\end{corollary}
+\begin{proof}
+Write \(Q\) for the displayed positive root of
+\(\varepsilon Q^2-a_\theta Q-h_\theta=0\).
+For \(\theta\le\theta_0\), \(a_\theta\) is negative and bounded
+away from zero, so \(Q\) is bounded. The cutoff is at most
+\(K_0\) by Theorem~\ref{thm:linear}.
+Otherwise \(D_\theta=L_\theta\) on
+both sets. For \(K\ge K_0\), the attainment statement in that
+theorem makes the strict test equivalent to testing \(P_{b_0}\)
+alone, including at zero tolerance. With \(T=T_{b_0}\),
+\[
+ T^2\big(H_\theta(P_{b_0})-L_\theta+\varepsilon\big)
+   =(T-Q)(\varepsilon T+h_\theta/Q)+O(1/T)
+\]
+uniformly by \eqref{eq:series}. For \(T\ge Q/2\) the second factor
+is at least \(\min(-B_0,-B_1)/(2T)\).
+Thus the sign agrees with that of \(T-Q\) outside a fixed distance
+from \(Q\) in this range. Since \(K+9/2\le T\le K+19/2\), for
+large \(Q\) we can choose cutoffs a bounded distance on either
+side giving failure and success. The tails are nested, so these
+cutoffs bracket the least one. For bounded \(Q\) the upper estimate
+suffices.
+\end{proof}
+
+\section{Changing the order of the mean}\label{sec:power}
+
+A geometric or harmonic mean gives more weight to the smaller
+variance than an arithmetic mean does at the same mixing weight.
+Can a mean favor a later pair \(P_b\) over the first one?
+For all sufficiently large positive orders, each reflected pair
+\(P_b\) on a sufficiently deep tail can be selected by suitable
+positive weights. We first determine the sharp constants and
+eventual strictness for fixed parameters, then give a location rule
+uniform in both parameters.
+
+For \(p\in\R,\ 0\le\theta\le1\) and \(s,t>0\), define
+\[
+ \varphi_p(t)=\int_1^t w^{p-1}\,\dd w,\qquad
+ M_{p,\theta}(s,t)=\varphi_p^{-1}\big((1-\theta)\varphi_p(s)+\theta \varphi_p(t)\big).
+\]
+Thus \(\varphi_p(t)=(t^p-1)/p\) for \(p\ne0\) and \(\varphi_0(t)=\log t\).
+On the positive tails in \eqref{eq:separation}, write
+\[
+ R=M_{p,\theta}(X,Y)=\gap M_{p,\theta}(V_0,V),\qquad
+ L=M_{p,\theta}(u,c),\qquad R_b=M_{p,\theta}(X_b,Y_b).
+\]
+For \(p\le1\), \(\varphi_p\) is concave, so the upper level sets of the
+mean are convex and \eqref{eq:hull} applies. Li \cite{Li} studied
+power transformations as a way to convexify a frontier in
+multiobjective optimization. Here the discrete spacing, the
+limiting points and the first three coefficients of
+\eqref{eq:series} determine which indices can minimize the mean.
+Only the range \(1\le p<\infty\) will be needed for the connection
+with compromise programming in Section~\ref{sec:support}.
+
+\subsection*{Two critical orders}
+
+Put
+\begin{equation}\label{eq:weights-p}
+ \alpha_p=\frac{\varphi_p(u)-\varphi_p(d)}{\varphi_p(u)-\varphi_p(c)},\qquad
+ \beta_p=\frac{u^{p-1}}{u^{p-1}-Ac^{p-1}}.
+\end{equation}
+At \(p=1\) these are \(\theta_0,\theta_1\).
+The first weight equates \(L\) and \(d\). The second cancels the
+linear term in \(R_b-L\). To compare them write
+\begin{equation}\label{eq:tau}
+ E=\int_d^u(t/u)^{p-1}\,\dd t,\qquad
+ B=\int_c^d(t/c)^{p-1}\,\dd t,\qquad
+ \tau(p)=B/E.
+\end{equation}
+From now on \(B,E,\tau\) refer to these integrals and their ratio.
+The signs \(B'>0\) and \(E'<0\) give \(\tau'>0\).
+Integrating on subintervals away from the endpoints \(c\) and \(u\)
+shows that \(B\to\infty\) as \(p\to\infty\) and \(E\to\infty\)
+as \(p\to-\infty\). Thus \(\tau\) ranges from zero to infinity.
+The unique solution of
+\(\tau(p_-)=-A\) satisfies
+\[
+ p_-=-10.9856134\ldots .
+\]
+For example, \(-A/\tau(-11)>1.004\) and
+\(-A/\tau(-10)<0.754\) by direct substitution. Comparing odds
+in \eqref{eq:weights-p} gives
+\(\alpha_p>\beta_p\) for \(p<p_-\), equality at \(p_-\), and
+\(\alpha_p<\beta_p\) for \(p>p_-\).
+
+For the other order we use positive displacements on the curve
+of Lemma~\ref{lem:series}. For small \(x>0\), put
+\begin{equation}\label{eq:UZ}
+ U(x,p)=\int_u^{X(x)}(t/u)^{p-1}\,\dd t,\qquad
+ Z(x,p)=\int_{Y(x)}^c(t/c)^{p-1}\,\dd t .
+\end{equation}
+These functions are jointly real analytic near \((0,p)\)
+for each finite \(p\). Write \(U_b=U(x_b,p),\ Z_b=Z(x_b,p)\).
+Dividing each displacement in \(\varphi_p\) by the derivative at the
+corresponding limit makes the tangent direction independent of \(p\).
+
+Expanding the integrands in \eqref{eq:UZ} and using \eqref{eq:series} gives
+\begin{align}
+ U(x,p)&=x+O_p(x^2),\nonumber\\
+ -Z(x,p)-AU(x,p)&=H(p-p_+)x^2+D_3(p)x^3+O_p(x^4),\label{eq:order}\\
+ H&=\frac{A^2}{2c}-\frac A{2u}>0,\qquad
+ p_+=1-\frac{B_1-AB_0}{H}=135.7016823\ldots,\nonumber\\
+ D_3(p)&=C_1-AC_0+(p-1)\left(\frac{AB_1}c-\frac{AB_0}u\right)
+   +\frac{(p-1)(p-2)}6\left(\frac{A^3}{c^2}-\frac A{u^2}\right).\nonumber
+\end{align}
+In particular the coefficient at the critical order has sign
+\begin{equation}\label{eq:G}
+ 3272<G:=D_3(p_+)<3273
+\end{equation}
+by Appendix~\ref{app:series}. Both the vanishing quadratic term
+and this cubic sign matter at the boundary.
+
+\begin{theorem}\label{thm:fixed}
+Fix a real order \(p\) and a weight \(\theta\in[0,1]\).
+On \(\A^+\) the sharp constant for \(R\) is \(L\), with convergence
+exactly under \eqref{eq:E}. On \(\A\) it is \(\min(d,L)\).
+As \(r\to\infty\), convergence to this latter constant holds
+exactly under the following conditions.
+\begin{itemize}
+ \item If \(\theta<\alpha_p\), eventually all tests belong to \(\C\).
+ \item If \(\theta>\alpha_p\), condition \eqref{eq:E} holds.
+ \item If \(\theta=\alpha_p\), the subsequence outside \(\C\)
+ satisfies \eqref{eq:E} whenever it is infinite.
+\end{itemize}
+For the corresponding sharp constant to be an eventual strict
+lower bound the necessary and sufficient conditions are
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Order & on \(\A\) & on \(\A^+\)\\
+\midrule
+\(p\le p_-\) & \(\theta<\alpha_p\) & \(\theta<\beta_p\)\\
+\(p_-<p<p_+\) & \(\theta<\beta_p\) & \(\theta<\beta_p\)\\
+\(p\ge p_+\) & \(\theta\le\beta_p\) & \(\theta\le\beta_p\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every other case, eventually precisely the tests in \(\B\)
+lie below the constant, with all others strictly above it.
+\end{theorem}
+
+\begin{proof}
+On \(\A^+\) the negative parts of \(X-u\) and \(Y-c\) tend to
+zero. The same is true after applying \(\varphi_p\) to the coordinates
+and their bounds. Convergence to \(L\) forces convergence to the
+corresponding endpoint for every coordinate of positive weight,
+since \(\varphi_p\) is strictly increasing. Either coordinate suffices
+for \eqref{eq:E} by Theorem~\ref{thm:main}. Adding \(\C\) gives
+the three cases for \(\A\).
+
+For \(\theta=0\) strictness follows from \eqref{eq:separation}.
+For \(\theta>0\), put
+\begin{equation}\label{eq:lambda}
+ \lambda=\frac{1-\theta}{\theta}\left(\frac uc\right)^{p-1}.
+\end{equation}
+The increasing transformation
+\(w\mapsto(\varphi_p(w)-\varphi_p(L))/(\theta c^{p-1})\) sends
+\begin{equation}\label{eq:transform}
+ L\longmapsto0,\qquad d\longmapsto B-\lambda E,\qquad
+ R_b\longmapsto W_b=\lambda U_b-Z_b .
+\end{equation}
+On \(\A^+\) only \(P_b\) can reach or fall below \(L\).
+The sign of \(W_b\) for large \(b\) is that of \(\lambda+A\)
+unless \(\lambda=-A\), equivalently \(\theta=\beta_p\).
+At equality the sign follows from \eqref{eq:order} and \eqref{eq:G}.
+It is negative for \(p<p_+\), positive for \(p\ge p_+\).
+On \(\A\) there is also strictness whenever \(\theta<\alpha_p\),
+since then \(d<L\) and \(R_b\to L\). This gives the table.
+\end{proof}
+
+\section{One cutoff for all real orders}\label{sec:uniform}
+
+For each fixed \(p<p_+\) the first available pair will suffice once
+the cutoff is large enough. There is a small interval below \(p_+\)
+where this simplification depends on the cutoff. We locate that
+interval and give a rule valid simultaneously for unbounded positive
+and negative orders.
+
+Throughout, take \(b=b_0,b_0+6,\ldots\). In the plane obtained by
+applying \(\varphi_p\) to both coordinates, translate the image of \((u,c)\)
+to zero and divide the coordinates by \(u^{p-1},c^{p-1}\),
+respectively. The candidates become
+\[
+ D'=(-E,B),\qquad O=(0,0),\qquad Q_b=(U_b,-Z_b).
+\]
+Here \(D'\) represents \((d,d)\). The \(U_b,Z_b\) are strictly
+positive and strictly decreasing to zero for large \(b\), for
+every \(p\), by Lemma~\ref{lem:series}. Write
+\begin{equation}\label{eq:secants}
+ \rho_b=\frac{Z_b}{U_b},\qquad
+ s_b=\frac{Z_b-Z_{b+6}}{U_b-U_{b+6}} .
+\end{equation}
+These are the absolute slopes of the segment from \(O\) to \(Q_b\)
+and of the chord between \(Q_b,Q_{b+6}\).
+For fixed \(p\) both tend to \(-A\) by \eqref{eq:order} and
+analyticity.
+
+\begin{theorem}\label{thm:all}
+There is an absolute integer \(K_*\) such that for every \(K\ge K_*\)
+the following rule works for all \(p\in\R,\ 0\le\theta\le1\).
+
+For each \(b\) the two equations in \(p\)
+\begin{equation}\label{eq:roots}
+ \tau(p)=\rho_b,\qquad \rho_b=\rho_{b+6}
+\end{equation}
+have unique roots \(\nu_b,\pi_b\), respectively.
+They satisfy \(p_-<\nu_b<\pi_b<p_+\), with \(\nu_b\) strictly
+decreasing to \(p_-\) and \(\pi_b\) strictly increasing to \(p_+\).
+More precisely,
+\begin{equation}\label{eq:drift}
+ \nu_b=p_-+\frac{H(p_+-p_-)}{\tau'(p_-)}x_b+O(x_b^2),\qquad
+ \pi_b=p_+-\frac{2G}{H}x_b+O(x_b^2).
+\end{equation}
+
+At \(\theta=0\) the infima on \(\A^+\) and \(\A\) are \(u\) and
+\(d\), respectively, both unattained.
+For \(\theta>0\) use \(\lambda\) from \eqref{eq:lambda}.
+
+\smallskip
+\noindent\emph{On \(\A^+\).}
+If \(p<p_+\), let \(b^\#\) be the first \(b\) with \(p\le\pi_b\)
+and put \(\rho^*=\rho_{b^\#}\). If \(p\ge p_+\), put
+\(\rho^*=-A\).
+\begin{itemize}
+ \item If \(\lambda>\rho^*\), or if \(\lambda=\rho^*\) and
+ \(p\ge p_+\), the infimum is \(L\), unattained.
+ \item Otherwise let \(b_*\) be the first \(b\) with \(s_b\ge\lambda\).
+ The minimum \(R_{b_*}\) occurs at \(P_{b_*}\).
+ The next pair \(P_{b_*+6}\) ties exactly when \(s_{b_*}=\lambda\).
+ There are no other minimizers.
+\end{itemize}
+
+\noindent\emph{On \(\A\).}
+Take the smaller of \(d\) and the infimum on \(\A^+\).
+Keep all attaining positions from \(\A^+\) if its infimum is
+at most \(d\). If it exceeds \(d\), the infimum on \(\A\) is
+unattained. Equivalently, for \(p<\nu_{b_0}\) attainment on \(\A\)
+occurs precisely when
+\begin{equation}\label{eq:nu}
+ \lambda\le\frac{Z_{b_0}+B}{U_{b_0}+E},
+\end{equation}
+and then only at \(P_{b_0}\). For \(p\ge\nu_{b_0}\) both sets
+have identical attainment rules.
+\end{theorem}
+
+Two boundary examples illustrate the distinction between a limit
+and an actual test. At \(p=\nu_{b_0},\ \lambda=\rho_{b_0}\)
+one has \(d=L=R_{b_0}\), with just the first pair attaining the
+infimum. At \(p=\pi_{b_0},\ \lambda=\rho_{b_0}\) one has
+\(R_{b_0}=R_{b_0+6}=L<d\), with four attaining positions.
+
+\subsection*{A comparison of chords}
+
+For three points on a strictly decreasing chain, the middle point
+minimizes a positive weighted sum over the three exactly when it
+lies on or below their outer chord. Indeed the ratio of the first
+weight to the second must lie between the absolute slopes of the
+right and left segments, in that order. Strict inequality between
+the slopes allows a unique minimum.
+
+For \(1\le p<q\), the next comparison is therefore a special case
+of Helfrich, Prinz and Ruzika \cite[Theorem~3.1]{HPR} and of
+Neussel and Stein \cite[Lemma~5.1(b)]{NSe}. The former use
+weights inside the norm, so their weights are the \(p\)-th roots
+of the coefficients of the power sum, up to a common factor.
+Preservation of support under increasing convex coordinate
+transformations is treated in \cite[Theorem~3.4]{NSs}.
+We include the strict comparison for arbitrary real orders.
+
+\begin{lemma}\label{lem:chord}
+Take three points with positive coordinates, ordered by strictly
+increasing first coordinate and strictly decreasing second
+coordinate. Apply \(\varphi_p\) to each coordinate. If the middle point
+is on or below the chord between the other two, it lies strictly
+below the corresponding chord at every larger order.
+\end{lemma}
+
+\begin{proof}
+Write \(y\) for the original middle point, and choose positive
+weights \(w_i\) supporting it after applying \(\varphi_p\).
+The function \(g=\varphi_q\circ \varphi_p^{-1}\) on \(\varphi_p((0,\infty))\)
+is strictly increasing and strictly convex since
+\(g'(\varphi_p(t))=t^{q-p}\). For either other point \(z\) the strict
+tangent inequality gives
+\[
+ \sum_{i=1}^2 \frac{w_i}{y_i^{q-p}}\big(\varphi_q(z_i)-\varphi_q(y_i)\big)
+ >
+ \sum_{i=1}^2 w_i\big(\varphi_p(z_i)-\varphi_p(y_i)\big)\ge0 .
+\]
+The new positive weights make the transformed middle point the
+unique minimizer, which is equivalent to strict separation from
+the chord.
+\end{proof}
+
+Apply the lemma to the original positive coordinates. The subsequent
+translation and positive scalings at each order preserve the comparison.
+The three uses of the lemma are summarized below.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Points from left to right & Middle point on or below chord\\
+\midrule
+\(D',O,Q_b\)& \(\tau(p)\ge\rho_b\)\\
+\(O,Q_{b+6},Q_b\)& \(\rho_{b+6}\ge\rho_b\)\\
+\(Q_{b+12},Q_{b+6},Q_b\)& \(s_{b+6}\ge s_b\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row a weak comparison becomes strict on increasing \(p\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+\emph{Locating the crossings.}
+Write \(h=H(p-p_+)\) and \(U(x,p)=x+a(p)x^2+O(x^3)\),
+where \(a(p)=B_0+(p-1)/(2u)\).
+Dividing in \eqref{eq:order} yields the analytic extension
+\begin{equation}\label{eq:rho}
+ \rho(x,p)=Z(x,p)/U(x,p)
+ =-A-hx+(a(p)h-D_3(p))x^2+O(x^3).
+\end{equation}
+At \((0,p_-)\), \(\tau(p)-\rho(x,p)\) vanishes with nonzero
+\(p\)-derivative \(\tau'(p_-)\). The analytic implicit function
+theorem gives the first formula in \eqref{eq:drift}.
+For \(x=x_b\), let \(x'=x/(1+6x)=x_{b+6}\). The divided difference
+of \(\rho\) extends analytically across \(x=0\) by dividing the
+convergent series termwise. Near \((0,p_+)\) it is
+\[
+ \frac{\rho(x,p)-\rho(x',p)}{x-x'}
+   =-H(p-p_+)-2Gx+O(x^2+|p-p_+||x|).
+\]
+This gives the second formula in \eqref{eq:drift} by the same
+theorem. Both roots depend analytically on \(x\), so their
+nonzero derivatives at zero give strict monotonicity for all
+sufficiently large \(b\). The first two rows of the table prove
+global uniqueness of the local roots, as well as the strict
+comparison on either side. Only two fixed neighborhoods, one of
+each limiting order, have entered the Taylor estimates. We can
+therefore choose one absolute cutoff for all real \(p\).
+
+\smallskip
+\noindent\emph{Ordering the relevant chords.}
+There is an exact identity
+\[
+ \rho_b=(1-t_b)s_b+t_b\rho_{b+6},\qquad
+ t_b=U_{b+6}/U_b\in(0,1).
+\]
+At \(p=\pi_b\) we have \(\rho_b=\rho_{b+6}>\rho_{b+12}\),
+because \(\pi_b<\pi_{b+6}\).
+Thus \(s_b=\rho_b=\rho_{b+6}<s_{b+6}\). By the last row of
+the table we obtain
+\begin{equation}\label{eq:chorder}
+ p\ge\pi_b\quad\Longrightarrow\quad s_b<s_{b+6}.
+\end{equation}
+No comparison of later chords beyond the maximum of \(\rho_b\)
+will be needed.
+
+For \(p<p_+\), \(\rho_b\) increases strictly to its first maximum
+at \(b^\#\), and then decreases strictly except for a possible
+tie at \(b^\#,b^\#+6\) when \(p=\pi_{b^\#}\).
+Before \(b^\#\) we have \(s_b<\rho_b<\rho^*\) and \eqref{eq:chorder}.
+At \(b^\#\) we have \(s_{b^\#}\ge\rho^*\), with equality precisely
+in the tie case. For \(p\ge p_+\) both sequences \(\rho_b,s_b\)
+increase strictly to \(-A\). Thus in both cases
+\(\rho^*=\sup_b\rho_b\).
+
+\smallskip
+\noindent\emph{Selecting the pairs.}
+By \eqref{eq:separation} and \eqref{eq:transform} the comparison
+on \(\A^+\) reduces to zero and the values
+\(W_b=U_b(\lambda-\rho_b)\).
+If \(\lambda>\rho^*\), or equality holds with no maximum,
+every \(W_b>0\). At an attained equality, precisely the maximizing
+indices of \(\rho_b\) give \(W_b=0\). These are the first index
+with \(s_b\ge\lambda\) and, in the tie case, its successor.
+
+If \(\lambda<\rho^*\), some \(W_b<0\). When \(b^\#\) exists,
+every \(b>b^\#\) gives
+\[
+ W_b\ge U_b(\lambda-\rho^*)>
+       U_{b^\#}(\lambda-\rho^*)=W_{b^\#}.
+\]
+On the remaining indices, or on the entire sequence when
+\(p\ge p_+\), we have increasing \(s_b\) and
+\[
+ W_b-W_{b+6}=(U_b-U_{b+6})(\lambda-s_b).
+\]
+Thus the first \(s_b\ge\lambda\) determines the minimum, with
+exactly one adjacent tie when equality holds.
+
+On adding \(\C\) only the limiting value \(d\) can intervene.
+For \(p<\nu_{b_0}\) we have \(b^\#=b_0\) and
+\(\tau(p)<\rho_{b_0}\). The right side of \eqref{eq:nu} lies
+strictly between these two ratios. Hence \(W_{b_0}\le0\) and
+\(W_{b_0}\le B-\lambda E\) together reduce to \eqref{eq:nu}.
+For \(p\ge\nu_{b_0}\), \(p\ge\nu_b\) for every \(b\), so
+\(\tau(p)\ge\rho^*\). Whenever a minimum is attained on
+\(\A^+\), we then have \(B-\lambda E\ge0\).
+Finally \(\theta=0\) is Theorem~\ref{thm:main}.
+\end{proof}
+
+\subsection*{When does the first pair suffice?}
+
+For \(p<p_+\), let \(K_{\rm first}(p)\) be the least positive
+integer cutoff on whose tail both coordinates are positive and
+from which the following holds for every larger or equal cutoff
+and every weight. Both infima are given by comparing the relevant
+limiting values with the first pair, and no other pair can attain them.
+Then
+\begin{equation}\label{eq:Kfirst}
+ K_{\rm first}(p)=\frac{2G/H}{p_+-p}+O(1)
+ \qquad(p\uparrow p_+).
+\end{equation}
+For \(K\ge K_*\) the simplified rule holds exactly when
+\(p<\pi_{b_0}\). At equality two pairs can tie.
+For \(p>\pi_{b_0}\), take \(\rho_{b_0}<\lambda<\rho_{b_0+6}\).
+On \(\A^+\) this puts the first pair above \(L\) and the next
+below it. The second formula of \eqref{eq:drift} gives
+\eqref{eq:Kfirst} by inversion, since the allowed \(b\)'s are
+spaced by six and \(T_{b_0}=K+O(1)\).
+In particular the simpler rule is uniform on every range
+\(p\le p_0<p_+\).
+
+For example, at order \(135\) the difference
+\(\rho_{b+6}-\rho_b\) is positive for \(b=42000\) and negative for
+\(b=12000000\). These are finite comparisons, checked as described
+in Appendix~\ref{app:series}. They illustrate why a common cutoff
+for all orders requires the moving crossing in \eqref{eq:roots}.
+
+\subsection*{Location near the upper transition}
+
+The first minimizing index may move far beyond the cutoff. The
+next estimate quantifies this effect, including when the order
+and weight vary together.
+
+\begin{proposition}\label{prop:location}
+Put \(h=H(p-p_+)\), \(\varepsilon=-A-\lambda\).
+For \(p\) in a sufficiently small fixed neighborhood of \(p_+\),
+whenever Theorem~\ref{thm:all} selects a finite pair on \(\A^+\),
+\begin{equation}\label{eq:location}
+ b_*=\max\left\{b_0,\frac{3G}{\sqrt{h^2+3G\varepsilon}-h}\right\}+O(1).
+\end{equation}
+The error is absolute for all sufficiently large \(K\).
+In particular for \(p=p_+\) the second entry is
+\(\sqrt{3G/\varepsilon}\). At a fixed \(p>p_+\), as
+\(\varepsilon\downarrow0\),
+\[
+ b_*=\max\{b_0,2H(p-p_+)/\varepsilon\}+O_p(1).
+\]
+\end{proposition}
+
+\begin{proof}
+With \(x=x_b\), \eqref{eq:order} and analytic division give,
+uniformly near \(p_+\),
+\begin{align*}
+ \rho_b&=-A-hx-Gx^2+O((|h|+x)x^2),\\
+ s_b&=-A-2hx-3Gx^2+O((|h|+x)x^2).
+\end{align*}
+In the second line divide numerator and denominator of the secant
+by \(x-x'\) first. The terms \(x^2,x^3\) give \(x+x'\)
+and \(x^2+xx'+x'^2\), respectively, and the divided difference
+of \(U\) is \(1+O(x)\).
+
+For \(h\ge0\), attainment implies \(\varepsilon>0\).
+For \(h=-\eta<0\), by shrinking the neighborhood and raising the
+cutoff we have
+\[
+ \lambda\le\rho^*\le-A+\sup_{x\ge0}
+       \{\eta x-11Gx^2/12\}=-A+3\eta^2/(11G).
+\]
+Thus \(d_0=\sqrt{h^2+3G\varepsilon}\) is real, with
+\(d_0\ge\sqrt{2/11}\,\eta\) in the latter case.
+Writing \(x_0=(d_0-h)/(3G)>0\) gives
+\[
+ s_b-\lambda=(x_0-x)(d_0+h+3Gx)+O((|h|+x)x^2).
+\]
+The second factor dominates a positive multiple of \(|h|+x\)
+for \(h\ge0\), and for \(h=-\eta<0\) whenever \(x\ge2\eta/(5G)\).
+This includes \(x\ge x_0\).
+
+At the selected index \(s_b\ge\lambda\). If \(x>x_0\), we obtain
+\(x-x_0=O(x^2)\), giving \(T_{b_*}\ge1/x_0-O(1)\) for small \(x\).
+The same bound is immediate if \(x\le x_0\).
+If \(b_*>b_0\), its predecessor has \(s_b<\lambda\).
+When \(h=-\eta<0\) this predecessor lies before \(b^\#\), so
+\(p>\pi_b\) and \eqref{eq:drift} yields
+\(\eta<2Gx+O(x^2)\le5Gx/2\).
+The factor bound therefore applies there as well.
+For \(x<x_0\) at the predecessor it gives \(x_0-x=O(x^2)\),
+so \(T_{b_*-6}\le1/x_0+O(1)\), immediate also for \(x\ge x_0\).
+This proves \eqref{eq:location} by the fixed spacing, also when
+\(\varepsilon<0\) and the quadratic has two positive roots.
+In that case \(x_0\) is the larger root, reached first as \(x\)
+decreases.
+For any fixed \(p>p_+\), invert
+\(-A-s_b=2H(p-p_+)x_b+O_p(x_b^2)\) in the same way.
+\end{proof}
+
+\section{A common power for all nondominated vectors}\label{sec:support}
+
+In compromise programming, Neussel and Stein \cite[\S6]{NSe} ask for conditions
+under which one finite power suffices to recover all nondominated
+vectors by varying positive weights. Their related question in
+\cite[\S5]{NSs} concerns support of all properly efficient points,
+allowing nonnegative nonzero weights \cite[Definition~2.7]{NSs}.
+We treat the particular countable family above and its closure.
+
+Fix \(K\ge K_*\), increasing the absolute \(K_*\) if needed.
+Let \(S\) be the image under \((X,Y)\) of the tail of \(\A\) or
+\(\A^+\). Put
+\[
+ y_b=(X_b,Y_b),\quad y_\infty=(u,c),\quad y_d=(d,d),\qquad
+ F_K=\{y_b:b=b_0,b_0+6,\ldots\}.
+\]
+The \emph{ideal point}, the vector of coordinate infima, is
+\((d,Y_{b_0})\) for \(\A\) and \((u,Y_{b_0})\) for \(\A^+\),
+also after closure. Both coordinates are positive, so the origin
+is a fixed \emph{utopia point}, strictly below the ideal point in
+each coordinate. For \(T=S\) or \(\overline S\) and \(1\le p<\infty\)
+write
+\[
+ \mathcal M_p(T)=\bigcup_{w_1,w_2>0}
+ \operatorname*{arg\,min}_{y\in T}\big(w_1y_1^p+w_2y_2^p\big).
+\]
+This is the union of the minimizing vectors for \(R\) over
+\(0<\theta=w_2/(w_1+w_2)<1\). A vector \(y\in T\) is
+\emph{nondominated} if no other vector is at most \(y\) in both
+coordinates. It is \emph{properly nondominated} if in addition
+the ratio of improvement in one coordinate to loss in the other
+is bounded over all such trade-offs in \(T\).
+
+\begin{corollary}\label{cor:support}
+The nondominated set of \(S\) is \(F_K\). For \(\overline S\)
+adjoin \(y_\infty\), and also \(y_d\) in the case of \(\A\).
+All these vectors are properly nondominated in their respective sets.
+For each of the four choices of \(T\),
+\[
+ \mathcal M_p(T)=\{y\in T:y\text{ is nondominated in }T\}
+ \quad\Longleftrightarrow\quad p\ge p_+ .
+\]
+At every such order, including \(p_+\), each vector on the right
+is the unique minimizing vector for an open interval of weights
+\(\theta\) depending on the vector. The preimage of \(y_b\)
+consists of the two tests in \(P_b\). The added limit vectors have
+no preimages on the tail.
+\end{corollary}
+
+\begin{proof}
+The vectors \(y_b\) are pairwise incomparable since \(X_b\downarrow u\)
+and \(Y_b\uparrow c\) strictly. By \eqref{eq:separation}, every
+vector from \(\A^+\setminus\B\) strictly exceeds \(y_\infty\) in
+both coordinates, hence also some \(y_b\). Every vector from \(\C\)
+strictly exceeds \(y_d\) in both coordinates and is dominated by
+another vector from \(\C\) sufficiently close to \(y_d\).
+None can dominate a \(y_b\) since \(Y_b<c<d\). In the closure the
+only additional limit of \(F_K\) is \(y_\infty\). Any limit from
+either remaining class is at least its respective limit vector
+coordinatewise. This proves the lists and the preimage assertions.
+
+Suppose \(p\ge p_+\). The proof of Theorem~\ref{thm:all} gives
+\(\rho_b,s_b\uparrow-A<\tau(p)\), both strictly.
+Choose \(s_{b-6}<\lambda<s_b\), with lower endpoint zero for
+\(b=b_0\). Then \(y_b\) alone minimizes, also in the closure,
+since the minimum in \eqref{eq:transform} is negative.
+For the closure choose \(-A<\lambda<\tau(p)\) to select
+\(y_\infty\), or \(\lambda>\tau(p)\) to select \(y_d\) when
+present. Indeed \(W_b=U_b(\lambda-\rho_b)\) and the value at
+\(y_d\) is \(E(\tau(p)-\lambda)\). All intervals correspond to
+open intervals in \(0<\theta<1\) by \eqref{eq:lambda}.
+Positive weights imply proper nondominance
+\cite[Theorem~5.1(d)]{NSe}. Indeed if \(y\) minimizes and
+\(z\in T\) has \(z_i<y_i\), then \(z_j>y_j\) in the other coordinate.
+For \(z_j-y_j>1\) the ratio is at most \(y_i\). Otherwise
+\[
+ w_i y_i^{p-1}(y_i-z_i)\le w_i(y_i^p-z_i^p)
+ \le w_j(z_j^p-y_j^p)\le p w_j(y_j+1)^{p-1}(z_j-y_j).
+\]
+
+Conversely, for \(1\le p<p_+\) the index \(b^\#\) is finite.
+For \(b>b^\#+6\), \(\rho_b<\rho^*\). If \(\lambda\ge\rho^*\),
+then \(W_b>0\), above the limiting value at \(y_\infty\).
+If \(\lambda<\rho^*\), then \(W_b>W_{b^\#}\) as in the proof of
+Theorem~\ref{thm:all}. Thus even allowing ties misses infinitely
+many nondominated vectors.
+\end{proof}
+
+Allowing one zero weight only tests a coordinate minimum.
+The transformed upper image remains nonconvex. Indeed, after taking
+coordinatewise \(p\)-th powers and adding \(\R_{\ge0}^2\), every
+open segment between consecutive transformed \(y_b\)'s is still
+missing. No vector in the transformed nondominated list for the
+closure is coordinatewise below a point of such a segment, and
+every vector of the closure is bounded below by one on the list.
+
+The use of a slope ratio avoids rounding a weight to one. In the
+infinite family, for \(p\ge p_+\) the intervals selecting \(y_b\)
+satisfy \(0<\lambda<-A\), so
+\[
+ 0<1-\theta<\lambda(c/u)^{p-1}
+ <0.023(0.581)^{134}<10^{-33}.
+\]
+These are still strictly positive weights for both coordinates.
+
+\subsection*{Finite prefixes of the nondominated set}
+
+For a finite set of positive vectors a sufficiently large common
+power is known to exist \cite[Assumption~1 and Corollary~3.2]{HPR}.
+Here we can compute the boundary and distinguish support with
+ties from unique selection. Truncate \(F_K\) itself to its first
+\(n\) vectors, ending at \(y_\ell\), where \(\ell=b_0+6(n-1)\).
+This does not impose an upper bound on the parameters of all tests.
+
+\begin{corollary}\label{cor:finite}
+For \(n\ge3\), all vectors in the finite prefix can be selected
+by positive weights at the same order \(1\le p<\infty\) exactly
+when \(p\ge\omega_{\ell-12}\). Here \(\omega_b\) is the unique
+real root of \(s_b=s_{b+6}\), and
+\begin{equation}\label{eq:omega}
+ \omega_b=p_+-\frac{3G}{H}x_b+O(x_b^2),\qquad
+ \omega_b\uparrow p_+\quad\text{strictly}.
+\end{equation}
+If \(y_\infty\) is adjoined to the prefix, the criterion for \(n\ge2\)
+is \(p\ge\pi_{\ell-6}\). In each case every vector can be selected
+uniquely if and only if the inequality is strict. At equality
+the last three vectors in the indicated list tie for one ratio of
+weights. If the list has at most two vectors in total, counting
+\(y_\infty\) when present, each can be selected uniquely at every
+\(p\ge1\). Allowing one zero weight changes none of these criteria.
+\end{corollary}
+
+\begin{proof}
+For a strictly decreasing finite chain, traverse the transformed
+points from right to left. Every point minimizes some positive
+weighted sum exactly when the absolute slopes of successive chords
+are nondecreasing. This follows by taking the weight ratio between
+successive slopes, as for three points. The adjacent comparisons
+then extend along the chain by addition, and the two endpoints
+use positive ratios outside the range of slopes. Unique selection
+of each point is equivalent to strict increase.
+
+Write \(s(x,p)\) for \(s_b\) at \(x=x_b\), using \(x'=x/(1+6x)\)
+for the next argument. It is analytic near \((0,p_+)\) after
+dividing both differences in \eqref{eq:secants} by \(x-x'\).
+The denominator then equals one at \(x=0\). The expansion in the
+proof of Proposition~\ref{prop:location} gives, by analytic division,
+\[
+ \frac{s(x,p)-s(x',p)}{x-x'}
+ =-2H(p-p_+)-6Gx+O(x^2+|p-p_+||x|).
+\]
+The implicit function theorem gives \eqref{eq:omega}, including
+strict monotonicity by the nonzero derivative at zero.
+Lemma~\ref{lem:chord} gives global uniqueness and
+\(s_b\le s_{b+6}\) precisely for \(p\ge\omega_b\).
+By \eqref{eq:drift} we may take \(K_*\) large enough that
+\(1<\omega_b<\pi_b\) throughout.
+
+Thus the last comparison is decisive. With \(y_\infty\) adjoined
+it reads \(s_{\ell-6}\le\rho_\ell\), equivalently
+\(\rho_{\ell-6}\le\rho_\ell\), or \(p\ge\pi_{\ell-6}\).
+All earlier comparisons are strict at either boundary, so exactly
+the indicated triple is collinear there. A zero weight selects only
+an endpoint.
+\end{proof}
+
+For a finite illustration of the two different criteria, see
+the last table of Appendix~\ref{app:series}.
+
+\appendix
+\section{Series and sign certificates}\label{app:series}
+
+We prove Lemma~\ref{lem:series} and give the arithmetic needed
+for the sign \eqref{eq:G}. Take \(6\mid b,\ j=b-1,\ T=T_b\),
+\(x=1/T\). Then \(w=j-1=T-11/2\).
+All three coefficients precede the first numerator shift in
+\eqref{eq:P}. Substituting the fixed residues in \eqref{eq:pn} gives
+\[
+ f_j=\frac7{36}w^3+\frac{11}3w-\frac19,\qquad
+ \delta f_j=\frac7{12}w^2+\frac{25}6,\qquad
+ \Delta f_j=\frac53 w+\frac13 .
+\]
+The gap identity preceding \eqref{eq:gap} makes \(T^2\gap\)
+rational in \(x\), regular at zero after cancellation. Division gives
+\begin{equation}\label{eq:gapseries}
+ T^2\gap=\sum_{i=0}^3 g_i x^i+O(x^4),\qquad
+ (g_0,g_1,g_2,g_3)=
+ \left(\frac37,3,-\frac{11169}{196},-\frac{145293}{98}\right).
+\end{equation}
+Multiplication by \(V_0/T^2=1/3+95x^2/12\) gives \(B_0,C_0\)
+as stated.
+
+\subsection*{The variance at the moving mean}
+
+In \eqref{eq:tilt} subtract \(\log((7/6)T^4)\) and denote the
+result by \(\Psi(s,x)\). This function has a real analytic
+extension near \((z_*,0)\), with
+\begin{equation}\label{eq:psi}
+ \begin{aligned}
+ \Psi(s,x)&=4\log\frac{1-e^{-s}}s-sx+x^2P_2(s)+O(x^4),\\
+ P_2(s)&=\tfrac{13}4s^2+\tfrac{17}2\big(s^2W(s)-1\big).
+ \end{aligned}
+\end{equation}
+Indeed, in \eqref{eq:P} we may also write
+\[
+ P(q)=\frac{(1-q^7)(1-q^8)}
+ {(1-q)^2(1-q^2)^2(1-q^3)(1-q^4)} .
+\]
+After extracting \((7/6)t^{-4}e^{-t}\) from \(P(e^{-t})\)
+the remainder is even and analytic at zero with value one.
+By \(1-e^{-v}=v e^{-v/2}\sinh(v/2)/(v/2)\), its logarithm
+has quadratic coefficient
+\((7^2+8^2-2-2\cdot2^2-3^2-4^2)/24=13/4\).
+The four shifts \(i-7/2\) come in opposite pairs and have squared
+sum \(17\). Since \((\log(1-e^{-s}))''=W(s)-1/s^2\), they give
+the other term of \(P_2\) and no cubic term.
+
+The equation \(-\Psi_s(s,x)=j/T=1-9x/2\) at \(x=0\) has solution
+\(z_*\) with derivative \(-4W(z_*)\ne0\) in \(s\).
+The implicit function theorem gives a real analytic solution
+\(s(x)=z_*+s_1x+s_2x^2+s_3x^3+O(x^4)\).
+Uniqueness of the tilt identifies it with \(Tt\) at small \(x_b\).
+Consequently \(V/T^2=\Psi_{ss}(s(x),x)\) is analytic as well.
+
+In the next formulas evaluate \(W,P_2\) and their derivatives
+at \(z=z_*\). Coefficient comparison gives
+\begin{align*}
+ s_1&=\frac{11}{8W},\qquad s_2=-\frac{P_2'+2W's_1^2}{4W},\\
+ s_3&=-\frac{4W's_1s_2+(2/3)W''s_1^3+P_2''s_1}{4W}.
+\end{align*}
+Writing \(V/T^2=\sum_{i=0}^3 v_i x^i+O(x^4)\) gives
+\begin{align*}
+ v_0&=4W,\qquad v_1=4W's_1,\qquad
+ v_2=4W's_2+2W''s_1^2+P_2'',\\
+ v_3&=4W's_3+4W''s_1s_2+(2/3)W'''s_1^3+P_2'''s_1 .
+\end{align*}
+Thus the coefficients of \(1,x,x^2,x^3\) in \(Y(x)\) are
+\(\sum_{j=0}^i g_{i-j}v_j\) for \(i=0,1,2,3\).
+The first two are \(c,A\) by \eqref{eq:constants} and \eqref{eq:A}.
+These formulas specify \(B_1,C_1\) exactly.
+
+\subsection*{Rational enclosures}
+
+For the sign checks take the rational endpoints
+\[
+ l=3.59351196944742608,\qquad r'=3.59351196944742609 .
+\]
+With \(S_{36}(z)=\sum_{i=0}^{36}z^i/i!\),
+\[
+ S_{36}(l)>\frac{4+3l}{4-l},\qquad
+ S_{36}(r')+\frac{(r')^{37}}{37!(1-r'/38)}
+    <\frac{4+3r'}{4-r'} .
+\]
+The positive Taylor remainder is bounded by the geometric tail
+used here, so \(l<z_*<r'\).
+For \(q_*=1/z-1/4\), \(v_*=q_*(1+q_*)\), use
+\begin{align*}
+ W&=1/z^2-v_*,&
+ W'&=-2/z^3+v_*(1+2q_*),\\
+ W''&=6/z^4-v_*(1+6v_*),&
+ W'''&=-24/z^5+v_*(1+2q_*)(1+12v_*).
+\end{align*}
+These identities follow by differentiating first and substituting
+\((e^z-1)^{-1}=q_*\) at the root. Starting from \([l,r']\),
+bound each sum by adding endpoints and each product by the least
+and greatest of its four endpoint products. For a reciprocal use
+the reversed endpoint reciprocals of an interval excluding zero.
+In order compute \(W\) and its derivatives, then \(P_2\) and its
+derivatives from \eqref{eq:psi}, then the \(s_i,v_i\), and finally
+\eqref{eq:order}. This yields the following outward bounds,
+without feeding the rounded entries back into subsequent lines.
+\begin{center}
+\begin{tabular}{@{}lrr@{\qquad}lrr@{}}
+\toprule
+ & Lower & Upper & & Lower & Upper\\
+\midrule
+\(A\)&\(-0.022891\)&\(-0.022890\)&\(H\)&\(0.08327\)&\(0.08328\)\\
+\(B_1\)&\(-10.861\)&\(-10.860\)&\(p_+\)&\(135.70\)&\(135.71\)\\
+\(C_1\)&\(-145\)&\(-144.99\)&\(G\)&\(3272\)&\(3273\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+This proves Lemma~\ref{lem:series} and \eqref{eq:G}.
+
+\subsection*{Reproducing the finite examples}
+
+The accompanying \texttt{check.py} uses integer and rational
+arithmetic with outward rounding. It checks \eqref{eq:pn} by
+multiplication, compares coefficient lists with \eqref{eq:def}
+and recovers \eqref{eq:gapseries} by interpolation of the three
+cubics. It uses a narrower interval for \(z_*\) for the illustrative
+decimals. For \(p_-=-t\) one can compare
+\[
+ \frac{-A}{\tau(-t)}
+ =(-A)\frac uc\frac{(u/d)^t-1}{1-(c/d)^t}
+\]
+with one by the positive Taylor series for the exponential and
+\(\log v=2\sum_{n\ge0}w^{2n+1}/(2n+1)\),
+\(w=(v-1)/(v+1)\), with geometric remainder bounds.
+
+For the example at \(j=353\) and the finite slope comparisons, take
+\(q=e^{-t}\) and assign sign \(+1\) to the exponents
+\(1,1,2,2,3,4\), sign \(-1\) to \(7,8\) and \(b+i,\ i\in I\).
+With multiplicities and these signs \(\epsilon_k\), the mean
+and variance are respectively
+\[
+ \sum_k\epsilon_k\frac{k q^k}{1-q^k},\qquad
+ \sum_k\epsilon_k\frac{k^2 q^k}{(1-q^k)^2}.
+\]
+Bisect in \(0<q<1\) using strict increase of the mean.
+Interval substitution in the second expression and multiplication
+by the exact gap give bounds for \(Y\).
+For the slopes use \eqref{eq:UZ} and \eqref{eq:secants} at the
+specified integer orders. The finite checks give no upper bound
+on \(K_*\).
+
+\subsection*{Adding a fourth vector}
+
+Consider just the three vectors \(y_b,y_{b+6},y_{b+12}\) for
+\(b=132000\). These have \(X_b>X_{b+6}>X_{b+12}>u\) and
+\(Y_b<Y_{b+6}<Y_{b+12}<c\). The preceding rational bounds give
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+\(p\) & \(10^{12}(s_{b+6}-s_b)\)
+      & \(10^8(\rho_{b+12}-s_{b+6})\)\\
+\midrule
+135 & \((10.62,10.63)\) & \((-6.89,-6.88)\)\\
+136 & \((67.96,67.97)\) & \((56.12,56.13)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At order \(135\) each of the three vectors can be selected uniquely,
+but adjoining \(y_\infty\) makes \(y_{b+12}\) unsupported.
+At order \(136\) all four can be selected uniquely. This comparison
+uses just the displayed slopes and does not assume the example is
+beyond the unknown cutoff \(K_*\).
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{BKS}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem[BKS]{BKS}
+S.~C.~Billey, M.~Konvalinka and J.~P.~Swanson,
+\emph{Tableau posets and the fake degrees of coinvariant algebras}.
+\href{https://doi.org/10.1016/j.aim.2020.107252}{Adv.\ Math.\
+\textbf{371} (2020), 107252}. Numbering as in
+\href{https://arxiv.org/pdf/1809.07386v2}{arXiv:1809.07386v2}.
+
+\bibitem[HPR]{HPR}
+S.~Helfrich, K.~Prinz and S.~Ruzika,
+\emph{The weighted \(p\)-norm weight set decomposition for
+multiobjective discrete optimization problems}.
+\href{https://doi.org/10.1007/s10957-024-02481-8}{J.\ Optim.\ Theory
+Appl.\ \textbf{202} (2024), 1187--1216}.
+
+\bibitem[Li]{Li}
+D.~Li, \emph{Convexification of a noninferior frontier}.
+\href{https://doi.org/10.1007/BF02192028}{J.\ Optim.\ Theory Appl.\
+\textbf{88} (1996), 177--196}.
+
+\bibitem[N]{N}
+\emph{Sharp interior log-concavity for individual \(q\)-super
+Narayana polynomials}, companion paper.
+\href{https://github.com/zheng-2526/q-polynomial-coefficients/tree/bdc65c84155aa3e9beaf783167aff3bd77a6388b/narayana-curvature}{Manuscript and source}.
+
+\bibitem[NS1]{NSe}
+F.~Neussel and O.~Stein, \emph{Efficiency-preserving transformations
+in multiobjective optimization: characterizations and effect on
+trade-off bounds}.
+\href{https://doi.org/10.1007/s10957-026-03103-1}{J.\ Optim.\ Theory
+Appl.\ \textbf{211} (2026), article~4}.
+
+\bibitem[NS2]{NSs}
+F.~Neussel and O.~Stein, \emph{On supportedness-promoting image
+space transformations in multiobjective optimization}.
+\href{https://doi.org/10.1080/02331934.2026.2680422}{Optimization
+\textbf{75}(16) (2026), 4267--4289}.
+
+\bibitem[R]{R}
+B.~Reynolds, \emph{Variance and local log-concavity of
+Poisson--binomial laws}, preprint (2026).
+\href{https://doi.org/10.5281/zenodo.23137930}{Zenodo~23137930}.
+\href{https://brettreynolds.ca/variance-scaled-turan.pdf}{Author's PDF}.
+
+\bibitem[RT]{RT}
+A.~Rodelet--Causse and L.~Tevlin,
+\emph{\(q\)-Super Catalan numbers: combinatorial identities, generating
+functions, and Narayana refinements}.
+\href{https://doi.org/10.1016/j.aam.2025.102911}{Adv.\ Appl.\ Math.\
+\textbf{169} (2025), 102911}. Numbering as in
+\href{https://arxiv.org/pdf/2505.09821v1}{arXiv:2505.09821v1}.
+
+\bibitem[SW]{SW}
+A.~Saumard and J.~A.~Wellner,
+\emph{Log-concavity and strong log-concavity: a review}.
+\href{https://doi.org/10.1214/14-SS107}{Statist.\ Surv.\
+\textbf{8} (2014), 45--114}. Numbering as in
+\href{https://arxiv.org/pdf/1404.5886v1}{arXiv:1404.5886v1}.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 # Coefficients of q-polynomials
 
-The generating polynomial for partitions in an $m\times m$ square appears as $T_{m,0}$, $F_{m,0,0}$ and $G(m,m)$ in the three papers below.
+The generating polynomial for partitions in an $m\times m$ square appears as $T_{m,0}$, $F_{m,0,0}$ and $G(m,m)$ in the first three papers below.
 
 ## Multiplier widths for q-super Catalan polynomials
 
@@ -42,3 +42,17 @@ Let $G(h,w)$ count partitions by size in an $h\times w$ rectangle, with $1\le h\
 Set $H=\lfloor\deg R/2\rfloor$ and extend the coefficients by zero. Then $R$ is unimodal exactly when $R_H\ge R_{H-1}\ge R_{H-2}$.
 
 Both comparisons matter. For $(h,w,d)=(4,27,28)$ and $Q=1+(1+t)q+q^2$ with $t\ge0$, they give the lower and upper bounds in $1/2\le t\le4$, respectively.
+
+## Second sharp constants for q-super Narayana polynomials
+
+[Paper (PDF)](narayana-second/second.pdf "Second sharp constants for the Turán gap of individual q-super Narayana polynomials") · [Definitions and checks](narayana-second/README.md)
+
+Exclude $(m,a)=(0,2),(2,2)$ and, for $(m,a)=(2,1)$, the two positions one step from the center. As the minimum distance $K$ from both ends grows, the infimum of the relative Turán gap times the variance tends to $8/75$ with the original variance and to $c=0.082903456\ldots$ with the variance after tilting to mean $j$.
+
+For all sufficiently large $K$, the tilted product falls below $c$ exactly when $(m,a)=(4,2)$, $6\mid b$ and the nearer end is $b-1$ steps away. The minimum occurs at the two reflected positions for $b=6\lceil(K+1)/6\rceil$.
+
+## [Sparse critical ties for q-super Catalan polynomials](critical-ties/)
+
+[Paper](critical-ties/ties.pdf) · [TeX](critical-ties/ties.tex) · [Exact examples](critical-ties/check.py)
+
+The two [multiplier width bounds](super-catalan-widths/) differ exactly when the lower middle coefficient of $(1+q^N)T_{m,s}$ equals its predecessor at a prescribed shift $N$. For every $\varepsilon>0$, there are $O_\varepsilon(m^\varepsilon)$ such ties per row and $O_\varepsilon(X^{1/2+\varepsilon})$ in total for $31\le m\le X$, $0\le s\le m$. For fixed $K>0$ and sufficiently large $m$, the same equality at any shift $0\le d\le K m^{3/2}\sqrt{\log m}$ forces $d=N$. Whether a critical tie ever occurs remains open.
