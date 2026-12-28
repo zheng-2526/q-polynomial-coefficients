@@ -1,0 +1,1350 @@
+% Map the scalable math glyphs left unmapped by some pdfTeX distributions.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=158mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{183249}
+\definecolor{teal}{HTML}{00665D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={Comparison factors for logarithmic zeros of little q-Jacobi polynomials at different bases}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Logarithmic zeros of little \(q\)-Jacobi polynomials}
+\fancyhead[R]{\small\color{ink}Comparison at different bases}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 0.8ex minus 0.4ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus 0.7ex minus 0.3ex}{0.85ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Om}{\mathcal D}
+\newcommand{\dlog}{\frac{d}{dt}\log}
+\newcommand{\qb}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\newcommand{\st}{^{*}}
+\newcommand{\ph}{\varphi}
+\newcommand{\arx}[1]{\href{https://arxiv.org/pdf/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Comparison factors for logarithmic zeros of\\[3pt]
+little \(q\)-Jacobi polynomials at different bases}
+\end{center}
+
+\begin{abstract}
+We compare the ordered exponents \(S_i\) of the zeros \(X_i=q^{S_i}\)
+at two bases \(q_1<q_2\). With \(A=aq\) fixed, how small a factor
+can multiply \(W=A(1-bq)/(-\log q)\) at the second base while increasing
+every exponent, uniformly in \(A,W\)?
+We bound this factor from above by estimating the change of the
+interaction in the root equations, and from below by expanding each
+exponent near a degenerate lattice configuration.
+In every degree we give a scalar test for the lower bound from the
+largest exponent to be optimal. In degree two we determine the exact
+factor for each exponent separately. The comparisons include alternative
+\(q\)-Charlier polynomials and extend to Meixner and Charlier zeros at
+\(q_2=1\).
+\end{abstract}
+
+\section{The comparison problem}\label{sec:main}
+Moving the base of a geometric lattice changes both the polynomial and
+the scale on which we measure the positions of its zeros. For example,
+to increase a given exponent when passing from \(q^2\) to \(q\), one
+must make the new zero smaller than the square root of the old one.
+We seek estimates that are uniform in two shape parameters.
+
+Fix an integer \(n\ge1\). For \(0<q<1\) put
+\[
+ t=-\log q,\qquad 0\le A<1,\qquad W>0,\qquad T=A-tW .
+\]
+Write \((u;q)_k=\prod_{h=0}^{k-1}(1-uq^h)\) and use the convention that
+empty products are one. Our polynomial, with constant term one, is
+\begin{equation}\label{eq:P}
+ P_n(X;q,A,W)=\sum_{k=0}^n
+ \frac{(q^{-n};q)_k(Tq^{n-1};q)_k}{(q;q)_k(A;q)_k}(qX)^k .
+\end{equation}
+For \(A>0\) this is the little \(q\)-Jacobi polynomial \(p_n(X;a,b\mid q)\)
+of \cite[\S3.12]{KS}, with
+\begin{equation}\label{eq:shape}
+ a=A/q,\qquad b=(1-tC)/q,\qquad C=W/A .
+\end{equation}
+This covers \(0<aq<1,\ bq<1\), including negative \(b\).
+At \(A=0\) we keep \(W>0\) independent. We then have the alternative
+\(q\)-Charlier polynomial with parameter \(tW/q\) in \cite[\S3.22]{KS}.
+We order the zeros and define their exponents by
+\[
+ 1>X_1>\cdots>X_n>0,\qquad X_i=q^{S_i(q,A,W)} .
+\]
+Thus \(S_1<\cdots<S_n\), and \(S_n\) corresponds to the smallest zero.
+
+At \(q=1\) let \(S_i(1,A,W)\) be the \(i\)-th zero in increasing order of
+\begin{equation}\label{eq:F}
+ F_n(s;A,W)=\sum_{k=0}^n \binom nk
+ \frac{(A-1)^k f_k(s)}{\prod_{r=0}^{k-1}(W+Ar)},\qquad
+ f_k(s)=\prod_{r=0}^{k-1}(s-r).
+\end{equation}
+This is a Meixner polynomial with parameters \((W/A,A)\) for \(A>0\)
+and a Charlier polynomial with parameter \(W\) for \(A=0\).
+Section~\ref{sec:zeros} justifies the ordering and the continuous endpoint.
+
+\subsection{Uniform factors}
+Fix \(0<q_1<q_2\le1\) and write \(t_a=-\log q_a\) for \(a=1,2\).
+Call \(\rho>0\) admissible for index \(i\) if
+\begin{equation}\label{eq:comparison}
+ S_i(q_1,A,W)<S_i(q_2,A,\rho W)
+ \qquad\text{for all \(0<A<1,\ W>0\)} .
+\end{equation}
+Call it admissible for all indices if this holds for \(1\le i\le n\).
+A second version of the problem requires \eqref{eq:comparison} only at
+\(A=0\), for every \(W>0\). All the bounds and optimality statements
+below hold for the two problems separately. The factor is independent of
+the shape parameters. For \(A>0\) it multiplies \(C\) by the same amount.
+Our comparisons vary \(a,b\) as prescribed by \eqref{eq:shape}.
+
+Introduce the functions
+\[
+ H_k(q)=\frac{1-q^k}{k(-\log q)}\quad(k\ge1),\qquad
+ H_0(q)=H_k(1)=1,\qquad [n]_q=\sum_{h=0}^{n-1}q^h .
+\]
+For \(1\le i\le n\) set
+\begin{equation}\label{eq:factors}
+ D_i(q)=q^{n-1+n-i}\frac{H_i(q)}{H_{n-i}(q)H_{n-i+1}(q)},
+ \qquad K_i(q)=\left(\prod_{j=i}^n D_j(q)\right)^{1/(n-i+1)} .
+\end{equation}
+For any positive function \(B\) of the base, abbreviate
+\(B\st=B(q_1)/B(q_2)\). The \(D_i\) come from individual equations
+for the roots. Their successive geometric means \(K_i\) arise from
+the displacements of the roots themselves.
+
+\begin{theorem}[Bounds in every degree]\label{th:bounds}
+If \(0\le A_1\le A_2<1\) and \(W_1,W_2>0\), then
+\begin{equation}\label{eq:upper}
+ \frac{W_2}{W_1}\ge U_n:=\max_{1\le j\le n}D_j\st
+ \quad\Longrightarrow\quad
+ S_i(q_1,A_1,W_1)<S_i(q_2,A_2,W_2)\quad(1\le i\le n).
+\end{equation}
+For \(n>1\), \(U_n<(q_1/q_2)^{n-1}\). Every factor admissible
+for index \(i\) must satisfy \(\rho\ge K_i\st\). In particular, writing
+\(\rho_{\inf}\) for the infimum of factors admissible for all indices,
+\begin{equation}\label{eq:bounds}
+ \rho_0:=D_n\st=\left(\frac{q_1}{q_2}\right)^{n-1}
+ \frac{[n]_{q_1}}{[n]_{q_2}}
+ \ \le\ \max_i K_i\st\ \le\ \rho_{\inf}\ \le\ U_n .
+\end{equation}
+For \(n=1\) the least admissible factor is \(1\).
+\end{theorem}
+
+\subsection{Two sharp conclusions}
+The simplest lower bound \(\rho_0\) uses only the largest exponent.
+The following criterion tests whether this single bound suffices for
+every index. For \(n\ge2\) put
+\begin{equation}\label{eq:R}
+ \R_n(t)=\frac{t}{\sinh t}\,\frac{n}{n-1}\,
+               \frac{1-e^{-(n-1)t}}{1-e^{-nt}}\quad(t>0),
+ \qquad \R_n(0)=1 .
+\end{equation}
+
+\begin{theorem}[When the largest exponent determines the factor]\label{th:test}
+Let \(n\ge2\). The factor \(\rho_0\) is admissible for all indices,
+and hence is the least such factor, if and only if
+\begin{equation}\label{eq:test}
+ \boxed{\ \R_n(t_1)\le\R_n(t_2).\ }
+\end{equation}
+If the test fails, every factor admissible for all indices satisfies
+\[
+ \rho\ \ge\ K_{n-1}\st
+   =\rho_0\sqrt{\R_n(t_1)/\R_n(t_2)}>\rho_0 .
+\]
+For fixed \(q_1\), the test holds for every \(q_2\in(q_1,1]\) exactly
+when \(t_1\ge\tau_n\), where \(\tau_n\) is the unique positive solution
+of \(\R_n(t)=1\). These thresholds decrease strictly with \(n\) and satisfy
+\begin{equation}\label{eq:tau}
+ \tau_n<\min\{2,\sqrt{6/(n-1)}\},\qquad
+ \tau_n=\sqrt{\frac6n}\left(1+\frac{7}{20n}+O(n^{-2})\right).
+\end{equation}
+\end{theorem}
+
+For example, \(n\ge1+6/t_1^2\) suffices uniformly in \(q_2\).
+For \((q_1,q_2)=(q^2,q)\), the exact test becomes \(q^n\le(1-q)/(1+q)\).
+At \(q=3/4\) this holds precisely from degree seven onwards among
+\(n\ge2\). Section~\ref{sec:examples} gives an explicit reversal when the
+test fails.
+
+\begin{theorem}[Degree two]\label{th:two}
+For \(n=2\), a factor is admissible for index \(i\) if and only if
+\(\rho\ge K_i\st\), where
+\begin{equation}\label{eq:Ktwo}
+ K_1(q)=q^{3/2}\sqrt{\frac{-\log q}{1-q}},\qquad
+ K_2(q)=\frac{q(1+q)}{2},\qquad K_1(1)=K_2(1)=1 .
+\end{equation}
+The least factor for both indices is \(\max\{K_1\st,K_2\st\}\).
+For each \(i\), the derivative of \(S_i\) with respect to \(q\) is
+strictly positive on \(0<q<1\) with \(A\) and \(WK_i(q)\) held fixed.
+\end{theorem}
+
+For \(n\ge3\) when \eqref{eq:test} fails, the lower and upper bounds
+\(\max_iK_i\st\) and \(U_n\) are distinct. Indeed \(D_n\st<U_n\)
+and every geometric mean includes \(D_n\st\). The optimal factor in
+that region remains undetermined here.
+
+\subsection{Background and method}
+For the fixed lattice, Castillo, Rafaeli and Suzuki
+\cite[Theorem 2.1 and Propositions 3.13--3.14]{CRS} give a discrete
+Stieltjes method and shape monotonicity. Mart\'inez-Finkelshtein,
+Morales and Perales \cite[Theorems 3.1, 3.2 and 3.6]{MMP} treat
+monotonicity, spacing and interlacing. We include proofs of the facts we
+need. Our root equations are real logarithms of a specialization of the
+Bethe equations in Wiegmann and Zabrodin \cite[(39)]{WZ}.
+Varying \(q\) differentiates the interaction itself.
+We estimate this additional term at arbitrary separated positions in
+Section~\ref{sec:rows}, then use the bound for each equation at the
+same two endpoints.
+
+Section~\ref{sec:lower} relates the necessary factors to classical
+degenerations of \(q\)-Laguerre polynomials studied in \cite{GM,DGM}.
+Section~\ref{sec:test} reduces the sufficient test to the last two
+equations. In degree two we use the coupling between equations to
+obtain the sharper componentwise result in Section~\ref{sec:two}.
+Section~\ref{sec:powers} gives the optimal pure power, endpoint
+comparisons and a count of crossings. Appendix~\ref{app:peixoto}
+explains a partial overlap with Peixoto's criterion for symmetric
+recurrences \cite{Peixoto}. Appendix~\ref{app:energy} records a convex
+energy representation.
+
+
+\section{Zeros, spacing and the limiting lattice}\label{sec:zeros}
+
+\begin{lemma}\label{lem:zeros}
+For \(0<q\le1\), the vector \(S=(S_1,\ldots,S_n)\) belongs to the
+open convex set
+\[
+ \Om=\{s\in\mathbb R^n:s_1>0,\ s_{i+1}-s_i>1\ (1\le i<n)\}.
+\]
+All the zeros defining \(S\) are simple. For \(q<1\) each \(S_i\)
+is real analytic in \((q,A,W)\), including a local analytic extension
+across \(A=0\) at \(W>0\). The same shape regularity holds at \(q=1\).
+As \(q\uparrow1\), \(A\to A_*<1\) and \(W\to W_*>0\) finite,
+\(S_i(q,A,W)\to S_i(1,A_*,W_*)\).
+\end{lemma}
+
+\begin{proof}
+\emph{A symmetric difference operator.}
+For \(q<1\) write \(a_+(X)=(A-TX)/q\) and define
+\[
+ Lf(X)=
+ \frac{a_+(X)(f(qX)-f(X))+(1-X)(f(X/q)-f(X))}{X}.
+\]
+Then \(L1=0\), and \(LX^k=u_kX^{k-1}-\lambda_k X^k\) for \(k\ge1\),
+where
+\[
+ u_k=(q^{-k}-1)(1-Aq^{k-1}),\qquad
+ \lambda_k=(q^{-k}-1)(1-Tq^{k-1}).
+\]
+With \(\lambda_0=0\), for \(l>k\ge0\) we have
+\[
+ \lambda_l-\lambda_k=(q^{-l}-q^{-k})(1-Tq^{l+k-1})>0 .
+\]
+The ratio of consecutive coefficients in \eqref{eq:P} is
+\(-(\lambda_n-\lambda_k)/u_{k+1}\), \(0\le k<n\).
+Thus \(LP_n=-\lambda_nP_n\). Throughout this argument all lower
+degrees use the same \(A,T\).
+
+On the support \(q^h\), \(h=0,1,\ldots\), take weights
+\[
+ \omega_0=1,\qquad
+ \frac{\omega_{h+1}}{\omega_h}=\frac{A-Tq^h}{1-q^{h+1}} .
+\]
+The numerator \(A(1-q^h)+tWq^h\) is positive and the ratio tends
+to \(A<1\). The weights are summable. They satisfy
+\(\omega_h a_+(q^h)q^{-h}=\omega_{h+1}(1-q^{h+1})q^{-h-1}\).
+On truncating the symmetry identity for \(L\) at \(h=N\), only the term
+\[
+ \omega_N a_+(q^N)q^{-N}
+ \bigl(f(q^N)g(q^{N+1})-f(q^{N+1})g(q^N)\bigr)
+\]
+remains. It is \(O(\omega_N)\) for fixed polynomials \(f,g\).
+Consequently \(L\) is symmetric, and its distinct eigenvalues give
+orthogonality of \(P_n\) to all lower degrees.
+
+\emph{Location and separation.}
+If \(P_n\) had fewer than \(n\) sign changes in \((0,1)\), its
+product with the monic polynomial having one simple zero at each
+sign change would have constant weak sign on the support and be
+nonzero somewhere. This contradicts orthogonality. Thus the \(n\)
+zeros are simple and interior. Between any two consecutive zeros
+there is a support point strictly inside the gap. Otherwise
+\(P_n(X)^2/((X-X_i)(X-X_{i+1}))\), interpreted as a polynomial,
+would be nonnegative and nonzero somewhere on the support, with
+weighted sum zero. Hence every \((S_i,S_{i+1})\) contains an integer.
+
+The equation at a root reads
+\begin{equation}\label{eq:shift}
+ (1-X_i)P_n(X_i/q)=-a_+(X_i)P_n(qX_i).
+\end{equation}
+Both \(1-X_i\) and \(a_+(X_i)\) are positive. If either shifted value vanished,
+both would vanish and iteration towards zero would give infinitely
+many zeros. Thus no two exponents differ by one. If some gap were
+less than one, take the first such gap, starting at \(S_i\).
+There is no exponent in \((S_i-1,S_i)\), and there is exactly one in
+\((S_i,S_i+1)\). Two there would require two distinct integers in
+an open unit interval. The two shifted values in \eqref{eq:shift}
+would then have the same sign, a contradiction.
+
+\emph{The upper endpoint.}
+The normalization \(Y_h=P_n(q^h)/P_n(1)\) is well defined.
+Starting at \(Y_0=1\), we have
+\begin{equation}\label{eq:grid}
+ a_+(q^h)(Y_{h+1}-Y_h)+(1-q^h)(Y_{h-1}-Y_h)
+   =-q^h\lambda_n Y_h
+\end{equation}
+with the backward term omitted at \(h=0\).
+Divide by \(t\) and take the limits in the lemma. The two coefficients
+on the left tend to \(A_*h+W_*,h\), and that on the right tends to
+\(-n(1-A_*)\). Since the first coefficient has positive limit,
+\(Y_h\) converges for each fixed \(h\) by induction.
+
+Write \(A,W\) for the limiting parameters in the next calculation.
+On \(f_k\) from \eqref{eq:F} the limiting operator acts by
+\begin{align*}
+ &(As+W)\big(f_k(s+1)-f_k(s)\big)+s\big(f_k(s-1)-f_k(s)\big)\\
+ &\hspace{20mm}=-k(1-A)f_k(s)+k\big(W+A(k-1)\big)f_{k-1}(s)
+ \qquad(k\ge1).
+\end{align*}
+It annihilates constants. Substitution gives precisely \(F_n\) as
+the eigenpolynomial with value one at zero, so \(Y_h\to F_n(h;A_*,W_*)\).
+The limiting weights have successive ratios \((Ah+W)/(h+1)\).
+The same symmetry argument applies since their tails absorb any
+fixed power of \(h\). Orthogonality and the sign-change argument on
+\((0,\infty)\) give \(n\) positive simple zeros.
+
+To pass from nodes to real positions, interpolate
+\(P_n(1-tu)/P_n(1)\) as a polynomial in \(u\) at the \(n+1\) points
+\(u_h=(1-q^h)/t\), \(0\le h\le n\). Their limits \(h\) are distinct.
+The interpolation matrix therefore has invertible limit and the
+coefficients converge to those of \(F_n\). Now \((1-q^s)/t\to s\)
+uniformly on compact intervals. Using a disjoint sign-changing
+interval about each limiting zero gives convergence in order.
+The gaps at the endpoint are at least one. Equality would propagate
+zeros to the right by the limiting equation at the larger zero, since
+\(As+W>0\) there. This is impossible. Finally simplicity and the
+analytic implicit function theorem give the stated regularity.
+\end{proof}
+
+For the classical scaling of alternative \(q\)-Charlier polynomials
+see \cite[(5.22.1)]{KS}, where our parameter \(tW/q\) corresponds
+to \(a(1-q)\) with \(a\to W_*\). For fixed \(A>0,C>0\), the
+Meixner limit also follows directly from the terminating
+transformation \cite[(2.2), (2.6)]{KO}. In that notation take
+\(a=A,\ b=1-tC\), and divide by the value at lattice index zero.
+The factors \((q^{-n};q)_k/(q;q)_k\) and
+\((q^{-s};q)_k/(b;q)_k\) tend respectively to
+\((-1)^k\binom nk\) and \((-1)^kf_k(s)/\prod_{r<k}(C+r)\),
+where the product starts at zero. The remaining factor tends to
+\((-1)^k(1-A)^k/A^k\), giving \eqref{eq:F} at \(W=AC\).
+The transformation extends from integer \(s\) by polynomial identity in
+\(q^s\), since \(q^{ks}(q^{-s};q)_k=\prod_{r=0}^{k-1}(q^s-q^r)\).
+
+
+\section{Comparison of the root equations}\label{sec:rows}
+\subsection{The equations and their Jacobian}
+For \(|d|>1\), \(s>0\) and \(t>0\), let
+\[
+ I_t(d)=\log\frac{1-e^{-t(d-1)}}{1-e^{-t(d+1)}},\qquad
+ V(s)=\frac{Wt}{e^{ts}-1},\qquad h(s)=\frac{V(s)}{A+V(s)} .
+\]
+At negative \(d\) the logarithm is taken of the whole positive ratio.
+For a configuration \(s\in\Om\) put \(d_{ij}=s_i-s_j\) and
+\begin{equation}\label{eq:E}
+ E_i(s;q,A,W)=\sum_{j\ne i} I_t(d_{ij})-\log(A+V(s_i)).
+\end{equation}
+At \(s=S\) we have \(E=0\). Indeed the factor corresponding to \(X_i\)
+in \(-P_n(X_i/q)/P_n(qX_i)\) contributes \(q^{-1}\). Each other
+factor contributes \(\exp I_t(d_{ij})\). Equation~\eqref{eq:shift}
+cancels the same \(q^{-1}\) on the right. Equivalently, in
+\cite[(39)]{WZ} take the square of the base there equal to \(q\).
+The coefficient ratio \(q(1-X_i)/(A-TX_i)\) is then \(q\) times
+the reciprocal of our interaction product. For \(q=1\), use the
+continuous limits
+\[
+ I_0(d)=\log\frac{d-1}{d+1},\qquad V(s)=W/s .
+\]
+Lemma~\ref{lem:zeros} gives \(E(S;1,A,W)=0\).
+
+The derivative with respect to distance is even and positive,
+\begin{equation}\label{eq:Id}
+ I_t'(d)=t\left(\frac{1}{e^{t(d-1)}-1}
+                -\frac{1}{e^{t(d+1)}-1}\right)>0 ,
+ \qquad I_0'(d)=\frac{2}{d^2-1}.
+\end{equation}
+Write \(k(s)=t/(1-q^s)\), with \(k(s)=1/s\) at \(q=1\).
+The Jacobian \(J=E_s\) has off-diagonal entries \(-I_t'(d_{ij})\)
+and row sums \(h(s_i)k(s_i)>0\).
+Every real matrix \(M\) with nonpositive off-diagonal entries and
+positive row sums has the following property. If \(Mu>0\) componentwise
+then \(u>0\), since a nonpositive minimum \(u_i\) would imply
+\((Mu)_i\le u_i\sum_j M_{ij}\le0\).
+The same argument with a negative minimum shows that \(Mu\ge0\)
+implies \(u\ge0\), so the kernel is trivial.
+These properties persist under averaging such matrices.
+Since \(E_A,E_W<0\) at fixed positions, differentiation of \(E(S)=0\)
+gives
+\begin{equation}\label{eq:shapeDeriv}
+ \partial_A S_i>0,\qquad \partial_W S_i>0
+ \quad (0<q\le1).
+\end{equation}
+Here \(A,W\) are independent and the derivative at \(A=0\) uses the
+extension of Lemma~\ref{lem:zeros}.
+
+\subsection{The derivative of the interaction}
+In the rest of this section \(t>0\). Put
+\[
+ \psi(u)=\psi_t(u)=\frac{u}{e^{tu}-1},\quad \psi(0)=1/t,\qquad
+ \ph(d)=\psi(d-1)-\psi(d+1),\quad g(s)=s+\psi(s)-\psi(0).
+\]
+At fixed distance \(\partial_t I_t(d)=\ph(d)\).
+Along any positive differentiable path \(W(t)\) write
+\(\lambda=d\log W/dt\). At fixed \(A,s\), with \(h_i=h(s_i)\),
+\begin{equation}\label{eq:res}
+ \frac{1}{h_i}\frac{d E_i}{dt}
+ =\frac{1}{h_i}\sum_{j\ne i}\ph(d_{ij})+g(s_i)-\lambda .
+\end{equation}
+This follows from \(d\log V(s_i)/dt=\lambda-g(s_i)\).
+In particular, if \(r\) denotes this partial variation of \(E\)
+\emph{before} division by \(h_i\), evaluated at \(s=S\), then
+\begin{equation}\label{eq:Jinv}
+ q\,\frac{dS}{dq}=J^{-1}r .
+\end{equation}
+
+We collect three elementary signs used below. For \(u>0\),
+\begin{equation}\label{eq:psi}
+ -\tfrac12<\psi'(u)<0,\qquad \psi''(u)>0,\qquad \psi'''(u)<0 .
+\end{equation}
+Indeed \(e^{-tu}>1-tu\) gives \(\psi'<0\).
+Writing \(v=tu/2\), \(\psi(u)+u/2=t^{-1}v\coth v\)
+is strictly increasing because \(\sinh v\cosh v>v\).
+We have \(\psi'(0)=-1/2\) and
+\[
+ \psi''(u)=\frac{t(v\coth v-1)}{2\sinh^2 v}>0,\qquad
+ \psi'''(u)=-\frac{2t^2e^{2p}}{(e^p-1)^4}
+       \bigl(p(2+\cosh p)-3\sinh p\bigr),\quad p=tu .
+\]
+The bracket is \(\sum_{\ell\ge2}(2\ell-2)p^{2\ell+1}/(2\ell+1)!\).
+Since \(\psi(-u)=u+\psi(u)\), for \(d\ge1\) we get
+\begin{equation}\label{eq:phi}
+ 0<\ph(d)<1,\qquad \ph(-d)=2-\ph(d)>1 .
+\end{equation}
+Also \(\ph(d)\) is strictly decreasing on \(d\ge1\).
+At contact \(d=\pm1\) these assertions concern only the continuous
+limits of \(\ph\).
+
+\subsection{A sharp estimate at fixed positions}
+\begin{lemma}\label{lem:row}
+For \(s\in\Om\), \(1\le i\le n\), and \(m=n-i\),
+\begin{align}
+ \frac{1}{h_i}\sum_{j\ne i}\ph(d_{ij})+g(s_i)&>L_i(t),\label{eq:row}\\
+ L_i(t)&=n-1+m+\psi(m)+\psi(m+1)-\psi(0)-\psi(i)
+       \notag\\
+       &=-\dlog D_i(e^{-t}).\label{eq:L}
+\end{align}
+If \(n>1\), then \(L_i(t)>n-1\). For \(n=1\), \(L_1(t)=0\).
+\end{lemma}
+
+\begin{proof}
+All terms of the interaction sum in \eqref{eq:row} are positive,
+so we may replace \(1/h_i\) by \(1\) for a lower bound.
+Write \(x=s_i-i+1>0\). Since \(s_j>j-1\), the contributions
+from the left satisfy
+\begin{align*}
+ g(s_i)+\sum_{j<i}\ph(d_{ij})
+ &\ge g(s_i)+\sum_{a=0}^{i-2}\ph(s_i-a)\\
+ &= i-1+x+\psi(x)-\psi(0)+\psi(x+1)-\psi(x+i)\\
+ &>i-1+\psi(1)-\psi(i).
+\end{align*}
+The equality telescopes. The derivative of its right side in \(x\) is
+\(1+\psi'(x)+\psi'(x+1)-\psi'(x+i)>0\), which justifies the
+last step even when \(i=1\).
+For \(j>i\), \(s_j-s_i>j-i\), and hence
+\[
+ \sum_{j>i}\ph(d_{ij})\ge\sum_{a=1}^m\ph(-a)
+ =2m+\psi(m)+\psi(m+1)-\psi(0)-\psi(1).
+\]
+Adding gives the stated expression for \(L_i\). Its logarithmic
+derivative representation follows from
+\(\dlog H_k(e^{-t})=\psi(k)-\psi(0)\), also for \(k=0\).
+The term \(\psi(1)-\psi(i)\) is strictly positive if \(i>1\),
+and each right-hand contribution \(\ph(-a)\) is greater than one.
+This proves the last assertions.
+\end{proof}
+
+\begin{proof}[Proof of the sufficient bound in Theorem~\ref{th:bounds}]
+Fix \(s\in\Om\). To compare row \(i\), keep \(A=A_1\) and take the path
+\[
+ W(t)=W_1D_i(q_1)/D_i(e^{-t}),\qquad t_2\le t\le t_1 .
+\]
+Then \(\lambda=L_i(t)\). By \eqref{eq:res} and Lemma~\ref{lem:row},
+\(E_i\) strictly decreases as \(q\) increases. If \(q_2=1\), first
+pass through any intermediate base to retain strictness, then use
+continuity. At the endpoint \(W(t_2)=W_1D_i\st\le W_2\).
+Increasing \(W\) to \(W_2\) and \(A\) to \(A_2\) can only decrease
+\(E_i\). Thus for all rows
+\begin{equation}\label{eq:roworder}
+ E(s;q_1,A_1,W_1)>E(s;q_2,A_2,W_2) .
+\end{equation}
+The paths can be chosen separately because we compare equation values
+at the same fixed positions, with common initial and final parameters.
+
+Let \(S^{(a)}=S(q_a,A_a,W_a)\). Substitution of \(S^{(1)}\) into
+\eqref{eq:roworder} gives \(E(S^{(1)};q_2,A_2,W_2)<0\).
+The segment from \(S^{(1)}\) to \(S^{(2)}\) lies in \(\Om\).
+Averaging the Jacobian at the second parameters along this segment
+gives a matrix \(M\) of the type described above and
+\[
+ M(S^{(2)}-S^{(1)})=-E(S^{(1)};q_2,A_2,W_2)>0 .
+\]
+Hence \(S^{(2)}>S^{(1)}\). Finally
+\(\log D_i\st=-\int_{t_2}^{t_1}L_i(t)\,dt\), so \(n>1\) gives the
+strict improvement in the theorem.
+\end{proof}
+
+There is a precise sense in which \eqref{eq:upper} exhausts this
+argument. For equal \(A\), the least \(W_2/W_1=\rho\) guaranteeing
+\eqref{eq:roworder} at \emph{every} configuration is \(U_n\), uniformly
+in either parameter domain. Indeed take \(A=0\) and
+\(s_j=j-1+j\epsilon\), \(\epsilon>0\). Then \(h_i=1\), and the left
+side of \eqref{eq:row} tends to \(L_i(t)\) as \(\epsilon\downarrow0\).
+At fixed \(W_1\) integrate \eqref{eq:res}, then change the final
+weight to \(\rho W_1\). The difference of row \(i\) in
+\eqref{eq:roworder} tends to
+\[
+ \int_{t_2}^{t_1}L_i(t)\,dt+\log\rho=\log(\rho/D_i\st).
+\]
+The integrands are uniformly bounded by \eqref{eq:phi} and
+\(0\le g(s_i)\le s_i\), including as \(t\downarrow0\).
+Thus a smaller ratio reverses some row, also at small positive \(A\)
+by continuity. Restricting the comparison to actual zeros may permit
+a smaller factor, as Theorem~\ref{th:two} illustrates.
+
+
+\section{Necessary factors from small displacements}\label{sec:lower}
+The obstruction for each index is visible at \(A=0\).
+We distinguish the two limits involved. If \eqref{eq:comparison}
+holds for \(0<A<1\), keep \(W>0\) fixed and take \(A\downarrow0\).
+This allows \(C=W/A\) to grow without bound. By continuity,
+\begin{equation}\label{eq:weak}
+ S_i(q_1,0,W)\le S_i(q_2,0,\rho W).
+\end{equation}
+In the boundary problem this already follows from the hypothesis.
+We may now let \(W\downarrow0\).
+
+\begin{lemma}\label{lem:small}
+For fixed \(0<q\le1\), \(1\le i\le n\) and \(m=n-i+1\),
+\begin{equation}\label{eq:small}
+ S_i(q,0,W)-(i-1)
+  =\frac{\binom nm}{(m-1)!}\bigl(WK_i(q)\bigr)^m+O(W^{m+1})
+   \qquad (W\downarrow0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(q<1\) let \(\qb{n}{k}=(q;q)_n/((q;q)_k(q;q)_{n-k})\).
+Expanding \eqref{eq:P} at \(A=0\) gives
+\begin{equation}\label{eq:expansion}
+ P_n(X;q,0,W)=\sum_{\ell=0}^n
+  (-tW)^\ell q^{\ell(\ell-1)}\qb{n}{\ell}X^\ell
+   \prod_{h=0}^{n-\ell-1}(1-q^{-h}X) .
+\end{equation}
+Indeed \((z;q)_k=\sum_{\ell=0}^k\qb{k}{\ell}q^{\binom\ell2}(-z)^\ell\)
+by induction. Apply this with \(z=-tWq^{n-1}\) in \eqref{eq:P}.
+For \(k=\ell+r\), use
+\mbox{\(\qb{n}{k}\qb{k}{\ell}=\qb{n}{\ell}\qb{n-\ell}{r}\)}.
+The power of \(q\) is \(\ell(\ell-1)+\binom r2+r(1-n+\ell)\).
+Sum over \(r\) by the same identity.
+
+Put \(s_0=i-1=n-m\). At \(X=q^{s_0}\) all terms with \(\ell<m\)
+vanish, and the first surviving term is
+\[
+ (-tW)^m q^{m(n-1)}\qb{n}{m}(q;q)_{n-m}.
+\]
+At \(W=0\) the product in the term \(\ell=0\) has simple zeros
+\(q^h\) for \(0\le h<n\). Its derivative in \(s\) at \(s=s_0\),
+\(X=q^s\), is
+\[
+ t(q;q)_{n-m}(-1)^{m-1}q^{-\binom m2}(q;q)_{m-1}.
+\]
+The implicit function theorem gives an analytic root at each such
+point, in the stated order for small \(W>0\). Factoring out the
+simple root, or dividing the negative of the first term by this
+derivative, gives the coefficient of \(W^m\) in the displacement,
+\begin{equation}\label{eq:coef}
+ t^{m-1}q^{m(n-1)+\binom m2}\frac{\qb{n}{m}}{(q;q)_{m-1}}
+ =\frac{\binom nm}{(m-1)!}\prod_{j=i}^n D_j(q).
+\end{equation}
+In fact the \(H\)-factors in the product give
+\((H_i\cdots H_n)/(H_1^2\cdots H_{m-1}^2 H_m)\),
+which yields the equality on inserting their definitions.
+
+At \(q=1\) multiply \eqref{eq:F} with \(A=0\) by \((-W)^n\) to obtain
+\[
+ \sum_{\ell=0}^n \binom n\ell(-W)^\ell f_{n-\ell}(s).
+\]
+At \(s_0\) the first surviving term is
+\(\binom nm(-W)^m(n-m)!\), and
+\(f_n'(s_0)=(n-m)!(-1)^{m-1}(m-1)!\). This proves the same formula
+with \(K_i(1)=1\).
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:bounds}]
+Subtract \(i-1\) in \eqref{eq:weak}, divide by \(W^m\), and use
+Lemma~\ref{lem:small}. Taking positive \(m\)-th roots gives
+\(\rho\ge K_i\st\). For \(i=n\), \eqref{eq:factors} gives
+\(K_n(q)=D_n(q)=q^{n-1}[n]_q/n\). This proves
+\eqref{eq:bounds}, including the assertion for \(n=1\).
+\end{proof}
+
+\subsection{Relation to negative integer orders}
+The identity after \cite[\S3.22]{KS} reads, in our normalization,
+\begin{equation}\label{eq:Lag}
+ \frac{P_n(q^s;q,0,W)}{(q;q)_n}
+  =L_n^{(s-n)}(tWq^{n-1};q).
+\end{equation}
+Here the argument \(Y=tWq^{n-1}\) is \((1-q)x\) in the conventions
+of Gupta and Muldoon \cite[(3.4)]{GM} and DeFazio, Gupta and Muldoon
+\cite[(12)]{DGM}. Indeed, with \(\alpha=s-n\), the coefficient
+formula in \cite[(12)]{DGM} gives
+\[
+ (q;q)_n L_n^{(\alpha)}(Y;q)
+  =\sum_{k=0}^n\qb{n}{k}(-Y)^k q^{k(k+\alpha)}
+       (q^{\alpha+k+1};q)_{n-k},
+\]
+which recovers \eqref{eq:expansion} and removes apparent singularities
+at negative integer orders. The zero of multiplicity \(m\) at
+\(Y=0,\ \alpha=-m\) is the degeneration in \cite[(13)--(15)]{DGM}.
+Solving locally for the order gives the displacement used above.
+
+For \(m=1\), the two bounds in \cite[(4.8)]{GM} already give the
+leading term for \(n\ge2\). In their variable \(x\) they squeeze
+\(q^{1+\alpha}x_1/(1-q^{1+\alpha})\) to \(1/(1-q^n)\) as
+\(\alpha\downarrow-1\), where \(x_1\) is the smallest zero.
+Consequently \(Y_1\sim t(\alpha+1)/[n]_q\). The zero tending to
+zero is simple at the limit, so \eqref{eq:Lag} gives
+\(S_n-(n-1)\sim Wq^{n-1}[n]_q\). Our use of the general coefficients
+in \eqref{eq:coef} is to identify the geometric means in the
+obstructions and test when they suffice globally.
+
+
+\section{A single test in every degree}\label{sec:test}
+
+\begin{proof}[Proof of Theorem~\ref{th:test}]
+\emph{Reduction to two rows.}
+From \eqref{eq:factors} we have
+\begin{equation}\label{eq:Rratio}
+ \frac{D_{n-1}(e^{-t})}{D_n(e^{-t})}
+ =e^{-t}\frac{H_{n-1}(e^{-t})}{H_2(e^{-t})H_n(e^{-t})}
+ =\R_n(t).
+\end{equation}
+Therefore \(K_{n-1}\st=(D_{n-1}\st D_n\st)^{1/2}
+=\rho_0\sqrt{\R_n(t_1)/\R_n(t_2)}\). Theorem~\ref{th:bounds}
+proves necessity and the lower bound when \eqref{eq:test} fails.
+
+To prove sufficiency we show that every adjacent ratio \(D_{j-1}\st/D_j\st\)
+is at most the final one \(D_{n-1}\st/D_n\st\). For \(k\ge0\) set
+\begin{equation}\label{eq:lambda}
+ \Lambda_k=\log\frac{H_k\st}{H_{k+1}\st}
+   =\int_{t_2}^{t_1}\!\big(\psi_t(k)-\psi_t(k+1)\big)\,dt .
+\end{equation}
+At \(t=0\) the difference has limit \(1/2\). By \eqref{eq:psi},
+\(-\psi_t'\) is strictly decreasing and strictly convex for positive
+arguments. Integrating it on \([k,k+1]\), then integrating in \(t\),
+shows that \(\Lambda_k\) is strictly decreasing and convex in \(k\).
+The argument extends to \(k=0\) by continuity.
+
+For \(0\le m\le n-2\) cancellation gives
+\begin{equation}\label{eq:adj}
+ \log\frac{D_{n-m-1}\st}{D_{n-m}\st}
+ =-(t_1-t_2)+\Lambda_{n-m-1}+\Lambda_m+\Lambda_{m+1}.
+\end{equation}
+For a convex sequence the drop over \(m\) steps is nonincreasing in the
+starting index. Since \(n-m-1\ge1\), this gives
+\[
+ \Lambda_{n-m-1}-\Lambda_{n-1}\le\Lambda_1-\Lambda_{m+1}.
+\]
+Together with \(\Lambda_m\le\Lambda_0\) this bounds \eqref{eq:adj}
+by its value at \(m=0\). Multiplication yields
+\[
+ \frac{D_{n-m}\st}{D_n\st}\le
+ \left(\frac{\R_n(t_1)}{\R_n(t_2)}\right)^m
+ \qquad (1\le m\le n-1).
+\]
+Under \eqref{eq:test}, \(U_n=D_n\st=\rho_0\).
+Theorem~\ref{th:bounds} now proves sufficiency.
+
+\emph{The threshold.}
+For \(k>0\) define
+\[
+ V_k(t)=\frac{d^2}{dt^2}\log H_k(e^{-t})
+       =\frac{1}{t^2}-\frac{k^2}{4\sinh^2(kt/2)},\qquad t>0 .
+\]
+It is positive and strictly increasing in \(k\) because
+\(\sinh z/z\) is strictly increasing for \(z>0\).
+Hence \eqref{eq:Rratio} gives
+\[
+ (\log\R_n)''=V_{n-1}-V_2-V_n<0 .
+\]
+The expansion \(\log H_k(e^{-t})=-kt/2+O_k(t^2)\) at zero
+gives \(\log\R_n(0)=0\) and right derivative \(1/2\).
+At infinity \(\log\R_n(t)\to-\infty\).
+Strict concavity gives exactly one positive zero \(\tau_n\).
+The minimum on \([0,t_1]\) is at an endpoint. Thus
+\eqref{eq:test} holds for every \(t_2\in[0,t_1)\) exactly when
+\(\log\R_n(t_1)\le0\), equivalently \(t_1\ge\tau_n\).
+In \eqref{eq:adj} with \(m=0\) the sole term depending on \(n\)
+is \(\Lambda_{n-1}\), which strictly decreases. In particular, taking
+\(t_2=0,\ t_1=\tau_n\) gives \(\R_{n+1}(\tau_n)<1\), proving
+\(\tau_{n+1}<\tau_n\).
+
+\emph{Bounds and expansion.}
+Since \(\sinh t>t+t^3/6\) for \(t>0\),
+\[
+ \R_n(t)<\frac{n}{(n-1)(1+t^2/6)} .
+\]
+This gives the square-root bound in \eqref{eq:tau}. For the other,
+put \(q=e^{-2}<3/22\), by summing the exponential series through
+degree six. Then \(7q+q^2+q^3<1\), so
+\(\R_2(2)=8q/((1-q)(1+q)^2)<1\). The strict decrease of \(\tau_n\)
+gives the claim for all \(n\).
+
+At \(t=c/\sqrt n\) for fixed \(c>0\),
+\[
+ \log\R_n(c/\sqrt n)=\frac{1-c^2/6}{n}+O_c(n^{-2}) .
+\]
+Indeed the two exponential terms inside the final quotient in
+\eqref{eq:R} are exponentially small in \(\sqrt n\), and
+\(\log(t/\sinh t)=-t^2/6+t^4/180+O(t^6)\).
+Taking \(c\) on either side of \(\sqrt6\) gives
+\(\tau_n\sim\sqrt{6/n}\), so those exponential terms remain negligible
+at \(\tau_n\). Expanding the logarithm of \eqref{eq:R} there gives
+\[
+ \frac{\tau_n^2}{6}=\frac1n+\frac1{2n^2}
+                   +\frac{\tau_n^4}{180}+O(n^{-3}).
+\]
+First this yields \(\tau_n^2=6/n+O(n^{-2})\), then substitution
+gives \(\tau_n^2/6=1/n+7/(10n^2)+O(n^{-3})\). Taking the positive
+square root proves \eqref{eq:tau}.
+\end{proof}
+
+For any fixed pair of bases the test, once true in a degree \(n\ge2\),
+remains true in every larger degree. This follows from the same
+decrease of \(\Lambda_{n-1}\) in \eqref{eq:adj}. For \((q_1,q_2)=(q^2,q)\)
+we obtain the exact simplification
+\begin{equation}\label{eq:square}
+ \frac{\R_n(2t)}{\R_n(t)}
+  =\frac{2q(1+q^{n-1})}{(1+q^2)(1+q^n)}
+  \ \le1\quad\Longleftrightarrow\quad q^n\le\frac{1-q}{1+q},
+ \qquad t=-\log q .
+\end{equation}
+The denominator minus the numerator is \((1-q)^2-q^n(1-q^2)\).
+
+
+\section{Optimal factors for the two individual zeros}\label{sec:two}
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+For \(n=2\), \eqref{eq:factors} gives
+\(D_1=q^2/H_2,\ D_2=qH_2/H_1\), hence \eqref{eq:Ktwo}.
+Theorem~\ref{th:bounds} proves necessity. We prove sufficiency by
+a separate path for each exponent.
+
+\subsection*{Coupling in the derivative}
+Use the notation of Section~\ref{sec:rows}, with \(A\) fixed,
+\(0<q<1\), and write
+\[
+ x=S_1,\qquad y=S_2,\qquad d=y-x>1,\qquad v=I_t'(d)>0 .
+\]
+We have \(0<h_2\le h_1\le1\). From \eqref{eq:res} and
+\eqref{eq:Jinv}, for \(\lambda=d\log W/dt\),
+\[
+ J=\begin{pmatrix}h_1k(x)+v&-v\\-v&h_2k(y)+v\end{pmatrix},\quad
+ \begin{aligned}
+ r_1&=2-\ph(d)+h_1(g(x)-\lambda),\\
+ r_2&=\ph(d)+h_2(g(y)-\lambda).
+ \end{aligned}
+\]
+As \(\det J>0\), inversion gives the signs of the two derivatives in \(q\) as those of
+\begin{equation}\label{eq:coupling}
+ r_1+\frac{v}{h_2k(y)}(r_1+r_2),\qquad
+ r_2+\frac{v}{h_1k(x)}(r_1+r_2),
+\end{equation}
+respectively. For \(0<\lambda<2\),
+\begin{equation}\label{eq:sum}
+ r_1+r_2\ge h_2\bigl(2+g(x)+g(y)-2\lambda\bigr).
+\end{equation}
+The difference is \(2(1-h_2)+(h_1-h_2)(g(x)-\lambda)\),
+at least \((1-h_2)(2-\lambda)\) since \(g(x)>0\).
+
+The two rates from \eqref{eq:L} simplify to
+\[
+ L_1=2-\ph(1)>1,\qquad
+ L_2=1+\psi(1)-\psi(2)=g(1)+\ph(1)\in(1,3/2).
+\]
+In particular \(L_1+L_2=2+g(1)\).
+Keeping \(WK_1(q)\) constant gives \(\lambda=(L_1+L_2)/2\), and
+keeping \(WK_2(q)\) constant gives \(\lambda=L_2\).
+
+\subsection*{The smaller exponent}
+Take \(\lambda=(2+g(1))/2<3/2\), since \(g(1)<1\).
+Here \(r_1\) alone need not control the sign. Using \(y>d\),
+\(g'>1/2\) and the strict decrease of \(k\), \eqref{eq:sum} gives
+\[
+ \frac{v}{h_2k(y)}(r_1+r_2)
+   >\frac{v}{k(d)}\big(g(d)-g(1)\big)
+   >\frac{v}{k(d)}\,\frac{d-1}{2}.
+\]
+Directly from \eqref{eq:Id},
+\[
+ \frac{v}{k(d)}
+ =\frac{q^{d-1}(1-q^2)(1-q^d)}
+        {(1-q^{d-1})(1-q^{d+1})}
+ \ge\frac{q^{d-1}(1-q)}{1-q^{d-1}},
+\]
+using \((1+q)(1-q^d)\ge1-q^{d+1}\).
+Also \(u/(1-q^u)=\psi(u)/q^u\) is increasing for \(u>0\)
+because \(e^{tu}>1+tu\). Hence
+\(\ph(d)\le (1-q^2)\psi(d-1)\).
+The coupling term is therefore greater than
+\[
+ \tfrac12(1-q)\psi(d-1)\ge\frac{\ph(d)}{2(1+q)}>\frac{\ph(d)}4 .
+\]
+Since \(r_1\ge2-\ph(d)-\lambda\), the first expression in
+\eqref{eq:coupling} is greater than
+\[
+ 2-\lambda-\tfrac34\ph(1)
+ =\tfrac14\bigl(2-\ph(1)-2(\psi(1)-\psi(2))\bigr)>0 .
+\]
+The final inequality follows from \eqref{eq:psi} and \eqref{eq:phi}.
+
+\subsection*{The larger exponent}
+Now take \(\lambda=L_2\). The sum in the coupling term can have
+the unfavorable sign, so we bound its coefficient using the equations
+at the roots. Put \(u=q^d\in(0,q)\) and
+\[
+ B_-=\frac{q-u}{q(1-qu)},\qquad B_+=\frac{1-qu}{q(q-u)} .
+\]
+Exponentiating
+\eqref{eq:E} gives \(B_-=A+V(y)\), \(B_+=A+V(x)\), so
+\(B_+>B_->A\). Eliminating \(Wt\) gives
+\[
+ 1-q^x=(u^{-1}-1)\frac{B_--A}{B_+-B_-},\qquad
+ h_1=\frac{B_+-A}{B_+}.
+\]
+Since \((B_--A)B_+/(B_+-A)\le B_-\) and
+\(v/t=u(1-q^2)/((q-u)(1-qu))\), we have
+\begin{align}
+ \kappa:=\frac{v}{h_1 k(x)}
+ &\le \frac{v}{t}(u^{-1}-1)\frac{B_-}{B_+-B_-}
+   =\frac{q-u}{(1-qu)(1+u)} \notag\\
+ &<\frac{qt(d-1)}{1-q^2}
+   =\frac{t(d-1)}{2\sinh t}<\frac{d-1}{2}.
+ \label{eq:kappa}
+\end{align}
+Here \(q-u=q(1-e^{-t(d-1)})<qt(d-1)\).
+
+For \(z>1\) we also have
+\begin{equation}\label{eq:gphi}
+ (g+\ph)'(z)=1+\psi'(z-1)+\psi'(z)-\psi'(z+1)>\tfrac14 .
+\end{equation}
+Indeed \(\psi'\) is concave by \eqref{eq:psi}, whence
+\[
+ \psi'(z+1)-\psi'(z)
+ \le\frac{\psi'(z+1)-\psi'(0)}{z+1}<\frac14 .
+\]
+Use \(\psi'(z-1)>-1/2\) to finish \eqref{eq:gphi}.
+It follows that
+\[
+ \frac{r_2}{h_2}\ge g(d)+\ph(d)-L_2>\frac{d-1}{4}.
+\]
+Meanwhile \eqref{eq:sum} gives
+\(r_1+r_2\ge h_2(L_1-L_2)>-h_2/2\) since \(g(y)>g(1)\).
+By \eqref{eq:kappa}, the second expression in \eqref{eq:coupling}
+exceeds \(h_2((d-1)/4-\kappa/2)>0\).
+
+This proves the claimed derivative for each exponent on its own path.
+On increasing \(q\) along that path the final weight is \(WK_i\st\).
+For \(q_2=1\) first increase to an intermediate base and then use
+Lemma~\ref{lem:zeros}, retaining strictness. A further increase of
+the weight preserves the comparison by \eqref{eq:shapeDeriv}.
+The argument also covers \(A=0\), where \(h_1=h_2=1\).
+\end{proof}
+
+
+\section{Powers, endpoints and crossings}\label{sec:powers}
+\subsection{The exponent in a pure power}
+For a fixed degree set \(Z=q^{n-1}W\). For \(A>0\) let
+\(\xi_i(C,A)=S_i(1,A,AC)\), the ordered Meixner zeros.
+
+\begin{corollary}\label{cor:powers}
+In independent coordinates \((q,A,Z)\), each of the three partial
+derivatives of \(S_i(q,A,q^{1-n}Z)\) is positive for \(0<q<1\).
+For fixed \(A,Z\) the endpoint limits and strict bounds are
+\begin{equation}\label{eq:end}
+ \lim_{q\downarrow0}S_i=i-1,\qquad
+ i-1<S_i<S_i(1,A,Z),\qquad
+ \lim_{q\uparrow1}S_i=S_i(1,A,Z).
+\end{equation}
+For \(A>0\) the same partial derivative assertion holds with
+\(Z\) replaced as a coordinate by \(q^{n-1}C\), or by \(C\).
+
+For a real \(\theta\), each of the following requirements, separately,
+holds exactly when \(\theta\le n-1\).
+\begin{enumerate}
+ \item For all \(0<q<1\), \(S_i(q,A,W)<S_i(1,A,q^\theta W)\)
+       uniformly in the shapes and all indices.
+ \item Each exponent has strictly positive derivative in \(q\)
+       on \(0<q<1\) at fixed \(A,q^\theta W\), uniformly in the shapes.
+\end{enumerate}
+These equivalences apply separately to \(0<A<1,\ W>0\) and to
+\(A=0,\ W>0\).
+\end{corollary}
+
+\begin{proof}
+Keeping \(q^\theta W\) fixed gives \(\lambda=\theta\) in \eqref{eq:res}.
+If \(\theta\le n-1\), Lemma~\ref{lem:row} and \eqref{eq:Jinv} give
+strictly positive derivatives, also for \(n=1\). The shape derivatives
+follow from \eqref{eq:shapeDeriv} and the chain rule.
+The right endpoint follows from Lemma~\ref{lem:zeros}, so the
+derivative assertion implies the endpoint comparison for any \(\theta\)
+for which that assertion holds.
+
+For the left endpoint at fixed \(A,Z\), the constant and leading
+coefficients in \eqref{eq:P} give
+\[
+ \prod_{i=1}^n q^{S_i-i+1}
+ =\frac{(A;q)_n}{(Aq^{n-1}-tZ;q)_n}.
+\]
+All \(S_i-i+1\) are positive by spacing. Hence
+\[
+ 0<\sum_{i=1}^n(S_i-i+1)
+ \le\frac nt\log\frac{1+tZ}{1-A}\longrightarrow0
+ \qquad(q\downarrow0).
+\]
+For necessity in the endpoint comparison, Theorem~\ref{th:bounds}
+would require \(q^\theta\ge q^{n-1}[n]_q/n\) for every \(q\in(0,1)\).
+This fails for small \(q\) if \(\theta>n-1\), proving both equivalences.
+\end{proof}
+
+In particular, for \(n>1\) the two upper estimates for \(A>0\) give
+\[
+ S_i(q,A,AC)<\xi_i\bigl(C\max_jD_j(q),A\bigr)
+                 <\xi_i(q^{n-1}C,A).
+\]
+The first multiplier equals the least uniform factor \(q^{n-1}[n]_q/n\)
+when \(-\log q\ge\tau_n\). The second uses the optimal exponent only
+within the family of pure powers.
+
+\subsection{A comparison uniform in the degree}
+Take fixed \(q_1<q_2\le1\) and fixed \(C_1,C_2>0\) independent of \(A\).
+Then
+\[
+ S_i(q_1,A,AC_1)<S_i(q_2,A,AC_2)
+ \quad\text{for every \(n\ge1,\ 1\le i\le n,\ 0<A<1\)}
+\]
+holds exactly when \(C_1\le C_2\). Sufficiency follows from
+Theorem~\ref{th:bounds}. For necessity take \(n=1\), where
+\[
+ S_1(q,A,AC)=t^{-1}\log\left(1+\frac{ACt}{1-A}\right),
+ \qquad S_1(1,A,AC)=\frac{AC}{1-A}.
+\]
+Divide by \(A\) and let \(A\downarrow0\) to recover \(C_1\le C_2\).
+For a single fixed \(A\) this necessity can fail. Take
+\[
+ (q_1,q_2,A)=(1/4,1/2,1/2),\qquad
+ C_1=\frac5{4\log2},\qquad C_2=\frac1{\log2}.
+\]
+Degree one reduces to \(7/2<4\), and \(q_1^{n-1}C_1<q_2^{n-1}C_2\)
+for \(n\ge2\). Thus all indices in all degrees compare strictly even
+though \(C_1>C_2\).
+
+\subsection{Escape and a count of crossings}
+If \(q\uparrow1\) with \(Z\) bounded below by a positive constant and
+either \(A\to1\) or \(Z\to\infty\), all exponents tend to \(+\infty\).
+Indeed in \eqref{eq:grid} the backward coefficient divided by the
+forward coefficient stays bounded for each fixed \(h\), whereas
+\[
+ \frac{q^h\lambda_n}{a_+(q^h)}
+ =q^{h+1-n}(1-q^n)
+ \frac{1-Aq^{n-1}+tZ}{A(1-q^h)+tZq^{h+1-n}}
+ =O_{n,h}\left(\frac{1-A}{Z}+t(1+1/Z)\right)\to0 .
+\]
+Thus \(Y_h\to1\), and the interpolation of Lemma~\ref{lem:zeros}
+excludes roots in any fixed compact interval of exponents.
+The condition \(C\to\infty\) alone would not suffice when \(A\to0\),
+as the choice \(AC=1\) illustrates.
+
+Let \(A(q),Z(q)\) be differentiable and nondecreasing on
+\((0,1)\), with \(0\le A<1,\ Z>0\).
+Then \(S_i'(q)>0\) along the path by Corollary~\ref{cor:powers}.
+Its left limit is \(i-1\) by bounding \(A,Z\) above at any fixed
+larger base in the product estimate. Its right limit \(B_i\) is
+given by Lemma~\ref{lem:zeros} or by escape. For any real \(R\),
+the number of distinct roots in \(0<q<1\) of
+\[
+ P_n\bigl(q^R;q,A(q),q^{1-n}Z(q)\bigr)=0
+\]
+is exactly \(\#\{i:i-1<R<B_i\}\). Each branch counted crosses once,
+and spacing keeps the crossings distinct. Each is simple because at
+a crossing \(\frac d{dq}(q^R-q^{S_i(q)})=-q^R S_i'(q)\log q>0\)
+and all other factors are nonzero.
+
+
+\section{Examples with exact checks}\label{sec:examples}
+\subsection{A reversal at two rational bases}
+For \(n=2\) put \(w=tW\) and \(T=A-w\). The polynomial is
+\begin{equation}\label{eq:quad}
+ P(X)=1-b_0X+c_0X^2,\quad
+ b_0=\frac{(1+q)(1-Tq)}{q(1-A)},\quad
+ c_0=\frac{(1-Tq)(1-Tq^2)}{q(1-A)(1-Aq)} .
+\end{equation}
+Choose
+\[
+ q_1=9/16,\qquad q_2=3/4,\qquad A=1/100,\qquad
+ w_1=1/3,\qquad w_2=25/224 .
+\]
+Both shape parameters \(b\) in \eqref{eq:shape} are negative.
+Since \(q_1=q_2^2\), \(W_2/W_1=2w_2/w_1=75/112=\rho_0\).
+Write \(P_L,P_R\) for the two polynomials. At \(z=71/72\),
+\[
+ \begin{gathered}
+ P_L(z^2)=\frac{8398224625}{609533882597376}>0,\qquad
+ P_L'(z^2)=\frac{74042443489}{58789919232}>0,\\[3pt]
+ P_R(z)=-\frac{106638725}{7667397771264}<0 .
+ \end{gathered}
+\]
+The first two signs put \(z^2\) to the right of the larger root
+of \(P_L\). The third puts \(z\) between the roots of \(P_R\).
+Thus \(X_{L,1}<z^2<X_{R,1}^2\), or
+\(S_1(q_1,A,W_1)>S_1(q_2,A,W_2)\). The factor from the largest
+exponent fails strictly for the smaller one. By Theorem~\ref{th:two}
+the required factor for this index is
+\(K_1\st=(3/4)\sqrt{6/7}>75/112\).
+
+\subsection{A reversal at the Meixner endpoint}
+Take \(n=2,\ q=1/2,\ A=1/100,\ w=1/2\).
+Then \(\rho_0=D_2(q)=3/8\), so the proposed endpoint weight is
+\(W'=3/(16\log2)\). Set \(z=27/28,\ s_*=5/96\).
+Equation~\eqref{eq:quad} gives
+\[
+ P(z)=\frac{1381}{3432352}>0,\qquad
+ P'(z)=\frac{104165}{61292}>0,\qquad 32\cdot27^{96}<28^{96}.
+\]
+It follows that \(X_1<z<q^{s_*}\), so \(S_1(q,A,W)>s_*\).
+On the other hand \(56/81<\log2<3/4\), by using the first two terms
+of \(2\sum_{j\ge0}3^{-2j-1}/(2j+1)\) for a lower bound and a geometric
+majorant for the upper bound. Thus \(1/4<W'<243/896\).
+Multiplying \(F_2(s;A,u)\) by \(u(u+A)\) gives
+\[
+ B(s,u)=(1-A)^2s(s-1)-2(1-A)(u+A)s+u(u+A).
+\]
+At \(s=s_*\) this is increasing in \(u\ge1/4\) and
+\(B(s_*,243/896)=-1761/1568000<0\).
+Therefore \(S_1(1,A,W')<s_*<S_1(q,A,W)\).
+
+\subsection{Enclosing the critical bases}
+Write \(q_{c,n}=e^{-\tau_n}\). The following integers \(a_n\)
+give strict enclosures \(a_n/10^8<q_{c,n}<(a_n+1)/10^8\).
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ \(n\)   &2&3&4&7&10&100\\
+ \midrule
+ \(a_n\) &14530385&21421424&26836748&37891418&44849492&78206970\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the signs in \eqref{eq:R} at a rational \(q\), replace
+\(t/\sinh t\) by \(2qt/(1-q^2)\). With \(z=(1-q)/(1+q)\) we have
+\[
+ 0<t-2\sum_{j=0}^{N-1}\frac{z^{2j+1}}{2j+1}
+   <\frac{2z^{2N+1}}{(2N+1)(1-z^2)} .
+\]
+The bound follows by integrating the geometric series for
+\(2/(1-z^2)\). The accompanying \texttt{verify.py} checks both
+signs for each interval with \(N=64\) by rational arithmetic, along
+with the examples above. Uniqueness of the positive threshold gives
+the enclosures. No numerical check is needed for the general comparison
+theorems.
+
+
+\appendix
+\section{Overlap with a symmetric recurrence criterion}\label{app:peixoto}
+We give a separate derivation of part of the pure-power derivative
+in Corollary~\ref{cor:powers}. It identifies a range already accessible
+by Peixoto's criterion \cite[Theorem 2.1 and the discussion following
+(16)]{Peixoto}. The application and the ranges below come from the
+following change of variables.
+
+\subsection{A polynomial in the weight}
+Fix \(n\ge2\) and a level \(R=n+\alpha\) with \(\alpha>-1\).
+Write
+\[
+ x=(A-tW)q^{n-1},\qquad Y=\frac{Aq^{n-1}-x}{t}=q^{n-1}W,
+ \qquad c=-q^{-\alpha}.
+\]
+At \(X=q^R\), \eqref{eq:P} equals the \(q\)-Meixner polynomial
+\(M_n(x;A/q,c;q)\) in \cite[(3.13.1)]{KS}, since
+\(-q^{n+1}/c=q^{R+1}\). Here \(c<0\). We use the monic recurrence
+\cite[(3.13.4)]{KS} as a rational identity, valid by continuation
+from the positive parameter range. For reference its diagonal and
+backward coefficients are
+\begin{align*}
+ b_m&=1+q^{-2m-1}\{c(1-Aq^m)+q(1-q^m)(c+q^m)\},\\
+ c_m&=cq^{-4m+1}(1-q^m)(1-Aq^{m-1})(c+q^m)\quad(m\ge1).
+\end{align*}
+One can also check these coefficients directly. In the basis
+\(e_k(x)=(x;q)_k\), the monic polynomial of degree \(m\) is
+\[
+ p_m(x)=(-1)^mq^{-m^2}c^m(A;q)_m
+   \sum_{k=0}^m\qb{m}{k}\frac{q^{k(k+1)/2}}{c^k(A;q)_k}\,e_k(x).
+\]
+Inserting \(xe_k=q^{-k}(e_k-e_{k+1})\) and equating coefficients
+gives \(xp_m=p_{m+1}+b_mp_m+c_mp_{m-1}\), omitting the last term
+at \(m=0\).
+
+For \(m\ge0\) set
+\begin{equation}\label{eq:beta}
+ \beta_{2m}=\frac{q^{-2m-\alpha}(1-q^m)}{t},\qquad
+ \beta_{2m+1}=\frac{q^{-2m-1-\alpha}(1-Aq^m)(1-q^{m+1+\alpha})}{t}.
+\end{equation}
+Thus \(\beta_0=0\) and \(\beta_j>0\) for \(j\ge1\).
+For \(d=A(1-q^{n-1})/t\), substitution gives
+\[
+ \frac{Aq^{n-1}-b_m}{t}=\beta_{2m}+\beta_{2m+1}-d,\qquad
+ \frac{c_m}{t^2}=\beta_{2m}\beta_{2m-1}\quad(m\ge1)
+\]
+with the first identity also at \(m=0\).
+These are the monic recurrence coefficients after the change from
+\(x\) to \(Y\), with \(n\) fixed throughout.
+Consider the symmetric recurrence
+\[
+ Q_0=1,\qquad Q_1=z,\qquad Q_{j+1}=zQ_j-\beta_j Q_{j-1}.
+\]
+Eliminating odd indices gives diagonal
+\(\beta_{2m}+\beta_{2m+1}\) and backward coefficient
+\(\beta_{2m}\beta_{2m-1}\) for \(Q_{2m}\) in \(z^2\).
+Thus every solution \(Y\) of \(P_n(q^R)=0\) has the form
+\(\zeta^2-d\) for a positive zero \(\zeta\) of \(Q_{2n}\).
+Only \(Y>0\) is relevant to our comparison.
+
+\subsection{Applying the criterion}
+Let \(J_0\) be the real symmetric tridiagonal matrix of size \(2n\)
+with zero diagonal and off-diagonal entries \(\sqrt{\beta_j}\).
+Its characteristic polynomial is \(Q_{2n}\). Its eigenvalues are
+simple, since the first component determines the entire eigenvector,
+and neither endpoint component can vanish. The spectrum is symmetric
+and \(Q_{2n}(0)\ne0\).
+For \(\eta_j=\dlog\beta_j\), suppose
+\[
+ \delta_j+\delta_{j+1}=\eta_j\quad(1\le j<2n),\qquad
+ \delta_j\ge0,\qquad \delta_1+\delta_{2n}>0 .
+\]
+Then each positive eigenvalue has positive derivative in \(t\).
+Indeed, as in \cite[(13)--(16)]{Peixoto}, with
+\(D=\operatorname{diag}(\delta_j)\) we have
+\(J_0'=(DJ_0+J_0D)/2\). A unit eigenvector \(u\) for \(\zeta>0\)
+gives \(\zeta'=u^{\mathsf T}J_0'u=\zeta\sum_j\delta_j u_j^2>0\).
+As \(d\) is nonincreasing in \(t\), the derivative of \(Y=\zeta^2-d\)
+is positive. At a point where \(S_i=R\), differentiating this level
+equation with \(A\) fixed and using \(\partial_Y S_i>0\) now gives
+\(\partial_q S_i>0\) at fixed \(Y\), since \(dt/dq=-1/q\).
+
+To exhibit the range, put \(v_m=mAq^m/(1-Aq^m)\) for \(m\ge0\).
+Differentiating \eqref{eq:beta} gives
+\[
+ \eta_{2m}=2m+\alpha+\psi(m)-1/t,\qquad
+ \eta_{2m+1}=2m+1+\alpha+\psi(m+1+\alpha)-1/t+v_m.
+\]
+By \eqref{eq:psi}, \(\eta_1>(1+\alpha)/2\), and for \(k\ge1\)
+\begin{align*}
+ \eta_{2k}-\eta_{2k-1}
+ &=1+\psi(k)-\psi(k+\alpha)-v_{k-1}>\tfrac12-v_{k-1},\\
+ \eta_{2k+1}-\eta_{2k}
+ &=1+\psi(k+1+\alpha)-\psi(k)+v_k>1-\tfrac{1+\alpha}2 .
+\end{align*}
+With \(\delta_1=0\), alternating summation yields
+\[
+ \delta_{2m}>\alpha+\frac{m(1-\alpha)}{2},\qquad
+ \delta_{2m+1}>\frac m2-\sum_{j=0}^{m-1}v_j
+ \ \ge\ \frac m2-\frac{m(m-1)A}{2(1-A)}
+\]
+for \(m\ge1\) up to the available indices. These lower bounds are
+nonnegative for \(n=2\) throughout \(0\le A<1,\ \alpha>-1\), and for
+\[
+ n\ge3,\qquad A\le\frac{1}{n-1},\qquad -1<\alpha\le\frac{n}{n-2}.
+\]
+There is also coverage for all \(n\ge2,\ 0\le A<1,\ \alpha>-1\)
+when \(q\le1/3\). Indeed \(v_j<\psi(1)\le1/2\) for \(j\ge1\).
+Both adjacent differences above are then strictly positive, the
+second by \(\psi(k)\le1/2\), giving positive \(\delta_j\) for \(j>1\).
+
+This application has two limitations. At \(R\le n-1\), \(\beta_1\)
+loses strict positivity. Also, to compare at constant \(D_n(q)W\)
+when \(A=0\), one would scale every \(\beta_j\) by \([n]_q/n\).
+This subtracts \(\sum_{k=0}^{n-1} kq^k/[n]_q>0\) from each \(\eta_j\).
+At fixed \(q\), the original \(\eta_1\to0\) as \(\alpha\downarrow-1\).
+The scaled first rate becomes negative, preventing the required
+nonnegative decomposition in this formulation, even in degree two.
+
+\section{A convex energy in the exponent variables}\label{app:energy}
+The suggestion preceding Theorem 3.2 of \cite{MMP} motivates an
+equilibrium interpretation. Convex potentials for Bethe systems
+are treated, for instance, in \cite[\S2]{vDE}, with imaginary shifts
+in the hyperbolic case there. The real exclusion distance here
+corresponds to the unit-step setting of S\'anchez-Lara \cite{SL}.
+
+For \(t>0\) define the pair and external forces
+\begin{equation}\label{eq:forces}
+ \mathcal F_t(d)=\frac12\log\frac{\sinh(t(d+1)/2)}{\sinh(t(d-1)/2)},\qquad
+ G_t(s)=\frac12\log(A+V(s))-\frac{(n-1)t}{2},
+\end{equation}
+on \(|d|>1\) and \(s>0\), respectively. The pair force is odd, strictly decreasing on each component of its domain,
+and tends to \(t/2\) as \(d\to+\infty\). The constant in \(G_t\)
+is required because \(I_t(d)=t-2\mathcal F_t(d)\) on both components.
+
+For \(s\in\Om\) put
+\[
+ \mathcal E_t(s)=-\sum_i\int_1^{s_i}G_t(v)\,dv
+                 -\sum_{i<j}\int_2^{s_j-s_i}\mathcal F_t(v)\,dv .
+\]
+The logarithmic singularities at zero and at contact are integrable,
+so this energy has a continuous extension to \(\overline{\Om}\).
+On \(\Om\), \(\nabla\mathcal E_t=E/2\) and, for \(u\ne0\),
+\[
+ u^{\mathsf T}\nabla^2\mathcal E_t\,u
+   =\sum_i(-G_t'(s_i))u_i^2
+     +\sum_{i<j}(-\mathcal F_t'(s_j-s_i))(u_j-u_i)^2>0 .
+\]
+Thus the energy is strictly convex and \(S\) is its unique critical
+point. On the segment from \(S\) to any other point of the closure,
+the derivative along the segment starts at zero and strictly
+increases in the interior. Continuity at the other endpoint gives
+a strictly larger value there, proving that \(S\) is the unique global
+minimizer on the closure.
+
+At fixed \(A,W\), as \(t\downarrow0\) the forces converge to
+\[
+ \frac12\log\frac{d+1}{d-1},\qquad \frac12\log(A+W/s).
+\]
+Convergence is uniform on compact subsets of their domains, also
+for the corresponding potentials by integration from the fixed
+reference points. These are the unit-step forces of
+\cite[(2.1), \S\S3.1 and 3.3]{SL}, with Meixner parameters
+\((W/A,A)\) for \(A>0\) and Charlier parameter \(W\) at \(A=0\).
+
+
+\clearpage
+\phantomsection
+\pdfbookmark[1]{References}{references}
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{6pt}
+\item[]\emph{Where a preprint is linked, theorem and equation numbers
+refer to that version.}
+\bibitem{CRS}
+K. Castillo, F. R. Rafaeli and A. Suzuki,
+\emph{On variation of zeros of classical discrete orthogonal polynomials},
+\arx{2006.07884v2}. Published as \emph{Stieltjes' theorem for classical
+discrete orthogonal polynomials}, J. Math. Phys. \textbf{61} (2020), 103505.
+
+\bibitem{DGM}
+M. V. DeFazio, D. P. Gupta and M. E. Muldoon,
+\emph{Limit relations for the complex zeros of Laguerre and \(q\)-Laguerre
+polynomials}, J. Math. Anal. Appl. \textbf{334} (2007), 977--982.
+\href{https://doi.org/10.1016/j.jmaa.2007.01.008}{doi:10.1016/j.jmaa.2007.01.008}.
+
+\bibitem{GM}
+D. P. Gupta and M. E. Muldoon,
+\emph{Inequalities for the smallest zeros of Laguerre polynomials
+and their \(q\)-analogues},
+J. Inequal. Pure Appl. Math. \textbf{8} (2007), no.~1, Art.~24, 7~pp.
+
+\bibitem{KS}
+R. Koekoek and R. F. Swarttouw,
+\href{https://tudelft.roelofkoekoek.nl/documents/as98.pdf}{\emph{The
+Askey-scheme of hypergeometric orthogonal polynomials and its \(q\)-analogue}},
+Delft University of Technology, Report 98-17, 1998.
+
+\bibitem{KO}
+T. H. Koornwinder and U. Onn,
+\emph{LU factorizations, \(q=0\) limits, and \(p\)-adic interpretations
+of some \(q\)-hypergeometric orthogonal polynomials},
+Ramanujan J. \textbf{13} (2007), 365--387. \arx{math/0405309v4}.
+
+\bibitem{MMP}
+A. Mart\'inez-Finkelshtein, R. Morales and D. Perales,
+\emph{Zeros of orthogonal little \(q\)-Jacobi polynomials:
+interlacing and monotonicity}, Proc. Amer. Math. Soc. \textbf{154}
+(2026), 2097--2113. \arx{2506.05492v1}.
+
+\bibitem{Peixoto}
+L. L. Peixoto,
+\emph{Monotone convergence and bounds for each positive zero of
+symmetric orthogonal polynomials}, \arx{2612.23216v2} (2026).
+
+\bibitem{SL}
+J. S\'anchez-Lara,
+\emph{An electrostatic model for the roots of discrete classical
+orthogonal polynomials}, J. Approx. Theory \textbf{315} (2026), 106256.
+\arx{2410.10405v1}.
+
+\bibitem{vDE}
+J. F. van Diejen and E. Emsiz,
+\emph{Solutions of convex Bethe Ansatz equations and the zeros
+of (basic) hypergeometric orthogonal polynomials},
+Lett. Math. Phys. \textbf{109} (2019), 89--112. \arx{1903.00867}.
+
+\bibitem{WZ}
+P. B. Wiegmann and A. V. Zabrodin,
+\emph{Algebraization of difference eigenvalue equations related
+to \(U_q(sl_2)\)}, Nuclear Phys. B \textbf{451} (1995), 699--724.
+\arx{cond-mat/9501129}.
+\end{thebibliography}
+\end{document}

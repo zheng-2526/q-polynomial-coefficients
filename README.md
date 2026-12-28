@@ -62,3 +62,9 @@ The two [multiplier width bounds](super-catalan-widths/) differ exactly when the
 [Paper](multiset-widths/rounding.pdf) · [TeX](multiset-widths/rounding.tex) · [Exact evaluator](multiset-widths/rounding.py) · [Finite checks](multiset-widths/examples.py) · [Small counterexamples](multiset-widths/short_examples.py) · [Sign screen at K = 20](multiset-widths/screen20.py)
 
 Let $K$ count the letters outside a largest class in a multiset of size $N$. Comparing the discrete and continuous root remainders for both parities gives sharp error bounds and stability at both extremes for the specified reference $Y$, uniformly with no bound on $N/K$. For all sufficiently large $K$, a test at $\lfloor Y\rfloor+1$ gives the largest width preserving unimodality under every nonnegative mixture of translates and the largest width ensuring strict growth on the added lower ranks for reciprocal weights. The width formula fails at $K=22$ and the separate sign screen at $K=20$. We give no numerical sufficient threshold for either rule.
+
+## Little $q$-Jacobi zeros at different bases
+
+[Paper](little-q-jacobi-comparison/comparison.pdf) · [Source](little-q-jacobi-comparison/comparison.tex) · [Exact checks](little-q-jacobi-comparison/README.md)
+
+Write the zeros as $X_i=q^{S_i}$. How far can $W=aq(1-bq)/(-\log q)$ shrink when the base increases and $A=aq$ stays fixed, while all the exponents $S_i$ increase? The paper gives bounds uniform in the shape parameters, determines the least factor for each zero in degree two, and tests when the lower bound from the largest exponent is optimal for all zeros. The limiting cases include alternative $q$-Charlier, Meixner and Charlier polynomials.

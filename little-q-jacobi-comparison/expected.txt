@@ -1,0 +1,12 @@
+Two bases, rho = 75/112. P_L(z^2) = 8398224625/609533882597376, P_L'(z^2) = 74042443489/58789919232, P_R(z) = -106638725/7667397771264
+Meixner, rho = 3/8. P(z) = 1381/3432352, P'(z) = 104165/61292, B(s*,243/896) = -1761/1568000
+n =   2    0.14530385 < exp(-tau_n) < 0.14530386
+n =   3    0.21421424 < exp(-tau_n) < 0.21421425
+n =   4    0.26836748 < exp(-tau_n) < 0.26836749
+n =   7    0.37891418 < exp(-tau_n) < 0.37891419
+n =  10    0.44849492 < exp(-tau_n) < 0.44849493
+n = 100    0.78206970 < exp(-tau_n) < 0.78206971
+Scalar test on 696 pairs (q,n). True 565, false 131
+q = 3/4. First passing degree among n >= 2 is 7
+Degree two. Strict comparisons 144, reversals at 0.999999 times the factor 24
+All exact checks passed.
