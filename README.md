@@ -68,3 +68,9 @@ Let $K$ count the letters outside a largest class in a multiset of size $N$. Com
 [Paper](little-q-jacobi-comparison/comparison.pdf) · [Source](little-q-jacobi-comparison/comparison.tex) · [Exact checks](little-q-jacobi-comparison/README.md)
 
 Write the zeros as $X_i=q^{S_i}$. How far can $W=aq(1-bq)/(-\log q)$ shrink when the base increases and $A=aq$ stays fixed, while all the exponents $S_i$ increase? The paper gives bounds uniform in the shape parameters, determines the least factor for each zero in degree two, and tests when the lower bound from the largest exponent is optimal for all zeros. The limiting cases include alternative $q$-Charlier, Meixner and Charlier polynomials.
+
+## [Subpolynomial counts and fixed algebraic surfaces for critical ties of q-super Catalan polynomials](critical-sparsity/)
+
+[Paper](critical-sparsity/sparsity.pdf) · [TeX](critical-sparsity/sparsity.tex) · [Exact calculation](critical-sparsity/check.py)
+
+For every $\varepsilon>0$, the number of [critical ties](critical-ties/) among all pairs $31\le m\le X$, $0\le s\le m$ is $O_\varepsilon(X^\varepsilon)$. This improves the earlier cumulative bound $O_\varepsilon(X^{1/2+\varepsilon})$. Every fixed proper algebraic surface contains only finitely many corresponding triples $(m,s,N)$. For every fixed real algebraic $\alpha$ and $\eta>0$, only finitely many ties satisfy $\lvert s-\alpha m\rvert\le m^{1-\eta}$. Whether any critical tie occurs remains open.

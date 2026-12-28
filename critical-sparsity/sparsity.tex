@@ -1,0 +1,2211 @@
+% Map the scalable math glyphs left unmapped by some pdfTeX distributions.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+  \pdfglyphtounicode{bracketleftbig}{005B}
+  \pdfglyphtounicode{bracketleftBig}{005B}
+  \pdfglyphtounicode{bracketleftbigg}{005B}
+  \pdfglyphtounicode{bracketleftBigg}{005B}
+  \pdfglyphtounicode{bracketrightbig}{005D}
+  \pdfglyphtounicode{bracketrightBig}{005D}
+  \pdfglyphtounicode{bracketrightbigg}{005D}
+  \pdfglyphtounicode{bracketrightBigg}{005D}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{radicalbigg}{221A}
+  \pdfglyphtounicode{radicalBigg}{221A}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+\fi
+% Larger delimiter pieces use their Unicode operator or extension slots.
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{braceleftBigg}{007B}
+  \pdfglyphtounicode{floorleftbigg}{230A}
+  \pdfglyphtounicode{floorrightbigg}{230B}
+  \pdfglyphtounicode{slashbigg}{002F}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+  \pdfglyphtounicode{mapsto}{007C}
+  \pdfglyphtounicode{circleplustext}{2A01}
+  \pdfglyphtounicode{hatwide}{02C6}
+  \pdfglyphtounicode{tildewide}{02DC}
+  \pdfglyphtounicode{parenlefttp}{239B}
+  \pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}
+  \pdfglyphtounicode{parenrightbt}{23A0}
+  \pdfglyphtounicode{bracelefttp}{23A7}
+  \pdfglyphtounicode{braceleftmid}{23A8}
+  \pdfglyphtounicode{braceleftbt}{23A9}
+\fi
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[width=158mm,top=26mm,bottom=26mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,titlesec,fancyhdr}
+\definecolor{ink}{HTML}{183249}
+\definecolor{teal}{HTML}{00665D}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,pdfauthor={},pdfcreator={},pdfproducer={},
+  pdftitle={Subpolynomial counts and fixed algebraic surfaces for critical ties of q-super Catalan polynomials}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Critical ties of \(q\)-super Catalan polynomials}
+\fancyhead[R]{\small\color{ink}Subpolynomial counts and fixed surfaces}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 0.8ex minus 0.4ex}{1.3ex}
+\titlespacing*{\subsection}{0pt}{2.0ex plus 0.7ex minus 0.3ex}{0.85ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\sm}{\smallskip\noindent}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\He}{He}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\adj}{adj}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=8000
+\widowpenalty=8000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Subpolynomial counts and fixed algebraic surfaces\\[4pt]
+for critical ties of \(q\)-super Catalan polynomials\par}
+\end{center}
+
+\begin{abstract}
+At a prescribed shift \(N=N(m,s)\), a critical tie is equality of the lower
+middle coefficient of \((1+q^N)T_{m,s}(q)\) with its predecessor.
+For every \(\eps>0\) there are \(O_\eps(X^\eps)\) such pairs with
+\(31\le m\le X\) and \(0\le s\le m\), improving the earlier
+\(O_\eps(X^{1/2+\eps})\) bound. Each fixed proper algebraic surface contains
+only finitely many triples \((m,s,N)\) giving a tie. The same finiteness
+holds in every strip \(|s-\alpha m|\le m^{1-\eta}\) for real algebraic
+\(\alpha\) and \(\eta>0\). We prove two specialization theorems for
+the formal series of the critical shift. They exclude both types of
+formal branch that can arise when auxiliary curves vary with the height.
+A separate fourth-order calculation gives simultaneous restrictions
+in all rational directions. Whether any critical tie occurs remains open.
+\end{abstract}
+
+\section{The central comparison}\label{sec:results}
+
+For integers \(m\ge31\) and \(0\le s\le m\), write
+\[
+ T_{m,s}(q)=\frac{[2m]!\,[2s]!}{[m]!\,[s]!\,[m+s]!},\qquad
+ [n]!=\prod_{j=1}^n(1+q+\cdots+q^{j-1}),\qquad D=m^2-ms+s^2.
+\]
+The polynomial \(T=T_{m,s}\) is reciprocal of degree \(D\)
+(Appendix~\ref{app:fourier}).
+For an integer \(d\ge0\), let
+\[
+ J=\left\lfloor\frac{D+d}{2}\right\rfloor,\qquad
+ c_d=[q^J](1-q)(1+q^d)T,\qquad b=D+d+1-2J\in\{1,2\}.
+\]
+A \emph{tie} means \(c_d=0\). This compares the coefficients at
+\(J-1,J\) in both parities. If \(D+d\) is odd, reciprocity already
+gives equality at \(J,J+1\). For instance,
+\((m,s,d)=(32,17,132)\) has \(J=450\). The coefficients at 450 and
+451 agree, yet \(c_{132}=8\,872\) \cite[\S1]{width}.
+
+With \(S_k(n)=\sum_{i=1}^n i^k\) for positive integers \(k\), put
+\begin{align}
+ B_k&=S_k(2m)+S_k(2s)-S_k(m)-S_k(s)-S_k(m+s)+1,\notag\\
+ Z&=\sqrt{B_2/3}\left(1+\frac{2B_4}{5B_2^2}\right),\qquad
+ N=N(m,s)=\lfloor Z+1/2\rfloor .\label{eq:N}
+\end{align}
+We call \(c_N=0\) a \emph{critical tie}. For fixed \(K>0\) let
+\(\W(K)\) consist of the triples \((m,s,d)\) as above with
+\begin{equation}\label{eq:window}
+        0\le d\le K m^{3/2}\sqrt{\log m},\qquad c_d=0 .
+\end{equation}
+For all sufficiently large \(m\) depending only on \(K\), every
+\(N(m,s)\) lies in the indicated range of shifts, and any tie
+in that range has \(d=N(m,s)\)
+\cite[Theorem~2]{ties}. We recall the proof in
+Section~\ref{sec:formal} and Appendix~\ref{app:fourier}.
+
+\begin{theorem}[Cumulative count]\label{thm:main}
+For every \(K,\eps>0\) and \(X\ge31\),
+\[
+ \#\{(m,s,d)\in\W(K)\mid m\le X\}\ll_{K,\eps} X^\eps.
+\]
+In particular the number of pairs \(31\le m\le X,\ 0\le s\le m\)
+with \(c_N=0\) is \(O_\eps(X^\eps)\).
+\end{theorem}
+
+\begin{theorem}[Fixed surfaces]\label{thm:fixed}
+For every \(K>0\) and every fixed nonzero \(P\in\C[M,S,V]\),
+only finitely many triples of \(\W(K)\) satisfy \(P(m,s,d)=0\).
+\end{theorem}
+
+\begin{corollary}[Algebraic slopes]\label{cor:strip}
+For every \(K,\eta>0\) and fixed real algebraic number \(\alpha\),
+only finitely many triples of \(\W(K)\) have
+\(\lvert s-\alpha m\rvert\le m^{1-\eta}\).
+\end{corollary}
+
+These finiteness statements also apply to critical ties by taking
+\(K=1\) and adding finitely many rows. Their exceptional sets may
+depend on the whole polynomial or on the slope. We give no uniform
+point bound in Theorem~\ref{thm:fixed} in terms of degree alone.
+The cumulative estimate still allows an infinite set of critical ties.
+
+The window matters even for positive coefficients. For \(s=0\) or
+\(s\ge3\), the first four coefficients of \(T\) are \(1,1,2,3\)
+by \eqref{eq:cancel}. On the fixed surface \(d=D-4\) we have
+\(J=D-2\), so the two coefficients are \(3+1=2+2=4\) by reciprocity.
+These shifts eventually exceed every fixed window.
+
+\begin{theorem}[Simultaneous rational directions]\label{thm:rays}
+Fix \(K>0\). For all sufficiently large \(m\) depending only on \(K\),
+every \((m,s,d)\in\W(K)\) satisfies the following bounds for
+\emph{every} reduced fraction \(a/h\in[0,1]\), \(h>0\). Put
+\[
+ R=|s-am/h|,\quad C_h=2h^2-3ah+2a^2,\qquad B=2625(a+h)^2C_h^5 .
+\]
+Then
+\begin{equation}\label{eq:ray}
+ m\le B\left(\frac{14}3R^3+\frac{23}2R^2+7R+10\right).
+\end{equation}
+For \(a=h=1\) we also have
+\begin{equation}\label{eq:diag}
+ m\le10500\left(\frac{89}{12}\frac{R^4}{m}+\frac{23}2R^2+7R+10\right).
+\end{equation}
+In particular \(m/\gcd(m,s)\ge(m/3\,360\,000)^{1/12}\).
+\end{theorem}
+
+Here one can let \(a/h\) vary from point to point. The proof in
+Appendix~\ref{app:rays} uses only four correction terms and a
+congruence modulo 5. No numerical starting row is obtained.
+
+\subsection{Why this equality matters}
+
+The polynomial is Allen's \(S_q(m,s)\)
+\cite[p.~8 and \S4.3, Conjecture~1]{allen}.
+Qin \cite[Theorem~1.1]{qin} proves its unimodality in all rows
+and, when \(m\ge1000\), strict growth on
+\(m<j\le\lfloor D/2\rfloor\). Write \(a_j=[q^j]T\),
+extended by zero, and \(\Delta a_j=a_j-a_{j-1}\).
+For \(k=J-d\), reflection gives
+\[
+       c_d=\Delta a_k-\Delta a_{k+b}.
+\]
+At \(d=N\) for large \(m\) we have \(m<k<k+b\le D/2\), since
+\(D\asymp m^2\) and \(N\asymp m^{3/2}\). Both differences are
+positive. Their relative sizes decide between two possible width bounds.
+
+The width of a nonzero polynomial is the distance between the smallest
+and largest exponents of its nonzero terms. Let \(L\) be the largest
+integer such that \(TP\) is unimodal for every nonzero real polynomial
+\(P\) of width at most \(L\) with nonnegative coefficients.
+Let \(L_{\rm s}\) impose the further requirement that at most two
+indices attain the maximum. The width theorem \cite[Theorem~1]{width}
+gives
+\[
+ L=N-1+\mathbf1_{\{c_N\ge0\}},\qquad
+ L_{\rm s}=N-1+\mathbf1_{\{c_N>0\}}.
+\]
+Thus \(L-L_{\rm s}=\mathbf1_{\{c_N=0\}}\).
+By Theorem~\ref{thm:main}, the cutoffs agree simultaneously for every
+\(s\) in all but \(O_\eps(X^\eps)\) rows \(31\le m\le X\).
+This application is the only use of the width theorem.
+
+\subsection{Method and relation to the earlier count}
+
+The earlier count \cite[Theorems~1 and~2]{ties} gave
+\(O_{K,\eps}(m^\eps)\) ties per row and \(O_{K,\eps}(X^{1/2+\eps})\)
+in total. The key input was an expansion at ties in the variables
+\[
+         x=s/m,\qquad t=1/m,\qquad w=d^2/m^3 .
+\]
+For each parity \(w\) agrees to every fixed order with a formal
+series \(y(x,t)\) whose coefficients are rational functions of \(x\).
+The earlier transcendence over \(\C((t))(x)\) controlled the
+determinants on one row and across a range of rows.
+In passing to the total count, lines and low-degree curves could still
+carry many points.
+
+Here we need control after two kinds of substitution.
+On a fixed algebraic surface we can make \(x\) algebraic in \(t\)
+by an auxiliary polynomial argument. In the cumulative problem
+an auxiliary curve may move with the height. Its degeneration can
+also make \(t\) an algebraic function of a free coordinate \(x\),
+with arbitrary Laurent series as scalars. Theorems~\ref{thm:puiseux}
+and~\ref{thm:variable} handle these two situations.
+
+Section~\ref{sec:surface} proves the fixed-surface assertion.
+For the count, Section~\ref{sec:projection} uses interpolation
+to obtain simultaneous equations in \((x,t)\) and \((t,w)\).
+Sections~\ref{sec:cluster}--\ref{sec:fibers} bound the size of a group
+of points satisfying such equations, uniformly even as their
+coefficients vary. This part uses the two substitution theorems
+directly. It needs no uniform version of fixed-surface finiteness.
+
+\section{The formal critical shift}\label{sec:formal}
+
+Fix \(b\in\{1,2\}\). Let \(\B_\ell\) be the Bernoulli numbers,
+with \(\B_1=-1/2\), and put \(\B_\ell^+=(-1)^\ell\B_\ell\).
+For \(a\ge1\), the polynomial \(A_a(X,t)\) giving
+\(t^{2a+1}(B_{2a}+b^{2a})\) at \(X=s/m,\ t=1/m\) is, by
+Faulhaber's formula with \(k=2a+1\),
+\begin{equation}\label{eq:faulhaber}
+\begin{split}
+ A_a(X,t)&=(1+b^{2a})t^k+
+ \sum_{\ell=0}^{k-1}\frac{\binom{k}{\ell}}{k}\B_\ell^+ t^\ell
+                         J_{k-\ell}(X),\\
+ J_i(X)&=(2^i-1)(1+X^i)-(1+X)^i .
+\end{split}
+\end{equation}
+In particular
+\[
+ F(X)=(1+X)(2-3X+2X^2),\qquad
+ A_1=F+(1-X+X^2)t+(1+b^2)t^3 .
+\]
+We have \(F(x)\ge7/8\) for \(0\le x\le1\).
+
+Let \(S\) be an auxiliary indeterminate. Define
+\begin{align}
+ \lambda_a&=\frac{(-1)^{a+1}12^a\B_{2a}}{2a(2a)!},
+ & -\log\bigl(\sinc\sqrt{3v}\bigr)&=\sum_{a\ge1}\lambda_a v^a,
+                     \label{eq:lambda_def}\\
+ E&=\exp\left(-\sum_{a\ge2}\lambda_a t^{a-1}
+                     \frac{A_a(X,t)}{A_1(X,t)^a}S^a\right),
+ &\Mm_\ell(S^i)&=(-1)^i\He_{2i+\ell}(z)\quad(\ell=0,1,2).
+                     \label{eq:E}
+\end{align}
+Here \(\sinc v=\sin(v)/v\) with value 1 at zero. The logarithm
+identity follows from the sine product and Euler's formula for
+\(\zeta(2a)\). The probabilists' Hermite polynomials have
+\(\He_0=1,\ \He_1=z,\ \He_{j+1}=z\He_j-j\He_{j-1}\).
+The linear maps \(\Mm_\ell\) act on the polynomial in \(S\)
+at each order of a formal series.
+Solve \(\Mm_2(E)=0\) for \(z=1+O(t)\), and put
+\begin{equation}\label{eq:y}
+ y(X,t)=A_1(X,t)z^2/3
+       =\sum_{j\ge0} y_j(X)t^j\in\Q[X,1/F][[t]] .
+\end{equation}
+The leading equation \(z^2-1=0\) has a simple root at 1.
+Equivalently the equation in \(z^2\) is the negative of the one
+in \cite[\S3]{ties}. The first two coefficients follow from
+\(\lambda_2=1/20\) and \(\He_6(1)=16\),
+\begin{equation}\label{eq:initial}
+ y_0=F/3,\qquad y_1=\frac{1-X+X^2}3+\frac{4A_2(X,0)}{15F(X)} .
+\end{equation}
+
+\begin{lemma}[Expansion at a tie, {\cite[Lemma~4]{ties}}]\label{lem:exp}
+For each fixed integer \(R\ge0\), uniformly on triples in \(\W(K)\)
+of parity \(b\),
+\begin{equation}\label{eq:tie}
+        w=\sum_{j=0}^R y_j(x)t^j+O_{K,R}(t^{R+1}).
+\end{equation}
+\end{lemma}
+
+Appendix~\ref{app:fourier} gives the proof, including the error bound
+throughout the window. The real estimates below use only finite
+truncations. No convergence in a real neighborhood of \(t=0\)
+is assumed. From \eqref{eq:N} and \eqref{eq:initial},
+\[
+  Z^2=B_2/3+4B_4/(15B_2)+4B_4^2/(75B_2^3)
+     =m^3y_0(x)+m^2y_1(x)+O(m).
+\]
+Thus \(Z\asymp m^{3/2}\) uniformly, so \(N\) eventually lies in
+the window. At a tie there, \(|d-Z|=|d^2-Z^2|/(d+Z)=O_K(m^{-1/2})\).
+This proves the identification \(d=N\) for large \(m\).
+
+\subsection{Two specializations}
+
+We will use the following statements for either value of \(b\).
+
+\begin{theorem}[Algebraic branches]\label{thm:puiseux}
+Let \(k\) be any field of characteristic zero, \(t=u^e\) with
+\(e\ge1\) integral, and \(x(u)\in k[[u]]\) algebraic over \(k(u)\).
+If \(F(x(0))\ne0\), then \(y(x(u),u^e)\) is transcendental over \(k(u)\).
+\end{theorem}
+
+\begin{theorem}[Variable coordinate]\label{thm:variable}
+Let \(k\) be a finitely generated field over \(\Q\), \(X\)
+transcendental over \(k\), and \(\Omega\) a field containing \(k(X)\).
+In \(\Omega((h))\), let \(0\ne T\in h\Omega[[h]]\)
+be algebraic over \(k((h))(X)\). Then \(y(X,T)\) is transcendental
+over \(k((h))(X)\).
+\end{theorem}
+
+In Theorem~\ref{thm:variable}, the lowest \(h\)-coefficient in any
+nonzero polynomial in \(X\) over \(k((h))\) remains nonzero at \(X\).
+This explains the indicated embedding. The positive order of \(T\)
+ensures that composition is defined. For instance, \(T=hF(X)\)
+can cancel the growing denominator \(F(X)^n\) in
+\eqref{eq:prime} below. We will use many distinct zeros of the
+numerator to deal with this possibility.
+
+\subsection{The first denominator divisible by a large prime}\label{sec:prime}
+For \(p=2r+1\) prime put \(n=r-1,\ C=(-12)^r\), and
+\[
+ H_p(X)=A_r(X,0)=\frac{(2^p-1)(1+X^p)-(1+X)^p}{p}\in\Z[X] .
+\]
+Integrality follows by Fermat's congruence. For each fixed
+\(J_0\ge0\) and sufficiently large \(p\), we have
+\begin{equation}\label{eq:lambda}
+     p\lambda_r\equiv C,\qquad
+     p\lambda_{r+j}\equiv -C\,2j\lambda_j
+                  \pmod p\qquad(1\le j\le J_0).
+\end{equation}
+Indeed, write \(Q(v)=\sinc\sqrt{3v}=\sum s_i v^i\), where
+\(s_i=(-3)^i/(2i+1)!\). Split \(Q=Q_<+Q_\ge\) before degree \(r\).
+Through degree \(r+J_0<\min(p,2r)\), \(Q_<\) and \(pQ_\ge\)
+are integral at \(p\) and the square of \(Q_\ge\) does not enter.
+Thus \(-p\log Q\equiv-pQ_\ge/Q_<\) in this truncation.
+Wilson's congruence and \(4^r\equiv1\) give
+\(p s_{r+j}\equiv-C(2j+1)s_j\) for \(0\le j\le J_0\).
+It follows that
+\[
+ -p\log Q\equiv Cv^r\bigl(1+2v Q'/Q\bigr)
+       =Cv^r\left(1-\sum_{j\ge1}2j\lambda_j v^j\right)
+\]
+to the required order, proving \eqref{eq:lambda}.
+
+We also need Carlitz's Hermite congruence, here for prime modulus
+\cite[Theorem~31 and reference~7]{grosu},
+\begin{equation}\label{eq:He}
+            \He_{p+i}(z)\equiv z^p\He_i(z)\pmod p\qquad(i\ge0).
+\end{equation}
+The coefficient of \(z^{p-2a}\) in \(\He_p\) is
+\((-1)^a p!/(2^a a!(p-2a)!)\), which vanishes modulo \(p\)
+for \(a>0\). The recurrence gives the remaining indices.
+
+With bars denoting reduction, the calculation of \cite[\S4]{ties}
+gives, for large \(p\) and \(\mathcal R_p=\Z_{(p)}[X,1/F]\),
+\begin{equation}\label{eq:prime}
+ y_j\in\mathcal R_p\ (j<n),\qquad p y_n\in\mathcal R_p,\qquad
+ \overline{p y_n}=\gamma_p\,\frac{\overline H_p}{\overline F^{\,n}},
+ \qquad \gamma_p=\overline{12^r/3}\ne0 .
+\end{equation}
+In fact the Bernoulli recurrence
+\(\sum_{i=0}^k\binom{k+1}{i}\B_i=0\) for \(k\ge1\) gives
+integrality through index \(p-2\). For \(a<r\), \eqref{eq:faulhaber}
+uses only these indices and \(2a+1<p\). Thus all such terms in the
+exponent of \(E\) are integral at \(p\) and so are the needed
+reciprocals of factorials through \(n!\). At order \(n\) the only
+possibly nonintegral contribution to \(E\) is
+\(-\lambda_r H_p S^r/F^r\). The equation for \(z^2\)
+starts with \(z^2-1\). Its recursion first gives integral coefficients
+in orders below \(n\), then
+\([t^n]p z^2\equiv 12^r H_p/F^r\) by \eqref{eq:He} at \(z=1\)
+and \eqref{eq:lambda}. Multiplication by \(A_1/3\) yields \eqref{eq:prime}.
+
+\sm\emph{Why the two specializations differ.}
+Consider, just for comparison,
+\[
+ f(Z)=\sum_{j>4}\frac{12^{j+1}}{3(2j+3)}Z^j,\qquad
+ Y^*(X,t)=\sum_{j=0}^4 y_j(X)t^j+(1+X)f(t/F(X)).
+\]
+This series has the same first four corrections, and its analogue of
+\eqref{eq:prime} replaces \(H_p\) by \(1+X\), still giving a pole
+of order \(n-1\) at \(-1\).
+The series \(f\) is transcendental over \(\Q(Z)\) by the denominator
+argument \eqref{eq:recursion} below, since its rational coefficients
+have infinitely many denominator primes. This persists over any field
+of characteristic zero. A linear dependence of finitely many distinct
+\(Z^i f^j\) is detected by minors of their rational coefficient matrix.
+On the branches of Theorem~\ref{thm:puiseux},
+\(Z=u^e/F(x(u))\) is algebraic of positive order, so \(u\)
+is algebraic over \(k(Z)\) and substitution in \(Z\) is injective.
+Algebraicity of the value of \(Y^*\) would make \(f(Z)\)
+algebraic over \(k(Z)\), since \(1+x(u)\) is a unit.
+Yet \(Y^*(X,hF(X))\in\Q((h))(X)\). Thus the fixed-branch
+conclusion and a growing pole together need not imply
+Theorem~\ref{thm:variable}.
+
+\section{Transcendence on algebraic branches}\label{sec:branch}
+
+We prove Theorem~\ref{thm:puiseux}. For this section evaluate
+\(X=x(u)\), \(t=u^e\), with \(\alpha=x(0)\) and \(F(\alpha)\ne0\).
+If \(y(x(u),u^e)\) were algebraic over \(k(u)\), then
+\(z=\sqrt{3y/A_1}\) with constant term 1 would be algebraic together
+with \(x\). We will derive a contradiction from integrality of their
+coefficients at suitable primes.
+
+\subsection{Specializing the constants}\label{sec:constants}
+
+All coefficients of \(x,z\) belong to a single finitely generated
+\(\Z\)-subalgebra of \(k\). In fact, for either series \(f\)
+take a separable polynomial equation \(L(u,f)=0\) over \(k\) with
+denominators in \(u\) cleared. Put \(c=\ord_u L_Y(u,f)\), writing
+\(Y\) for the unknown. For \(j>c\), Taylor expansion at the
+truncation \(f_{<j}\) before order \(j\) gives
+\begin{equation}\label{eq:recursion}
+   0=[u^{j+c}]L(u,f_{<j}) + f_j [u^c]L_Y(u,f).
+\end{equation}
+Indeed \(2j>j+c\) and \(L_Y(u,f_{<j})\equiv L_Y(u,f)\bmod u^j\).
+Adjoin the coefficients of \(L\), the initial terms \(f_0,\ldots,f_c\),
+and the inverse of the leading derivative coefficient. Induction
+suffices. We will also use \eqref{eq:recursion} for equations over
+a power series ring, where each step uses only finitely many
+coefficients of the equation.
+
+Include \(1/F(\alpha)\) in this finitely generated ring, tensor with
+\(\Q\), and take a maximal ideal. The residue is a number field by
+the weak Nullstellensatz. Every coefficient identity in \(\Mm_2(E)=0\)
+survives, since it uses only ring operations, rational constants and
+the specified inverse. The image of the original \(\Z\)-algebra is
+integral outside a fixed finite set of primes. Rename the specialized
+series \(x,z\) and the new constant term \(\alpha\). We still have
+\(z(0)=1,\ F(\alpha)\ne0\). We need only these properties,
+the equation and integrality, so \(\alpha\) is allowed to become zero.
+
+We use infinitely many unramified degree-one places. Here are details.
+Take an integral primitive element \(\theta\) of the number field
+with monic minimal polynomial \(g\). By Schur's argument, infinitely
+many primes divide nonzero integer values of \(g\). Indeed, after
+a translation let \(g(0)=c\ne0\). If all these primes divided \(M\),
+the integer polynomial \(g(cMn)/c\), congruent to 1 modulo \(M\),
+could take only the nonzero values \(\pm1\), an impossibility.
+Discard the primes dividing the discriminant and the denominators of
+our finite generating set in the power basis. For any remaining prime
+in this set take a simple root \(a\) modulo \(p\) and localize
+\(\Z_{(p)}[\theta]\) at \((p,\theta-a)\), calling the result
+\(\mathcal O\). The difference quotient of \(g\) at \(\theta,a\)
+reduces to \(g'(a)\ne0\), so \(\theta-a\in p\mathcal O\).
+Thus the maximal ideal is \(p\mathcal O\) and the residue field
+is \(\Fp\). Any fixed nonzero field element and its inverse are
+integral at all but finitely many of these places. In particular
+we take \(F(\alpha),1+\alpha\), and also \(\alpha\) if nonzero,
+to be units.
+
+\subsection{The first reduction with a fixed truncation}\label{sec:first}
+We work with Laurent orders in \(t\) belonging to
+\(\frac1e\Z\), always using \(u=t^{1/e}\). Define
+\begin{align}
+ L&=\alpha\log(x/\alpha)-(1+\alpha)\log((1+x)/(1+\alpha)),\notag\\
+ V_{\ell}&=(2^{1-\ell}-1)(1+\alpha x^{-\ell})
+                      -(1+\alpha)(1+x)^{-\ell},\notag\\
+ D_j&=\sum_{\ell=0}^{2j}
+ \frac{\binom{2j}{\ell}}{2j}\B_\ell^+t^\ell
+ \left((2^{2j+1-\ell}-1)(1+\alpha x^{2j-\ell})
+                     -(1+\alpha)(1+x)^{2j-\ell}\right),\label{eq:D}\\
+ R&=L+\sum_{\ell\ge1}(-1)^{\ell-1}
+           \frac{\B_\ell^+}{\ell} V_\ell t^\ell
+      -\sum_{j\ge1}2j\lambda_j D_j (tS/A_1)^j .\label{eq:R}
+\end{align}
+If \(\alpha=0\), omit its logarithm and take \(\alpha x^{-\ell}=0\)
+without division. All logarithms are formal expansions about 1.
+The hypothesis on \(F\) excludes \(\alpha=-1\).
+
+\begin{lemma}\label{lem:first}
+The assumed integral series satisfy \(H_p(\alpha)\equiv0\) at
+every chosen sufficiently large prime and the characteristic-zero
+identity
+\begin{equation}\label{eq:secondid}
+                          \Mm_1(E R)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix an integer \(J\ge0\), now the number of further orders.
+Take \(p\) sufficiently large in terms of \(e,J\), for example
+\(p>2(e+1)(J+2)+7\) after the fixed exclusions above.
+All truncations through \(t^d\) below include every fractional
+order \(\le d\), that is, every \(u\)-degree through \(ed\). In \eqref{eq:E} the terms
+of the exponent indexed by \(a<r\) have integral coefficients at \(p\) by \eqref{eq:faulhaber}
+and the Bernoulli recurrence. Through order \(n+J\) the exponential
+uses only factorials of arguments \(<p\). At most one index \(a\ge r\)
+can occur in a product since \(2n>n+J\). The only terms with possible
+denominator divisible by \(p\) therefore come linearly from
+\(a=r,\ldots,r+J\). Only terms with \(\ell\le J-j\) are needed
+from \(A_{r+j}\) in \eqref{eq:faulhaber}. They are integral
+at \(p\), since for \(j=0,\ell>0\) we can use
+\(\binom p\ell/p=\binom{p-1}{\ell-1}/\ell\), and for
+\(j=\ell=0\) we have \(H_p\).
+Thus at most one factor \(p\) occurs in any denominator.
+Before substituting \(x(u)\), the coefficient of \(t^0\) in
+\(A_r\) is \(H_p(X)\). The coefficient of \(t^n\) in \(p\Mm_2(E)=0\)
+reduces by \eqref{eq:He} to
+\(-12^r H_p(\alpha)/F(\alpha)^r\), proving the first assertion.
+
+We give the coefficient calculations for the remaining orders.
+The polynomial \(H_p\) has derivative
+\[
+              H_p'(X)=(2^p-1)X^{p-1}-(1+X)^{p-1}.
+\]
+In the Taylor expansion at \(X=\alpha\), through any fixed order it
+reduces to the derivative of \(L\) in \(x\). Indeed
+\(X^p\) reduces to \(\alpha\) through the required orders
+and \((1+X)^p\) to \(1+\alpha\). For \(\alpha=0\) the first term
+\(X^{p-1}\) vanishes to sufficiently high order.
+Integration in \(X-\alpha\) through degree \(eJ<p\) is valid
+modulo \(p\).
+In particular \(H_p(x)\equiv L\) through order \(J\) in \(t\).
+For \(k=p\), \(\ell\ge1\) fixed, the coefficient
+\(\binom{k}{\ell}/k\) in \eqref{eq:faulhaber} reduces to
+\((-1)^{\ell-1}/\ell\). The bracket reduces to \(V_\ell\) through
+the required orders. For \(k=p+2j\), \(j\ge1\) fixed,
+\(\binom{k}{\ell}/k\) reduces to \(\binom{2j}{\ell}/(2j)\),
+including zero when \(\ell>2j\) is fixed.
+The bracket for \(\ell\le2j\) reduces to the one in \(D_j\).
+Terms with a factor \(t^k\) have too high an order to enter.
+All these reductions are valid coefficientwise since a positive
+order in \(x-\alpha\) is at least \(1/e\).
+
+Write the exponent of \(E\) as \(B_<+B_\ge\) by splitting at
+index \(r\). Thus \(pE\equiv\exp(B_<)\,pB_\ge\) through order
+\(n+J\). Only the first \(J\) orders of \(\exp(B_<)\) enter,
+so we may replace this factor by \(E\) there.
+The preceding reductions and \eqref{eq:lambda} now give
+\begin{equation}\label{eq:anomaly}
+                  pE\equiv-C\,t^n S^r A_1^{-r}\, E R\pmod p
+                      \qquad\text{through order }n+J .
+\end{equation}
+On the right \(E R\) is needed only through order \(J\), hence is
+integral there for sufficiently large \(p\). For a monomial \(S^k\)
+in this product, the moment of \(S^{r+k}\) under \(\Mm_2\)
+reduces by \eqref{eq:He} to \((-1)^r z^p\Mm_1(S^k)\).
+Both \(z^p\) and \(A_1^{-r}\) are units. Cancelling the common
+factors gives the vanishing of \(\Mm_1(E R)\) modulo \(p\) through
+order \(J\). These are fixed number field coefficients, so the
+infinitely many reductions show that each is zero. We may take \(J\)
+arbitrarily large.
+\end{proof}
+
+\paragraph{The two possible initial terms.}
+In \eqref{eq:R} we have \(V_1(0)=-1\) and \(D_1(0)=3F(\alpha)/2\),
+where evaluation at 0 means \(u=0\). Also
+\(\lambda_1=1/2,\ \Mm_1(1)|_{z=1}=1,\ \Mm_1(S)|_{z=1}=2\).
+Since \(E=1+O(t)\) and \(z=1+O(t)\) by the defining root equation,
+\eqref{eq:secondid} first forces \(L\) to have order at least 1
+and then gives
+\[
+       L=\tfrac72t+o(t),\qquad
+       R=tG(S)+o(t),\qquad G(S)=3-\tfrac32S .
+\]
+Here \(o(t^c)\) denotes strictly higher formal order.
+Expanding the logarithms now leaves exactly two possibilities,
+\begin{align}
+ \alpha=0&:\quad x=-\tfrac72t+o(t),\label{eq:zero}\\
+ \alpha\ne0&:\quad x=\alpha+\beta t^{1/2}+o(t^{1/2}),\qquad
+                       \beta^2=-7\alpha(1+\alpha).\label{eq:other}
+\end{align}
+Indeed for nonzero \(\alpha\) the linear term cancels and the
+quadratic term is \(-(x-\alpha)^2/(2\alpha(1+\alpha))\).
+No reality assumption on the coefficients has been used.
+
+\subsection{Reduction at a moving order}\label{sec:second}
+We now reduce the characteristic-zero identity \eqref{eq:secondid}
+at the same infinite set of places. Put \(f=F(\alpha)\).
+We track the coefficient of \(t^{r+1}\) in \(p\Mm_1(E R)\).
+The exponent \(r+1\) here depends on \(p\), unlike \(J\) in the
+derivation of \eqref{eq:secondid}.
+
+\paragraph{Contribution from \(E\).}
+As \(R\) has order 1 we need \(E\) only through order \(r=n+1\).
+The direct reduction \eqref{eq:anomaly} with \(J=1\) shows that
+\(E\) is integral below order \(r\), and
+\[
+                 [t^r](pE)\equiv -C S^r f^{-r}G(S).
+\]
+To see the integrality assertion explicitly, all possibly singular
+terms in the derivation of \eqref{eq:anomaly} had at most one factor
+\(p\) in their denominator. We use only the unramified primes chosen
+above, so vanishing of the reduction after multiplication by \(p\)
+suffices.
+
+\paragraph{Contribution from \(R\).}
+Through order \(r+1\) the first sum in \eqref{eq:R} is integral.
+In \(L\), a logarithm can first introduce \(p\) in its denominator
+at the term of degree \(p\) in \(x-\alpha\). In \eqref{eq:zero}
+its order exceeds \(r+1\). In \eqref{eq:other} its scalar numerator
+is, up to sign,
+\(\alpha^{1-p}-(1+\alpha)^{1-p}\). This belongs to \(p\mathcal O\)
+since both bases are units with residues in \(\Fp^\times\).
+The term can begin at order \(p/2=r+1/2\), so this divisibility
+is essential. Higher multiples of \(p\) have too high an order.
+In the last sum of \eqref{eq:R} only \(j=r,r+1\) can contribute
+a denominator divisible by \(p\). The \(\B_\ell^+\) in the needed
+\(D_j\) have \(\ell\le r+1-j\) and are integral.
+
+For \(j=r\), the constant-in-\(t\) formula in \eqref{eq:D} before
+substituting \(x(u)\) reduces, through order 1 after substitution, to
+\[
+  \begin{cases}
+   -x/(1+x),& \alpha=0,\\[2pt]
+   -(x-\alpha)^2/(x(1+x)),& \alpha\ne0 .
+  \end{cases}
+\]
+In fact \(2r=p-1\) and the expression for \(\alpha\ne0\) is
+\(-1-\alpha^2/x+(1+\alpha)^2/(1+x)\).
+The \(\ell=1\) term adds \(-t/2+o(t)\) modulo \(p\). Hence
+\[
+           D_r\equiv B_*t+o(t),\qquad
+              B_*=\begin{cases}3,&\alpha=0,\\13/2,&\alpha\ne0.\end{cases}
+\]
+For \(j=r+1\) the value at \(u=0\) reduces to \(3f\), since the
+denominator \(2j=p+1\) reduces to 1. By \eqref{eq:lambda},
+both \(-2r\,p\lambda_r\) and \(-2(r+1)p\lambda_{r+1}\)
+reduce to \(C\). It follows that \(R\) is integral below order
+\(r+1\), with
+\[
+               [t^{r+1}](pR)\equiv C S^r f^{-r}(B_*+3S).
+\]
+
+\paragraph{Contradiction.}
+Since \(R=tG+o(t)\) and \(E=1+O(t)\), the only potentially
+nonintegral products through order \(r+1\) are
+\(([t^r]E)G\) and \([t^{r+1}]R\) at the last order.
+Thus \(pER\) reduces to zero below this order and
+its coefficient there reduces to
+\[
+               C S^r f^{-r}\{B_*+3S-G(S)^2\}.
+\]
+Since \(z\) is integral and the lower orders have vanished,
+only \(z(0)=1\) is needed. Now \(\Mm_1(S^{r+k})\) at \(z=1\) reduces to
+\((-1)^r\Mm_0(S^k)|_{z=1}\) by \eqref{eq:He}. The first three
+values of \(\Mm_0\) at 1 are \(1,0,-2\), whence
+\(\Mm_0(G^2)|_{z=1}=9/2\). Therefore
+\[
+ \frac{f^r}{12^r}\,[t^{r+1}]\,p\Mm_1(E R)
+       \equiv B_*-\frac92=
+       \begin{cases}-3/2,&\alpha=0,\\ 2,&\alpha\ne0.\end{cases}
+\]
+Neither value vanishes for large \(p\). This contradicts
+\eqref{eq:secondid} and proves Theorem~\ref{thm:puiseux}.
+\hfill\(\square\)
+
+\section{Integer points on a fixed surface}\label{sec:surface}
+
+We use formal Weierstrass division and preparation, and unique
+factorization of power series over a field
+\cite[Lemma A.10, Theorems A.11 and A.14]{sambale}.
+In particular, if \(g\in E[[t,\xi]]\) and \(g(0,\xi)\)
+has order \(r\) in \(\xi\), then the quotient by \(g\) is free
+of rank \(r\) over \(E[[t]]\), with basis
+\(1,\xi,\ldots,\xi^{r-1}\). Our uses of Newton--Puiseux are over
+algebraically closed fields of characteristic zero
+\cite[Theorem~13]{gorinov}. The algebraic closure of the Laurent
+series field is then the union of its finite Puiseux extensions.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Suppose \(P\) vanishes at infinitely many triples. Their integer
+rows of monomial values on its finite support span a proper subspace
+over \(\C\), hence also over \(\Q\) by minors. Choose a nonzero
+rational polynomial vanishing there, and multiply by its reflection
+in the last variable \(V\). The result is a nonzero polynomial
+in \(M,S,V^2\). Substituting \(M=1/t,\ S=X/t,\ V^2=W/t^3\)
+and clearing powers of \(t\) gives a nonzero \(Q(X,t,W)\)
+since this rational change of coordinates is invertible.
+Along a sequence with \(m\to\infty\) and fixed parity we have
+\(Q(x,t,w)=0\).
+
+By Theorem~\ref{thm:puiseux} with constant branch \(X\) over
+\(\Q(X)\), \(Q(X,t,y(X,t))\ne0\). Write
+\[
+ t^{-\nu}Q(X,t,y(X,t))=\sum_{j\ge0}g_j(X)t^j,\qquad
+ g_0\ne0,\quad g_j\in\Q[X,1/F],
+\]
+taking \(\nu\) to be its initial order before division. For every
+fixed \(L\ge0\),
+\begin{equation}\label{eq:gsmall}
+             \sum_{j=0}^L g_j(x)t^j=O_L(t^{L+1}).
+\end{equation}
+Indeed, first use \eqref{eq:tie} through order \(\nu+L\) in \(Q\).
+All coordinates are bounded and all coefficients used are regular
+on \([0,1]\). Only then divide by \(t^\nu\).
+Take a subsequence on which \(x\to\alpha\in[0,1]\).
+Then \(g_0(\alpha)=0\), so \(\alpha\) is algebraic.
+If its multiplicity is \(r\), then \(x-\alpha=O(t^{1/r})\).
+
+\sm\emph{Evaluating finite truncations.}
+Put \(E_0=\Q(\alpha)\), \(\mathcal A=E_0[[t,\xi]]\), \(X=\alpha+\xi\),
+and \(g=\sum g_j(X)t^j\) in this ring. Use the same expansion at
+\(\alpha\) for \(y(X,t)\). For \(L\ge1\) let \(T_L(f)\) denote
+the terms of total degree less than \(rL\) of \(f\in\mathcal A\),
+evaluated at \(t=1/m,\ \xi=x-\alpha\).
+These values are bounded, and
+\[
+ T_L(f_1f_2)=T_L(f_1)T_L(f_2)+O_L(t^L)
+\]
+for fixed \(f_1,f_2\), since each discarded monomial in the product
+of the truncations is \(O(t^L)\).
+By \eqref{eq:gsmall} and \eqref{eq:tie},
+\[
+ T_L(g)=O_L(t^L),\qquad T_L(y)=w+O_L(t^L).
+\]
+For \(j<L\) this follows by ordinary Taylor expansion of each
+rational coefficient, with error
+\(O(t^j |x-\alpha|^{rL-j})=O(t^L)\). The remaining terms have
+\(j\ge L\). This convention never evaluates an infinite real series.
+
+\sm\emph{Two auxiliary polynomials.}
+We use the Runge idea of forcing an integer value to tend to zero
+\cite[\S\S2--3]{runge}. Here we cancel coefficients in a
+finite free quotient, working with all local branches at once.
+The \(\Q\)-dimension of \(\mathcal A/(g,t^L)\) is
+\([E_0:\Q]rL\). Take \(B=4r[E_0:\Q]\) and \(L=4B+1\), so
+\((B+1)^2>[E_0:\Q]rL\).
+The two lists of \((B+1)^2\) elements
+\[
+  X^i t^j,\qquad t^i y^j\qquad (0\le i,j\le B)
+\]
+are each dependent in this quotient. Clearing rational denominators
+gives two nonzero integer polynomials \(U(X,t),V(t,W)\),
+each of degree at most \(B\) in each variable, with
+\(U(X,t),V(t,y)\in(g,t^L)\).
+Applying \(T_L\) gives \(U(x,t),V(t,w)=O(t^L)\).
+But \(m^{2B}U(x,t)\) and \(m^{4B}V(t,w)\) are integers.
+Both tend to zero, so both vanish eventually on our sequence.
+
+\sm\emph{A common formal branch.}
+The ideal \(I=(g,U(X,t),V(t,y))\) in \(\mathcal A\) contains
+no power \(t^n\). Otherwise applying \(T_{n+1}\) to an expression
+of \(t^n\) in the three generators would give \(t^n=O(t^{n+1})\)
+by the exact equalities just proved.
+Thus \((\mathcal A/I)[1/t]\) is a nonzero finite-dimensional
+algebra over \(E_0((t))\).
+Take a maximal ideal and embed its residue field into the Puiseux
+field over \(\overline{\Q}\), with \(t=u^e\) for a common \(e\).
+The image \(\zeta\) of \(\xi\) is a root of the prepared monic
+polynomial, which reduces to \(\xi^r\) modulo \(t\).
+Monicity excludes negative order and reduction gives \(\zeta(0)=0\).
+The entire image of \(\mathcal A\) lies in
+\(\overline{\Q}[[u]]\) by the finite basis above. In particular the
+image of \(y\) is \(y(\alpha+\zeta,u^e)\), since an error in
+\(t^j\mathcal A\) maps into \(u^{ej}\overline{\Q}[[u]]\).
+Now \(U,V\) make both \(\alpha+\zeta\) and this image algebraic
+over \(\overline{\Q}(u)\). Each equation remains a nonzero polynomial
+in the indicated unknown since \(u^e\) is transcendental over
+\(\overline{\Q}\). As \(F(\alpha)\ne0\), this contradicts
+Theorem~\ref{thm:puiseux}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:strip}]
+The case \(\alpha\notin[0,1]\) is immediate. Fix \(b\), and put
+\(\gamma=\min(\eta,1)\). For an integer \(B\ge1\) use all
+\((B+1)^3\) monomials \(x^i t^j w^\ell\), \(0\le i,j,\ell\le B\).
+After substituting \(y(x,t)\) for \(w\), expand about
+\(x=\alpha,\ t=0\) in \(x-\alpha,t\).
+Take \(L=\lceil(5B+1)/\gamma\rceil\). We seek a rational linear
+combination for which all Taylor coefficients through total degree
+\(L\) vanish. Expand the conditions in a rational basis of
+\(\Q(\alpha)\). This costs at most
+\([\Q(\alpha):\Q](L+1)(L+2)/2\) rational equations, fewer than
+\((B+1)^3\) for sufficiently large \(B\) depending on \(\alpha,\eta\).
+After clearing denominators choose such a nonzero polynomial
+\(Q(x,t,w)\) over \(\Z\).
+
+On the specified strip \(|x-\alpha|\le t^\eta\), \eqref{eq:tie}
+and finite Taylor estimates give \(Q(x,t,w)=O(t^{\gamma(L+1)})\).
+Since \(m^{5B}Q(x,t,w)\) is an integer, it vanishes
+for large \(m\). Pulling this fixed relation back and clearing powers
+of \(m\) gives a nonzero polynomial relation on \(m,s,d\).
+Apply Theorem~\ref{thm:fixed} and sum over the two parities.
+\end{proof}
+
+\section{An algebraic parameter depending on the coordinate}\label{sec:variable}
+
+We prove Theorem~\ref{thm:variable}. An algebraic equation over
+\(k((h))(X)\) can involve arbitrary Laurent series as scalars.
+We first replace those scalars while preserving an infinite family of
+identities. Only a bounded number of scalar coefficients near the
+critical order will escape our integrality bound.
+
+\subsection{Choice of scalar series}
+For each sufficiently large prime \(p\), choose a subring
+\(\mathcal O_p\subset k\) and reduction to a residue field of
+characteristic \(p\) so that each fixed nonzero constant in \(k\)
+is a unit of \(\mathcal O_p\) for all sufficiently large \(p\).
+For example, write \(k\) as a finite simple extension of
+\(\Q(\mathbf a)\) for a transcendence basis \(\mathbf a\).
+Start with the rational functions whose numerator and denominator
+lie in \(\Z_{(p)}[\mathbf a]\), with denominator nonzero after
+reduction. Adjoin the primitive element, whose monic minimal
+polynomial has coefficients in that ring for large \(p\).
+Reduction can be taken in any field factor of the reduced polynomial.
+The power basis represents both a fixed constant and its inverse
+with coefficients in the initial ring outside finitely many primes.
+The construction works equally after any fixed finite extension of \(k\).
+
+Fix an integer \(a\ge1\), and for a tuple of variables \(U\)
+denote by \(\mathcal D\) the subring of \(k[U][[h]]\) consisting of series
+\(A\) such that for some fixed \(c=c(A)\ge0\) and all sufficiently
+large \(p\),
+\begin{equation}\label{eq:good}
+        [h^i]A\in\mathcal O_p[U]\qquad(0\le i<a n-c),
+                      \qquad n=(p-3)/2 .
+\end{equation}
+It contains \(k[h,U]\), is closed under partial derivatives
+in \(U\) and allows division by fixed powers of \(h\) when the quotient
+is a power series, at the cost of increasing \(c\). A scalar series
+in this ring with nonzero constant term has inverse in the ring, by
+the coefficient recurrence. Call a tuple of scalar series satisfying
+\eqref{eq:good} \emph{admissible}.
+
+\begin{lemma}\label{lem:choice}
+Let \(U^*\in k[[h]]^q\) be arbitrary. There is an admissible tuple
+\(U^\circ\) agreeing with \(U^*\) to any prescribed finite order
+such that
+\[
+           A(h,U^*)=0\quad\Longrightarrow\quad
+           A(h,U^\circ)=0\qquad(A\in\mathcal D).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(\mathcal I\) be the subset of \(\mathcal D\) vanishing at \(U^*\).
+Choose a column \(B\) of \(r\) entries from \(\mathcal I\)
+whose gradients at \(U^*\) have maximal independent rank over \(k((h))\).
+Split \(U=(z,d)\) with \(r\) coordinates in \(z\) so the matrix
+\(J=B_z\) has nonzero determinant at \(U^*\). Put
+\(\kappa=\ord_h\det J(h,U^*)\). The differential operators
+\[
+       \Delta_i=(\det J)\partial_{d_i}
+           -\sum_{j=1}^r(\adj(J)B_{d_i})_j\partial_{z_j}
+\]
+map \(\mathcal I\) into itself. Indeed they have coefficients in
+\(\mathcal D\), kill \(B\), and by maximality every gradient at the given
+tuple of a member of \(\mathcal I\) lies in the span of those of \(B\).
+If \(r=0\), take \(\det J=1,\ \kappa=0\) and \(\Delta_i=\partial_{d_i}\)
+with no equations in \(B\).
+
+Take \(N>\kappa\) also exceeding the prescribed order.
+Truncate \(z^*,d^*\) before orders \(N,N+\kappa\), respectively,
+to get \(z_0,d_0\), and set
+\[
+       z=z_0+h^N Z,\qquad d=d_0+h^{N+\kappa}D .
+\]
+At the truncated tuple use subscripts 0, and let
+\(M=h^\kappa J_0^{-1}\). Its entries are admissible scalar series,
+by the adjugate formula and the exact order \(\kappa\) of \(\det J_0\).
+The equation \(MB/h^{N+\kappa}=0\) becomes
+\begin{equation}\label{eq:implicit}
+      0=MB_0/h^{N+\kappa}+Z+M(B_d)_0 D+
+                          h^{N-\kappa} R(h,Z,D).
+\end{equation}
+All terms are series in \(h\) with polynomial coefficients in \(Z,D\)
+satisfying \eqref{eq:good}. For the remainder this follows by Taylor
+expansion of polynomials in each coefficient, or direct substitution
+and division after removal of the constant and linear terms.
+The apparent negative orders in the first term vanish because the
+original tuple \(U^*\) gives a solution with \(Z,D\) integral in \(h\)
+and all the other terms are integral in \(h\).
+
+Since \(N>\kappa\), equation \eqref{eq:implicit} determines
+\(Z=Z(h,D)\in k[D][[h]]^r\) recursively. Its coefficients satisfy
+\eqref{eq:good} by induction up to the common bound for the finitely
+many series in the equation. Write \(\psi\) for the resulting
+substitution \(U=(z,d)\). It gives the original tuple for
+\(D^*=(d^*-d_0)/h^{N+\kappa}\) by uniqueness.
+The series \(\psi(\det J)\) has order \(\kappa\) with leading
+coefficient a nonzero scalar independent of \(D\). Implicit
+differentiation of \(\psi(B)=0\) gives, after inverting \(h\),
+\[
+             \partial_{D_i}\psi(A)
+                =\frac{h^{N+\kappa}}{\psi(\det J)}\,\psi(\Delta_i A).
+\]
+The prefactor belongs to \(k[D][[h]]\) by the leading coefficient
+just noted. Hence the ideal generated by \(\psi(\mathcal I)\) in
+\(k[D][[h]]\) is stable under every \(\partial_{D_i}\).
+Evaluation at \(D^*\) annihilates the ideal, so all derivatives of
+each \(\psi(A)\), \(A\in\mathcal I\), vanish at \(D^*\). Translation by \(D^*\) is an automorphism of
+\(k[D][[h]]\), and characteristic zero now gives \(\psi(A)=0\).
+Setting \(D=0\) gives the required tuple. If there are no free variables
+the same construction simply recovers the original tuple.
+\end{proof}
+
+\sm\emph{Relation to Artin approximation.}
+Lemma~\ref{lem:choice} is also a special case of the approximation
+theorem of Denef and Lipshitz for Weierstrass systems over a discrete
+valuation ring \cite[Definition~2.19 and Theorem~2.22]{rond}.
+Here is the identification. The admissible scalar series form a DVR
+with uniformizer \(h\) and completion \(k[[h]]\), by division by
+powers of \(h\) and inversion of units. In each tuple of auxiliary
+variables allow formal series in those variables in \eqref{eq:good},
+with the same cutoff for all their coefficients. These local rings
+contain the localized polynomial rings, are stable under inversion of
+units, permutation and omission of unused variables, and form a
+Weierstrass system in characteristic zero.
+
+For the division condition, write the auxiliary variables as \(U',Z\).
+Modulo a common cutoff \(h^J,\ J=an-c>0\), perform division in \(Z\)
+over \(\mathcal O_p[[U']][h]/(h^J)\). This ring is complete for
+\(I=(h,U')\). A divisor regular of order \(s\) in \(Z\) can be
+normalized to \(Z^s+v\), \(v\in I[[Z]]\), by inverting its unit
+factor modulo \(I\), since the initial scalar is a unit for large \(p\).
+Ordinary splitting at degree \(s\) now gives division by successive
+correction, each error gaining a power of \(I\). Uniqueness over
+\(k[[U']][h]/(h^J)\) identifies the result with reduction of formal
+division, giving the full uniform bound. Finally translate the
+original equations by \(U^*(0)\), possible since their coefficients
+in \(h\) are polynomials. They generate an ideal in the Noetherian
+ring \(k[[h,U]]\) generated by a finite subfamily. Apply approximation
+to it, with the new unknowns in \((h)\), so that vanishing extends to
+the whole ideal. The direct proof above works entirely with polynomial
+coefficients.
+
+\subsection{Algebraic equations with varying scalars}
+
+\begin{proof}[Proof of Theorem~\ref{thm:variable}]
+Suppose \(W=y(X,T)\) is algebraic over \(k((h))(X)\) as well.
+Write \(a=\ord_h T>0\), and use this \(a\) in \eqref{eq:good}.
+Choose separable polynomial equations for \(T,W\) with coefficients
+in \(k[[h]][X]\) by clearing denominators. The coefficients of both
+series in \(h\) lie in a fixed finite extension \(L\) of \(k(X)\).
+Indeed, the first coefficient of a series satisfying such an equation
+is algebraic over \(k(X)\) by taking the lowest nonzero coefficient of
+the equation in \(h\), viewed as a polynomial in the unknown. After
+subtracting that coefficient and dividing the unknown by \(h\), repeat
+to any finite order. Once the order of the derivative in the unknown
+has been passed, the higher coefficients follow by the linear
+recursion of \eqref{eq:recursion}.
+
+\sm\emph{Varying a finite tuple of scalar coefficients.}
+Let \(\theta(h)\) list the finitely many scalar series in the
+polynomial equations, one for each monomial in \(X\) and the unknown.
+Let \(N\) be large, replace \(\theta\) by its truncation before \(N\)
+plus \(h^N U\), and denote by \(U^*\) the original tail.
+There are series \(\mathcal T,\mathcal V\in L[U][[h]]\) solving the
+modified equations and specializing to \(T,W\) at \(U^*\).
+They have coefficients in \(S[U]\) for a fixed finitely generated
+\(\Z\)-subalgebra \(S\subset L\), and
+\begin{equation}\label{eq:leading}
+             \mathcal T=h^a A(X)+O(h^{a+1}),\qquad A(X)\ne0
+\end{equation}
+independently of \(U\). Here is the construction for either equation.
+Let \(c\) be the order of its derivative at the original solution.
+Choose \(M>\max(c,a)\) and \(N>M+c\) for both equations.
+Substitute the original solution truncated before \(M\) plus \(h^M Z\)
+for the unknown. The result is divisible by \(h^{M+c}\).
+After division the constant term in \(h\) is affine in \(Z\)
+with the original nonzero leading derivative as its slope.
+Higher terms determine \(Z\) successively in \(L[U][[h]]\),
+using only the finite initial data, \(X\), and this inverse slope.
+Adjoin those elements for both constructions, and \(1/F\), to \(S\).
+
+To turn an identity in \(L\) into scalar equations, choose a Taylor
+expansion at \(X=X_0+v\), \(X_0\in k\), after a finite constant
+extension \(k'/k\). In detail, take a primitive element for \(L/k(X)\),
+avoid the poles of the coefficients of its monic minimal polynomial,
+its discriminant zeros, and the poles in the power basis expressions
+of the finitely many generators of \(S\) and of \(A^{-1}\).
+Choose a root of the specialized polynomial in \(k'\) and lift the
+simple root to \(k'[[v]]\). This embeds \(L\) in \(k'((v))\).
+All generators of \(S\) and \(A^{-1}\) have Taylor coefficients
+integral at every sufficiently large \(p\) in the above sense.
+Indeed the recursions use only finitely many constants and inverses
+of fixed nonzero constants. This accounts for all Taylor orders at once.
+We use \(\mathcal O_p\) for \(k'\) from now on.
+
+Consider
+\[
+              f(h,U)=y(X,\mathcal T(h,U))-\mathcal V(h,U).
+\]
+Each coefficient of \(v^j\) in \(f\) belongs to \(\mathcal D\) over \(k'\),
+by \eqref{eq:prime} and \eqref{eq:leading}. In fact all coefficients
+of \(h\)-orders less than \(a n\) are integral at \(p\) uniformly in
+the Taylor order. These equations all vanish at \(U^*\).
+Apply Lemma~\ref{lem:choice} over \(k'\) to obtain an admissible tuple
+\(U^\circ\) annihilating every one. Thus \(f(h,U^\circ)=0\).
+Each coefficient in \(h\) of the two specialized series belongs
+to the fixed finite compositum of the embedded \(L\) with
+\(k'(X)\) in \(k'((v))\).
+
+\sm\emph{The first possible new denominator.}
+Choose an integer \(c\ge1\) working in \eqref{eq:good}
+for the whole tuple \(U^\circ\). Put \(m_*=an>2c\) and truncate
+\(U^\circ\) before order \(m_*-c\).
+The quadratic error has order at least \(2(m_*-c)>m_*\).
+Since \(m_*-c>c\), the multipliers through order \(c\) are
+unchanged by this truncation. Taking the coefficient of \(h^{m_*}\) gives
+\[
+  0=A^ny_n+Z_p+\sum_{i=0}^c
+      \big([h^i]f_U(h,U^\circ)\big)
+      \big([h^{m_*-i}]U^\circ\big),\qquad
+  Z_p\in\mathcal O_p[[v]] .
+\]
+Indeed the term \(j=n\) contributes exactly \(A^ny_n\),
+and \eqref{eq:prime} controls all terms with \(j<n\)
+evaluated on the truncation. Multiplication by \(p\) and reduction give
+\begin{equation}\label{eq:span}
+    \gamma_p\overline H_p(X)
+              \left(\frac{\overline A}{\overline F}\right)^n
+      \ \in\ \operatorname{span}\{\overline V_1,\ldots,\overline V_d\}
+\end{equation}
+over the residue field, for a fixed finite list of algebraic functions
+\(V_i\). To justify reducing the linear combination, choose a
+\(k'\)-basis \(V_i\) of the span of the multipliers.
+Their Taylor coefficients are integral at all sufficiently large \(p\).
+Some \(d\) Taylor orders give a nonsingular coefficient matrix,
+whose determinant remains a unit. The combination after multiplication
+by \(p\) is integral as a whole by \eqref{eq:prime}. Solving at those
+\(d\) orders makes its basis coefficients integral as well.
+
+In particular \(\overline A\) and \(\overline F\) are units in the
+Taylor ring, and \(X=\overline X_0+v\) is transcendental over the
+residue field. Since \([X^{p-1}]\overline H_p=-1\), the left side
+of \eqref{eq:span} is nonzero, already a contradiction if \(d=0\).
+
+\sm\emph{Too many distinct zeros.}
+Each nonzero member \(B\) of the reduced span obeys a polynomial
+equation in \(B\) over the residue field with polynomial coefficients
+in \(X\) of bounded degree and nonzero constant coefficient in \(B\).
+For instance, in the fixed finite extension take the multiplication
+matrix of \(\sum c_i V_i\) in a power basis. Clear the fixed
+denominators in \(X\) from its monic characteristic polynomial.
+This yields an identity polynomial in \(c_i\) and \(X\), valid
+coefficientwise in the Taylor field. Its leading coefficient in \(B\)
+is a fixed nonzero polynomial in \(X\) and remains nonzero for large
+\(p\). Reduce and specialize the \(c_i\), then remove any initial power
+of \(B\). This proves the claim. Also \(\overline A\ne0\) and
+\(\overline A\) obeys a monic equation with rational-function
+coefficients having poles only among the roots of a polynomial
+of bounded degree.
+
+The polynomial \(\overline H_p\) has degree at least \(p-1\) by
+its coefficient of \(X^{p-1}\), which is \(-1\). Its derivative is
+\(X^{p-1}-(1+X)^{p-1}\), with \(p-2\) distinct roots, all elements
+of \(\Fp\) except \(0,-1\). Thus no root of \(\overline H_p\)
+has multiplicity greater than two. Exclude the roots of
+\(\overline F\) and the bounded exceptional set for \(\overline A\).
+At any remaining root \(\xi\) of \(\overline H_p\), work over an
+algebraic closure of the residue constants. The function \(\overline A\)
+is integral over the local ring at \(X=\xi\), so the left hand side
+of \eqref{eq:span} specializes to zero at a place above \(\xi\).
+Equivalently, reduce the integral algebra generated by \(\overline A\)
+modulo a maximal ideal above \(X-\xi\).
+The nonzero constant coefficient of the bounded-degree equation for
+that left hand side must vanish at \(\xi\). There are at least
+\((p-1)/2-O(1)\) such distinct roots, a contradiction.
+\end{proof}
+\section{Interpolation with two simultaneous projections}\label{sec:projection}
+
+We reduce the cumulative count to the following uniform assertion.
+
+\begin{proposition}[Bounded groups]\label{prop:cluster}
+Fix \(K,\delta>0\) and a positive integer \(D_0\). Consider a set
+of ties of one parity in \(\W(K)\) with distinct rows \(H\le m<2H\)
+and all \(x=s/m\) in an interval of length \(H^{-\delta}\).
+Suppose that for some nonzero real polynomials \(P,Q\) of total
+degree at most \(D_0\) the set satisfies
+\begin{equation}\label{eq:polys}
+             P(x,t)=0,\qquad Q(t,w)=0 .
+\end{equation}
+Then its size is \(O_{K,\delta,D_0}(1)\), independently of \(H\),
+the interval and the coefficients.
+\end{proposition}
+
+We deduce Theorem~\ref{thm:main}, deferring the proposition to
+Sections~\ref{sec:cluster}--\ref{sec:fibers}. Following Bombieri and Pila
+\cite{bp} and \cite[\S\S5--6]{ties}, we interpolate both projections on
+the same short arcs. Pila and Wilkie \cite[Corollary~5.2 and Proposition~6.1]{pw}
+give uniform parametrizations, applicable to the bounded-degree level
+curves below, and hypersurface covers for rational points.
+Compare also Habegger \cite[Lemma~22]{hab} for points close to
+definable sets. We give direct estimates, choosing the degree
+before the precision.
+
+\subsection{Uniform normalization}
+
+A polynomial relation fitted at one value of \(t\) can have
+coefficients that vary with \(t\). The next lemma gives a uniform
+derivative bound for all such choices after rescaling. Let \(B\)
+be a compact interval or rectangle with nonempty interior, and
+fix a larger compact box containing \(B\) in its interior. The
+\(C^l\) norm includes derivatives of total order through \(l\).
+A rational function is regular on a box if it admits a polynomial
+denominator without zeros there.
+
+\begin{lemma}\label{lem:normal}
+Let \(\Phi(\xi,t)\) be a column of \(k\) formal power series in
+\(t\) whose coefficients are rational functions over \(\Q\) of \(\xi\)
+regular on the larger box. Suppose the entries are linearly
+independent over \(\Q((t))\).
+There exist integers \(\nu\ge0\) and \(L\ge1\) with the following
+property. For any fixed \(R\ge\nu\), choose a polynomial vector
+\(\Phi_R\) in \(t\) with such coefficients agreeing with \(\Phi\)
+through order \(R\). Then, for small positive \(t\) and any real
+unit row \(a\), some \(\rho\gg t^\nu\) makes \(h=a\Phi_R/\rho\)
+satisfy
+\begin{equation}\label{eq:derivs}
+ \|h\|_{C^{L+1}}\ll1,\qquad
+ \max_{|\alpha|\le L}|\partial^\alpha h(\xi)|\gg1
+\end{equation}
+on the enlarged box. The bounds may depend on the chosen polynomial
+vector and the original family, and are uniform in \(t,a,\xi\).
+\end{lemma}
+
+\begin{proof}
+The columns \(\Phi(\xi,t)\) at rational interior points of \(B\)
+span \(\Q((t))^k\). Indeed, any relation there vanishes identically
+coefficient by coefficient, by density. Among nonsingular matrices
+of \(k\) such columns choose \(B_0\) minimizing
+\(\nu=\ord_t\det B_0\ge0\). Each numerator in Cramer's rule for
+\(B_0^{-1}\Phi(\xi,t)\) has order at least \(\nu\), since its
+coefficients below that order vanish at every rational interior
+point by minimality.
+The vector \(\psi(\xi)\) of constant terms has linearly independent
+entries, since its values at the chosen points are the coordinate
+vectors.
+
+Form \(B_R\) from \(\Phi_R\) at the same points. All determinants
+through order \(\nu\) are unchanged. Dividing numerator and denominator
+by \(t^\nu\) gives
+\[
+ B_R^{-1}\Phi_R=\psi+O(t)
+\]
+in every fixed \(C^l\) norm on the enlarged box, since the new
+denominator has nonzero constant term independent of \(\xi\).
+The adjugate gives \(\|B_R^{-1}\|\ll t^{-\nu}\). Hence
+\(\rho=\|aB_R\|\gg t^\nu\), and \(h=(aB_R/\rho)\psi+O(t)\).
+
+Choose \(L\ge1\) bounding the degrees of the numerators of the
+entries of \(\psi\) after clearing a common denominator. For any unit
+row \(a'\), the numerator of \(a'\psi\) is nonzero. At each point
+some derivative of \(a'\psi\) through order \(L\) must be nonzero
+by Taylor's formula for that numerator. Compactness of the enlarged
+box and the unit sphere gives a uniform lower bound for the maximum
+absolute derivative. This proves \eqref{eq:derivs} by the
+\(C^{L+1}\) estimate, with \(L,\nu\) fixed before \(R\).
+\end{proof}
+
+\sm\emph{Separated small values.}
+On a bounded interval with \eqref{eq:derivs} one may partition into
+\(O(1)\) pieces on each of which a fixed derivative of order
+\(j\le L\) has magnitude bounded below. Indeed, take pieces short
+compared with the ratio of the lower bound to the upper bound on the
+next derivatives. For large \(H\), at most \(L\) points spaced at
+least \(1/H\) apart on such a piece can satisfy
+\(|h|\ll H^{-L-1}\). Order zero is immediate. For \(j\ge1\),
+any \(j+1\) such points \(\xi_i\) would give a divided difference
+\[
+ \left|\sum_{i=0}^j\frac{h(\xi_i)}{\prod_{r\ne i}(\xi_i-\xi_r)}\right|
+ \ll H^{j-L-1},
+\]
+whereas Rolle's theorem applied repeatedly to the interpolation
+error gives the magnitude of \(h^{(j)}(\xi)/j!\) somewhere between
+the points.
+
+\sm\emph{A determinant estimate.}
+Let \(k\ge2\) functions have uniformly bounded derivatives of
+orders \(0,\ldots,k-1\) on an interval. The determinant of their
+values at \(k\) arguments within a subinterval of length \(\eta\le1\)
+is \(O(\eta^{\binom k2})\). Expand each row about the first argument
+through Taylor order \(k-2\). In a nonvanishing multilinear term
+the Taylor vectors must have distinct orders, while each remainder
+costs \(\eta^{k-1}\). The smallest total exponent is
+\(0+1+\cdots+(k-1)\). Entrywise errors \(O(\delta)\) add \(O(\delta)\)
+for \(0<\delta\le1\) by multilinearity and boundedness.
+
+\subsection{A single row}
+Fix \(K,\delta>0\) and a parity \(b\). For ties in \eqref{eq:window}
+put \(x=s/m,\ w=d^2/m^3\). Choose an integer \(a\) so large that,
+with \(k=(a+1)^2\) and \(W=2ak\), we have
+\(\delta\binom{k}{2}>W\). Use the \(k\) monomials
+\(x^i w^j\) for \(0\le i,j\le a\). After substituting \(y(x,t)\)
+for \(w\), these are independent over \(\Q((t))\) by
+Theorem~\ref{thm:variable} with \(T=h=t\). Apply Lemma~\ref{lem:normal}
+on \([0,1]\) with a slight enlargement avoiding the zeros of \(F\).
+Fix \(R>\max(W,\nu+L)\) and use the degree-\(R\) truncation of \(y\)
+in the monomials. This gives an admissible \(\Phi_R\).
+By \eqref{eq:tie}, \(w\) is bounded at ties and the entries
+of \(\Phi_R\) there differ from the actual monomials by
+\(O_{K,R,a}(m^{-R-1})\).
+
+In an interval of length \(m^{-\delta}\), every determinant of
+\(k\) rows of actual monomial values is
+\(O(m^{-\delta\binom{k}2}+m^{-R-1})=o(m^{-W})\).
+Multiplying column \(x^i w^j\) by \(m^{i+3j}\) gives integers,
+with total exponent \(\sum_{i,j}(i+3j)=W\). Hence each determinant
+is zero for sufficiently large \(m\).
+
+All points in the interval therefore satisfy one polynomial relation
+in the chosen monomials with a real unit coefficient row. With fewer than
+\(k\) points this follows directly by dimension.
+
+By Lemma~\ref{lem:normal}, substituting the truncation into this
+relation and normalizing gives \(h\) satisfying \eqref{eq:derivs}
+with \(|h|\ll m^{-R-1+\nu}\ll m^{-L-1}\) at all these points.
+By the identification \(d=N\) the abscissae are \(1/m\)-separated
+for large \(m\). The argument for separated small values bounds their
+number by a constant independent of the interval and of \(m\).
+Summing over \(O(m^\delta)\) intervals proves the bound
+\(O_{K,\delta}(m^\delta)\) per row.
+
+\subsection{Interpolation on a square}
+
+Fix \(K,\eps>0\), a parity \(b\) and
+\(0<\delta<\min(1/8,\eps/6)\). In a shell \(H\le m<2H\)
+with \(H\) a power of two, keep just one tie of this parity
+per represented row. This costs at most a factor \(O_{K,\delta}(H^\delta)\).
+Use
+\[
+       \tau=1/H,\qquad u=H/m,\quad x=s/m,\quad
+       t=\tau u,\quad w=d^2/m^3 .
+\]
+The points \((u,x)\) lie in \([1/2,1]\times[0,1]\) and their
+\(u\)-coordinates have spacing at least \(1/(4H)\).
+Let \(Y(u,x,\tau)=y(x,\tau u)\), with \(Y_R\) its truncation
+through order \(R\) in \(\tau\). By \eqref{eq:tie},
+\begin{equation}\label{eq:shell}
+                 w=Y_R(u,x,\tau)+O_{K,R}(H^{-R-1}).
+\end{equation}
+The coefficients are regular on a fixed enlargement of the rectangle.
+We have transcendence of \(Y\) over \(\Q((\tau))(u,x)\).
+Indeed in a nonzero polynomial relation after clearing denominators
+one may set \(u=u_0\) for a rational \(u_0\in(1/2,1)\) keeping
+the polynomial nonzero. A single nonzero coefficient in \(\tau\)
+excludes only finitely many values. This gives a relation contrary to
+Theorem~\ref{thm:variable} with \(h=\tau,\ T=u_0h\).
+
+Take \(k=(a+1)^3\) monomials \(u^i x^j w^\ell\) with all three
+exponents from \(0\) to \(a\). Put \(W=5ak\). Each row of values
+becomes integral on multiplication by \(m^{5a}\), so a determinant
+of \(k\) rows is zero or has magnitude at least \((2H)^{-W}\).
+
+For an upper bound substitute \(Y_R\) for \(w\). On a square of
+side \(H^{-\delta}\) expand this vector at one point through total
+degree \(q-1\), with \(q=\lfloor\sqrt{k}/2\rfloor\). For large \(a\),
+the Taylor vectors span a space of dimension at most
+\(q(q+1)/2\le k/2\). In the multilinear expansion each nonzero
+term must thus use at least \(k/2\) remainders, each of size
+\(O(H^{-\delta q})\) by uniform boundedness of the derivatives.
+Including \eqref{eq:shell}, the determinant is
+\[
+ O_{a,R,K}\big(H^{-\delta q k/2}+H^{-R-1}\big).
+\]
+Choose \(a\) so large that \(\delta q k/2>W\), possible since
+\(q\asymp a^{3/2}\). For \(R>W\) each square therefore has all its
+points on a single polynomial surface of degree at most \(3a\),
+with a unit coefficient row in our monomial space. This includes
+the case of fewer than \(k\) points. We use \(O(H^{2\delta})\)
+squares.
+
+\subsection{Restriction to thin neighborhoods}
+Choose an integer \(e\) and then an integer \(B\) with
+\[
+ k_1=(e+1)^2,\qquad W_1=4e k_1,\qquad
+ \delta\binom{k_1}{2}>W_1,\qquad B>W_1+2 .
+\]
+Such \(e\) exists since \(k_1\asymp e^2\).
+Both choices depend only on \(\delta\), independently of the
+degree of the intermediate plane curves. Apply
+Lemma~\ref{lem:normal} to \((u^ix^jY^\ell)_{0\le i,j,\ell\le a}\),
+whose entries are independent by transcendence. Having obtained
+\(\nu,L\), we now fix an integer
+\[
+ R>\max(W,\nu+BL+2).
+\]
+For a surface in the first interpolation, substitute \(Y_R\) for
+\(w\) and divide by \(\rho\) from Lemma~\ref{lem:normal}. The
+resulting rational function \(h\) satisfies \eqref{eq:derivs}
+on the enlarged box and
+\[
+ |h(u,x)|\ll H^{-R-1+\nu}
+\]
+at our projected points. The numerator and denominator degrees
+are bounded solely in terms of \(a,R\) and the fixed expansion
+coefficients. Their coefficients may vary with \(H\) and the surface.
+
+At a projected point \(P\), the value of \(h\) tends uniformly to
+zero. Thus \eqref{eq:derivs} gives a derivative of positive order
+\(r\le L\) bounded away from zero. We can choose a directional
+derivative \(D_\xi^r h\) with \(\xi=(1,j)\), \(0\le j\le r\) integral.
+Indeed the \(r+1\) operators \((\partial_u+j\partial_x)^r\)
+give an invertible Vandermonde matrix times a diagonal matrix
+of nonzero binomial coefficients. The segment from \(P\) to
+\(P+rH^{-B}\xi\) stays in the enlarged box for large \(H\).
+The \(C^{L+1}\) bound in \eqref{eq:derivs} keeps this derivative
+of constant sign and bounded away from zero on the segment.
+
+Put \(\omega=H^{-BL-1}\). We have \(|h(P)|<\omega\).
+If the whole segment lay in \(|h|\le\omega\), the forward difference
+of order \(r\) with step \(H^{-B}\xi\) would have size at most
+\(2^r\omega\). Iterating the fundamental theorem of calculus
+expresses that difference as the integral of
+\(D_\xi^r h(P+(t_1+\cdots+t_r)\xi)\) over \([0,H^{-B}]^r\).
+Its magnitude is at least \(cH^{-Br}\), a contradiction.
+By continuity \(P\) lies within \(O_L(H^{-B})\) of one of the
+real level sets \(h=\pm\omega\).
+After clearing denominators these are plane curves of bounded degree.
+Neither equation is identically satisfied when the surface has a
+point under consideration, since \(|h(P)|<\omega\).
+
+\subsection{Two interpolations on each arc}
+
+Assign each of our points to an approximating point on one of the
+two level curves in the enlarged rectangle. Write \(D_1\) for a
+uniform bound on their degrees. We show that for each curve the
+assigned points can be split into \(O_{K,\delta}(H^\delta\log H)\)
+groups as in Proposition~\ref{prop:cluster} with \(D_0=2e\).
+
+Factor over \(\C\). An irreducible factor not proportional to a
+real polynomial has its real zeros on its intersection with
+its distinct conjugate. B\'ezout gives \(O_{D_1}(1)\) such zeros.
+Points assigned to these zeros or to vertical components have
+\(u\) within \(O(H^{-B})\) of one of \(O_{D_1}(1)\) values,
+so there are \(O_{K,\delta}(1)\) such points by spacing.
+
+For a real absolutely irreducible nonvertical factor \(P\), we
+have \(P_x\not\equiv0\). A horizontal boundary component is
+already a constant graph. Otherwise remove the abscissae where
+\(P=P_x=0\) or the curve intersects the top or bottom of the box.
+Between these abscissae the distinct real roots in the box are
+simple and cannot cross the horizontal boundaries. By ordering
+the roots and applying the implicit function theorem we obtain
+at most \(D_1\) bounded smooth graphs \(x=f(u)\) on each interval.
+By implicit differentiation \(f^{(j)}\) has denominator a power
+of \(P_x\) and numerator degree bounded in terms of \(D_1,j\).
+For orders \(j=2,\ldots,k_1\) cut again at abscissae where a
+numerator vanishes, unless it vanishes identically on the factor.
+B\'ezout bounds the number of cuts in terms of \(D_1,k_1\).
+On each resulting interval \(f^{(j)}\) for \(1\le j\le k_1-1\)
+is monotone, possibly constant.
+
+If \(u\) has distance \(r>0\) from the nearer interval endpoint, then
+\[
+ |f^{(j)}(u)|\ll_j r^{-j}\qquad(1\le j\le k_1-1).
+\]
+For a nonzero derivative value choose the side where it keeps
+its sign and its magnitude cannot decrease. Take \(j\) steps of size
+\(r/(2j)\). Iterated integration bounds the absolute difference
+below by \(|f^{(j)}(u)|(r/(2j))^j\), while it is at most
+\(2^j\sup|f|\).
+
+The points assigned to removed fibers or to arcs within horizontal
+distance \(1/H\) of an endpoint number \(O_{K,\delta}(1)\) by
+the same spacing argument. Use singleton groups for all exceptional
+points. On each remaining half-interval use \(O(\log H)\) pieces
+with distance from the nearer endpoint between \(r\) and \(2r\),
+on dyadic scales \(r\gg1/H\). Put \(u=u_*+rz\) on each piece
+with \(z\) in a bounded interval. Along the graph the two lists
+\[
+ x^i(\tau u)^j,\qquad (\tau u)^i Y_R(u,x,\tau)^j
+                    \qquad(0\le i,j\le e)
+\]
+have uniformly bounded derivatives in \(z\) through order \(k_1-1\)
+by the preceding estimates and the chain rule.
+
+Subdivide into \(O(H^\delta)\) intervals of \(z\)-length at most
+\(H^{-\delta}\). For any \(k_1\) points assigned to one such
+interval, the two determinants formed from the actual lists
+\(x^i t^j,\ t^i w^j\) are both
+\[
+ O\big(H^{-\delta\binom{k_1}{2}}+H^{-B}+H^{-R-1}\big)
+       =o(H^{-W_1}).
+\]
+Indeed, the first term bounds the determinants at the graph points.
+Returning to actual points changes each entry by
+\(O(H^{-B}+H^{-R-1})\), using bounded first derivatives in the
+original coordinates \(u,x\) and \eqref{eq:shell}. There is no
+loss \(1/r\) in this step. Each actual row in either determinant
+becomes integral on multiplication by \(m^{4e}\).
+Hence both determinants vanish. This supplies simultaneous
+relations \eqref{eq:polys} of degree at most \(2e\) on the group,
+also by dimension if there are fewer than \(k_1\) points.
+The interval condition on \(x\) holds from the first square.
+
+There are at most two curves for each of \(O(H^{2\delta})\)
+squares. Proposition~\ref{prop:cluster} therefore bounds the number
+of represented rows by \(O_{K,\delta}(H^{3\delta}\log H)\).
+Restoring the other ties per row and summing over both parities
+and dyadic shells bounds the total through \(X\) by
+\(O_{K,\delta}(X^{4\delta}\log X)=O_{K,\eps}(X^\eps)\),
+choosing \(\delta\) only in terms of \(\eps\). This proves
+Theorem~\ref{thm:main}, subject to Proposition~\ref{prop:cluster}.
+\section{A formal identity forced by a cluster}\label{sec:cluster}
+
+Assume Proposition~\ref{prop:cluster} fails. For fixed \(K,\delta,D_0\)
+choose groups of unbounded sizes tending to infinity. Their shell
+parameters \(H\) tend to infinity, and after passing to a subsequence
+the parity is fixed. Normalize the coefficients of each of \(P,Q\)
+in \eqref{eq:polys} to have maximum absolute value 1.
+
+\subsection{Passing to a complete valued field}
+Our construction is related to the valuation on a Robinson field
+\cite[Definitions~1.6--1.7]{rob}. Only countably many sequences
+are needed, so a diagonal subsequence suffices.
+Order the triples in the chosen group of each shell arbitrarily.
+For every fixed index \(i\) take the three real sequences of coordinates
+\(x_i,t_i,w_i\), assigning bounded dummy values for the finitely many
+shells on which the index is unavailable. Include also the bounded
+sequences of coefficients in \eqref{eq:polys} and the sequences
+\(\rho=H^{-1},\ \sigma=H^{-\delta}\).
+For each rational polynomial in finitely many of these countably
+many sequences, pass by diagonal selection to a single subsequence
+on which
+\begin{equation}\label{eq:valuation}
+                      v(A)=\lim \frac{-\log|A|}{\log H}
+                                 \in[0,\infty]
+\end{equation}
+exists, with \(-\log0=+\infty\). All sequences used here are bounded.
+The ideal \(v(A)=+\infty\) is prime by the product identity.
+The quotient carries a valuation by the triangle inequality and
+the same identity. Pass to its fraction field and completion \(L\).
+The valuation has rank one, \(v(\rho)=1,\ v(\sigma)=\delta\),
+and the residue field has characteristic zero since nonzero
+rational constants have valuation zero.
+We write the associated norm as \(|A|=\exp(-v(A))\).
+
+Use the same letters for the images of the sequences in \(L\).
+Each polynomial in \eqref{eq:polys} gives a nonzero polynomial over
+\(L\), by the maximum normalization and the finite number of
+coefficients. Denote them by \(P,Q\). We have in \(L\)
+\[
+ v(t_i)=1,\qquad |x_i-x_1|\le|\sigma|,\qquad
+ P(x_i,t_i)=Q(t_i,w_i)=0,\qquad w_i=y(x_i,t_i).
+\]
+Indeed \(F(x_i)\) is a unit by positivity and boundedness on
+\([0,1]\), and \eqref{eq:tie} gives an error of valuation at
+least \(R+1\) for each \(R\). This identifies the convergent series
+in the complete field. The \(t_i\) remain distinct since different
+\(1/m\) in the shell are separated by at least \(1/(4H^2)\) in
+the original real absolute value.
+
+Choose an irreducible factor of \(P\) over \(L\) vanishing at
+infinitely many of these points, rename it \(P\), and scale it so
+that its coefficients have norm at most 1. Since the \(t_i\)
+are distinct, \(P\) depends on \(X\) in variables \(X,t\).
+All but finitely many of the retained points have \(P_X\ne0\) by
+separability and B\'ezout, or the resultant over \(L(t)\).
+Fix one nonzero coefficient \(Q_j(t)\) of \(Q(t,W)\) in \(W\),
+and discard the finitely many zeros of \(Q_j(t_i)\).
+
+\subsection{An identity of all tangential derivatives}
+Set
+\[
+             G(X,t)=Q(t,y(X,t)),\qquad
+             D=P_X\partial_t-P_t\partial_X .
+\]
+We claim that at one retained point \((x_*,t_*)\),
+\begin{equation}\label{eq:tangent}
+    P=0,\qquad D^\ell G=0\ \ (\ell\ge0),\qquad
+                   t_*P_X(x_*,t_*)Q_j(t_*)\ne0 .
+\end{equation}
+We give the analytic justification, including why one point works
+simultaneously for all \(\ell\).
+
+On \(X=x_1+\sigma U,\ t=\rho V\) both \(P,G\) are restricted
+power series on the closed unit bidisc over \(L\). Such series have
+coefficients tending to zero with total degree and form the Tate
+algebra \(L\langle U,V\rangle\), complete for the Gauss norm,
+the maximum absolute value of its coefficients. In fact \(1/F(X)\) has a convergent
+geometric expansion there since \(F(x_1)\) is a unit and
+\(|\sigma|<1\). The norm of \(y_j(X)\) is at most 1 since its
+coefficients in \(\Q[X,1/F]\) are constant rationals. Thus
+\(y(X,\rho V)\) converges in the algebra.
+
+For this analytic step only, put
+\(\widehat P=\lambda P(x_1+\sigma U,\rho V)\), with
+\(\lambda\in L^\times\) chosen to give Gauss norm one.
+We retain the original bounded coefficients of \(P\) in
+\eqref{eq:tangent} and in the subsequent specialization.
+The reduction of \(\widehat P\) is nonconstant since it has a zero
+in the bidisc. If \(H_a\) is its highest homogeneous part, choose
+an integral \(c\in L\) such that \(H_a(1,\bar c)\ne0\).
+This is possible because the residue field is infinite.
+The shear \(V\mapsto V+cU\) and its inverse preserve the bidisc.
+In these coordinates the reduction has degree \(a\ge1\) in \(U\)
+with leading coefficient a nonzero residue constant.
+By Weierstrass preparation and division for Tate algebras
+\cite[Theorem~4.3(a,b)]{kedlaya}, the transformed \(\widehat P\)
+is a unit times a monic polynomial of degree \(a\) in \(U\)
+over \(L\langle V\rangle\), and the transformed \(G\) has a
+polynomial remainder of degree less than \(a\) in \(U\).
+The one-variable case gives finitely many zeros on the closed
+unit disc for any nonzero element of \(L\langle V\rangle\).
+
+For clarity, this works without a discrete valuation.
+For a series \(f\) as above, take a polynomial in \(U\)
+over \(L\langle V\rangle\) of norm 1 and degree \(a\) with the
+same reduction and a scalar leading coefficient of norm 1.
+One may truncate at \(a\) and keep just the constant part of its
+leading coefficient. The error has norm strictly less than 1.
+Ordinary division by the polynomial does not increase norms,
+so extends by density from polynomials in \(U\) to the Tate algebra.
+Replacing the divisor by \(f\) at each step gives a new residual
+error smaller by a fixed factor less than 1. Summing the quotients
+and remainders gives division by \(f\). For dividend \(U^a\)
+the quotient reduces to the inverse leading scalar, so is a unit
+by the geometric series. This gives preparation as asserted.
+With \(V\) absent the same argument applies using the degree of
+the nonzero reduction after scaling.
+
+Work over \(\Frac(L\langle V\rangle)\) and factor the monic
+polynomial in \(U\). Away from finitely many \(V\) values, its common
+zeros with the remainder lie on factors dividing the remainder.
+Indeed, clear denominators in a B\'ezout identity for each factor
+coprime to the remainder, and exclude zeros of all denominators
+in the factorizations. The case of zero remainder is included.
+Each removed fiber contains at most \(a\) points, so there is a retained
+point at which some common factor \(g\) vanishes.
+All denominators in the factorizations, quotients by common factors
+and B\'ezout identities are nonzero there. Translate to this point
+and work in its formal power series ring. Translation on the closed
+unit bidisc is continuous in the Gauss norm, as is differentiation
+of each fixed order, by the bounds on binomial coefficients and
+integers. These assertions hold also on the boundary.
+The denominators become units in the formal local ring.
+Returning to \(X,t\) by the invertible affine change, we have
+\(P=gP_1,\ G=gG_1\) there. The multiplier \(P_1\) is a unit by
+\(P_X\ne0\). Now \(DP=0\) implies
+\(Dg=-g\,DP_1/P_1\) locally. Hence \(D\) preserves the ideal
+generated by \(g\), proving \eqref{eq:tangent}.
+
+\subsection{Specialization to one formal parameter}
+Here is an elementary form of the formal curve selection we need.
+
+\begin{lemma}\label{lem:arc}
+Let \(k_0\) be a characteristic-zero field, \(A=k_0[[z_1,\ldots,z_N]]\),
+\(\mathfrak p\) a prime ideal of \(A\) and \(g\notin\mathfrak p\).
+There is a local homomorphism \(A/\mathfrak p\longrightarrow k[[h]]\)
+for a finite extension \(k/k_0\), preserving constants and with
+nonzero image of \(g\).
+\end{lemma}
+\begin{proof}
+Induct on \(N\), with the case of no variables immediate.
+For \(\mathfrak p=0\), use a line \(z_i=c_i h\) on which the
+initial homogeneous term of \(g\) is nonzero. Otherwise choose a nonzero
+element of \(\mathfrak p\) and make it regular in \(z_N\) by a
+linear change, possible over the infinite field \(k_0\).
+Formal Weierstrass preparation and division
+\cite[Lemma A.10 and Theorem A.11]{sambale} make \(B=A/\mathfrak p\)
+finite integral over \(B'\), the image of the power series ring
+in the first \(N-1\) variables. There exists a nonzero element of
+\(gB\cap B'\), by clearing denominators in a minimal equation for
+\(g\) over \(\Frac B'\), whose constant term is nonzero.
+Apply induction to this element in \(B'\). By lying over, the resulting
+map extends from \(B'\) to \(B\) with values in a finite field extension
+of the Laurent series field of the target. More explicitly, choose
+a prime of \(B\) above the kernel in \(B'\), and embed its quotient
+field over \(\Frac(B'/\ker)\) into an algebraic closure of the
+target Laurent series field.
+By Newton--Puiseux, after a common finite ramification the images
+of finitely many module generators are Laurent series.
+Their coefficients lie in a finite extension of the constants.
+Indeed, the initial coefficients are algebraic and the separable
+derivative recursion \eqref{eq:recursion} applies to each equation
+after ramification.
+Integrality implies nonnegative orders. Reduction modulo the
+uniformizer kills the maximal ideal of \(B\), since it kills that
+of \(B'\) and the special fiber of the finite local algebra is
+Artinian local. Renaming the uniformizer \(h\) proves the lemma.
+\end{proof}
+
+Apply this lemma to the finite tuple consisting of \(x_*,t_*\)
+and the coefficients of \(P,Q\). All are bounded in \(L\).
+The subfield of the residue field generated over \(\Q\) by their
+residues is finitely generated and lifts to a coefficient field
+\(k_0\subset L\). Indeed lift a transcendence basis to elements of
+norm at most 1, and lift a primitive element of the remaining finite
+separable extension by Hensel's lemma at the simple residue root.
+For the latter step the derivative is a unit and Newton iteration
+squares the bound on the error, so completeness suffices.
+Every nonzero element of this field has norm 1. Subtract the
+corresponding lifted residues from the tuple and map the variables
+of \(A\) to these differences. The map converges since every
+difference has positive valuation, and its kernel is prime.
+
+Each equality in \eqref{eq:tangent} belongs to this kernel when
+written in the tuple. The expression for \(G\) is well defined
+formally because \(t_*\) has zero residue and \(F(x_*)\) has nonzero
+residue. Any fixed number of derivatives has the same property.
+Use the nonvanishing product in \eqref{eq:tangent} for \(g\) in
+Lemma~\ref{lem:arc}. We obtain \(P,Q\) with coefficients in \(k[[h]]\)
+and a point \((X_0(h),t_0(h))\) over that ring satisfying all of
+\eqref{eq:tangent}. Here \(k\) is finitely generated over \(\Q\),
+\(X_0(0)=\alpha\) with \(F(\alpha)\ne0\) and
+\(0\ne t_0\in h k[[h]]\).
+The map is local, so a term in the \(n\)-th power of the maximal
+ideal maps into \((h^n)\). Thus all formal substitutions,
+including those for each fixed order of differentiation, commute
+with this map. We keep the same polynomial notation after
+specialization.
+\section{The two possible special fibers}\label{sec:fibers}
+
+Put \(X=\alpha+\xi\) and work in the ring \(\mathcal A=k[[h,\xi,t]]\).
+Let \(I=(X-X_0,t-t_0)\), the kernel of evaluation at the
+specialized point, with quotient \(k[[h]]\). We have \(P,G\in I\) and \(P_X\notin I\).
+In the factorial ring \(\mathcal A\) \cite[Theorem A.14]{sambale}
+exactly one irreducible factor \(A\) of \(P\) belongs to the prime
+ideal \(I\), and it occurs once by the derivative condition.
+Neither \(h\) nor \(t\) is in \(I\), so \(A\) is associated to
+neither.
+
+We claim that \(A\) divides \(G\) in \(\mathcal A\). To see this,
+complete the local ring \(\mathcal A_I\) at its maximal ideal.
+By translation in the two variables and reduction modulo powers of
+\(I\), this completion is
+\[
+                         k((h))[[X-X_0,t-t_0]].
+\]
+Indeed the translated coordinates still have zero constant term.
+Modulo \(I^n\) the translated algebra is a truncated polynomial
+ring over \(k[[h]]\), and localization at \(I\) replaces the
+coefficient ring by \(k((h))\).
+Since \(P_X\) is a unit there, \(P=0\) gives a formal graph of
+\(X\) in \(t-t_0\). On it the operator \(D\) acts as \(P_X\)
+times ordinary differentiation in \(t\). The vanishing of all
+\(D^\ell G\) at the point therefore makes every Taylor coefficient
+on the graph zero. At derivative order \(\ell\), the multiplier
+of the ordinary \(\ell\)-th derivative is \(P_X^\ell\), a unit,
+and all lower derivatives vanish by induction.
+We are in characteristic zero. Hence \(G\)
+belongs to the ideal generated by \(P\) in the completion.
+Contracting gives \(G\in(P)\mathcal A_I\), and thus \(A\mid G\)
+in \(\mathcal A\) as claimed. For the contraction, the image of \(G\)
+in the Noetherian local ring \(B=\mathcal A_I/(P)\) belongs to all
+powers of its maximal ideal \(\mi\). To see that their intersection
+\(J\) is zero, observe that the graded ideal \(\bigoplus_{i\ge0}(J\cap\mi^i)z^i\) of the
+Noetherian Rees ring \(\bigoplus_{i\ge0}\mi^i z^i\) is finitely
+generated. The homogeneous components in sufficiently large degrees
+then give \(J=\mi J\), so Nakayama's lemma applies.
+
+We may make \(Q(t,W)\) primitive in \(W\) over \(k((h))[t]\).
+Let \(C(t)\) be its content and choose \(c,d\ge0\) so that
+\(C_1=h^c C\) and \(Q_1=h^d Q/C\) have coefficients in \(k[[h]]\).
+Then \(C_1Q_1=h^{c+d}Q\) and \(C_1(t_0)\ne0\) by \(Q_j(t_0)\ne0\).
+In particular \(A\nmid C_1\), so \(A\mid Q_1(t,y(X,t))\).
+The coefficients of \(Q_1\) in \(W\) generate the unit ideal
+of \(k((h))[t]\). We again denote this polynomial by \(Q\).
+
+\sm\emph{Case 1. The series \(A(0,\xi,0)\) is nonzero.}
+Formal preparation in \(\xi\) writes \(A\) as a unit times
+a monic polynomial \(M\) in \(\xi\) over \(k[[h,t]]\),
+reducing modulo \((h,t)\) to \(\xi^r\) for some \(r\ge1\).
+Choose a root \(\zeta\) in Puiseux series in \(t\) over
+\(k_1=\overline{k((h))}\) and write \(t=u^e\).
+The order of \(\zeta\) is nonnegative by monicity.
+It need not be positive. Use the ring homomorphisms
+\[
+ \mathcal A/(A)
+  \ \simeq\ k[[h,t]][\xi]/(M)
+  \ \longrightarrow\ k_1[[u]],\qquad
+          \xi\longmapsto\zeta,\quad t\longmapsto u^e .
+\]
+The first isomorphism follows from division and the finite free
+basis. The second map evaluates a polynomial in \(\xi\), so is
+valid even when \(\zeta(0)\ne0\). It sends errors in \(t^j\)
+into \((u^{ej})\). For \(X(u)=\alpha+\zeta\), we have
+\(F(X(0))\ne0\), since \(F(X)\) was a unit in \(\mathcal A\).
+Consequently the image of \(y\) is \(y(X(u),u^e)\).
+Both \(P(X(u),u^e)=0\) and \(Q(u^e,y(X(u),u^e))=0\).
+These are nonzero equations in the respective unknowns over
+\(k_1(u)\), contradicting Theorem~\ref{thm:puiseux}.
+
+\sm\emph{Case 2. The series \(A(0,\xi,0)\) vanishes identically.}
+Embed \(\mathcal A\) into \(k((\xi))[[h,t]]\).
+Since \(h\nmid A\), \(A(0,\xi,t)\) is nonzero of positive order
+in \(t\) over \(k((\xi))\). Prepare in \(t\) and choose a
+Puiseux root \(t=T(h)\) over \(\overline{k((\xi))}\). Its order
+in \(h\) is positive since the prepared polynomial reduces to a
+power of \(t\). It is nonzero since \(t\nmid A\).
+Write \(h=z^e\) and \(\Omega=\overline{k((\xi))}\).
+Then \(0\ne T\in z\Omega[[z]]\).
+The element \(X=\alpha+\xi\) stays transcendental over \(k((z))\),
+as seen by taking the lowest \(z\)-coefficient in any proposed
+polynomial relation. Consequently \(P(X,T)=0\) makes \(T\)
+algebraic over \(k((z))(X)\). Substitution converges in the
+\(z\)-adic topology by positivity of both orders.
+Primitivity ensures \(Q(T,W)\ne0\) in \(k((z))(X,T)[W]\).
+Since \(Q(T,y(X,T))=0\), transitivity of algebraicity makes
+\(y(X,T)\) algebraic over \(k((z))(X)\), contrary to
+Theorem~\ref{thm:variable} with uniformizer \(z\).
+
+This exhausts the possibilities for \(A\) and proves
+Proposition~\ref{prop:cluster}, completing the proof of
+Theorem~\ref{thm:main}. \hfill\(\square\)
+\appendix
+\section{The expansion in the full window}\label{app:fourier}
+
+We give the details of Lemma~\ref{lem:exp} following
+\cite[\S\S2--3]{ties}. In this appendix \(z\) is the numerical
+Fourier parameter. The expansion of the formal root will be compared
+with \(z^2\) only after we have bounded this parameter at a tie.
+
+\subsection{Fourier inversion and the outer arc}
+Cancelling factors as in Qin \cite[\S2, p.~4]{qin} and
+\cite[\S3.1]{width}, we obtain
+\begin{equation}\label{eq:cancel}
+ T(q)=\frac{\prod_{u\in U}(1-q^u)}{\prod_{v\in V}(1-q^v)},\qquad
+ \begin{aligned}
+ U&=(m+s,2m]\cup(m,2s],\\
+ V&=(0,s]\cup(2s,m].
+ \end{aligned}
+\end{equation}
+The intervals contain integers, with reversed intervals empty.
+Both sets have size \(\max(s,m-s)\). We have \(1\in V\)
+and \(v\le m<u\) for every \(v\in V,\ u\in U\).
+For \(k\ge1\), if \(a,b'\) are the fractional parts of \(m/k,s/k\),
+the multiplicity at a primitive \(k\)-th root is
+\(\lfloor2a\rfloor+\lfloor2b'\rfloor-\lfloor a+b'\rfloor\in\{0,1\}\).
+Thus \(T\) is a polynomial with roots on the unit circle. The factorial
+formula gives reciprocity of degree \(D\), so
+\[
+ \phi(\theta)=\ee^{-\ii D\theta/2}T(\ee^{\ii\theta})/T(1)
+\]
+is real and even. Define
+\[
+ C_{2r}=B_{2r}+b^{2r},\quad
+ M=\sqrt{C_2/12},\quad z=d/(2M),\quad u_*=z^2=3d^2/C_2,
+ \quad I=\sqrt{\pi/2}.
+\]
+Use this scale including the parity correction and put
+\[
+ H(\omega)=\sinc(\omega/(2M))\sinc(b\omega/(2M))\phi(\omega/M).
+\]
+Fourier inversion gives
+\begin{equation}\label{eq:int}
+ c_d=\frac{bT(1)}{\pi M^3}\int_0^{\pi M} \omega^2\cos(z\omega)H(\omega)\dd \omega .
+\end{equation}
+Indeed, centering the shift factor gives \(2\cos(d\theta/2)\).
+The two indices have distances \((b-1)/2\) and \((b+1)/2\) from
+the center. Subtracting the corresponding cosines gives
+\(2\sin(b\theta/2)\sin(\theta/2)\), and we put \(\omega=M\theta\).
+
+\begin{lemma}\label{lem:far}
+For some \(c>0\), uniformly in \(0\le s\le m\) and all large \(m\),
+\[
+ |\phi(\theta)|\le\ee^{-cm}\qquad(\pi/m\le\theta\le\pi).
+\]
+\end{lemma}
+\begin{proof}
+We give an asymptotic version of the radial argument of
+\cite[Appendix~A]{width}. For \(\sigma>0\) write
+\(q=\ee^{-\sigma+\ii\theta}\). For each root \(\ee^{\ii\alpha}\),
+\[
+ \ee^\sigma|q-\ee^{\ii\alpha}|^2
+ =2(\cosh\sigma-\cos(\theta-\alpha))
+ \ge |\ee^{\ii\theta}-\ee^{\ii\alpha}|^2 .
+\]
+Multiplying over the roots and using \eqref{eq:cancel} gives
+\begin{equation}\label{eq:radial}
+ |\phi(\theta)|\le
+ \frac{\ee^{D\sigma/2}|T(q)|}{T(1)}
+ =\frac1{T(1)}
+ \frac{\prod_U|\sinh(u(\sigma-\ii\theta)/2)|}
+      {\prod_V|\sinh(v(\sigma-\ii\theta)/2)|}.
+\end{equation}
+Also
+\[
+ T(1)=\binom{2m}{m}\binom{2s}{s}\bigg/\binom{m+s}{s}
+ \ge\frac{3^m}{(2m+1)(2s+1)}
+\]
+by the central binomial bound \(4^n/(2n+1)\) and
+\(\binom{m+s}{s}(1/4)^s(3/4)^m\le1\).
+
+Consider any sequence with \(m\to\infty\) and
+\(\pi/m\le\theta\le\pi\). It suffices to find a subsequence with
+\(\limsup m^{-1}\log|\phi(\theta)|\le1-\log3\). Indeed, fix any \(0<c<\log3-1\).
+If the bound failed for arbitrarily large \(m\), a sequence of
+violations would preclude such a subsequence. Pass to a subsequence on which
+\(m\theta\) has a limit in \([\pi,\infty]\) and \(\theta\) has
+a limit \(\theta_0\).
+
+\sm\emph{Bounded \(m\theta\).}
+Suppose \(m\theta\to a<\infty\) and take \(\sigma=1/(2m)\).
+By \(|\sinh(z+\ii y)|^2=\sinh^2 z+\sin^2 y\) for real \(z,y\),
+the log of the numerator product in \eqref{eq:radial} is at most
+\(m\log\cosh(1/2)\le m/8\). The negative log of the denominator
+divided by \(m\) is at most the Riemann sum over \(x=v/m\),
+\(1\le v\le m\), of
+\[
+ \max\{0,-\log|\sinh(x/4-\ii m\theta x/2)|\}.
+\]
+The summands converge uniformly away from zero. Near zero,
+\(\log(4/x)\) bounds them and its integral bounds its right-endpoint
+sums. The limiting integral is at most
+\[
+ \frac1A\int_0^A-\log|\sin\pi y|\dd y,\qquad A=a/(2\pi)\ge1/2 .
+\]
+To bound this average, put \(P(A)=\int_0^A-\log|2\sin\pi y|\dd y\).
+Symmetry and the double-angle formula give \(P(1/2)=P(1)=0\).
+Thus \(P\) has period one, and the sign of the integrand gives
+\(P(A)\le0\) for \(1/2\le A\le1\). For \(A\ge1\),
+\[
+ P(A)/A\le P(1/6)\le\int_0^{1/6}-\log(6y)\dd y=1/6,
+\]
+using concavity of the sine on the last interval.
+Hence the total bound before subtracting \(m^{-1}\log T(1)\)
+is at most \(1/8+\log2+1/6<1\) in the limit.
+
+\sm\emph{Unbounded \(m\theta\).}
+Now suppose \(m\theta\to\infty\). Take \(\sigma=1/m\).
+For the analytic logarithm in the open unit disk that vanishes at
+zero, expansion of the factorials and geometric summation give
+\begin{equation}\label{eq:Lambert}
+ \log T(q)=\sum_{\ell\ge1}
+ \frac{1-q^{s\ell}-q^{m\ell}-q^{(m+s)\ell}+q^{2s\ell}+q^{2m\ell}}
+      {\ell(q^{-\ell}-1)}.
+\end{equation}
+After division by \(m\), the absolute value of each term is at
+most \(6/\ell^2\), since \(|q^{-\ell}-1|\ge\ee^{\ell/m}-1\ge\ell/m\).
+For fixed \(\ell\) the normalized term tends to zero if
+\(\ee^{\ii\ell\theta_0}\ne1\). This also holds when \(\theta_0=0\),
+since then \(m|q^{-\ell}-1|\ge2m|\sin(\ell\theta/2)|\to\infty\).
+If \(\theta_0/(2\pi)\) is zero or irrational, dominated convergence
+therefore gives \(m^{-1}\log T(q)=o(1)\).
+
+It remains to treat nonzero rational \(\theta_0/(2\pi)\).
+Let \(k\ge2\) be its reduced denominator. The terms
+with \(k\nmid\ell\) still contribute \(o(1)\), and the others sum
+before normalization to \(k^{-1}\log T(q^k)\). From \eqref{eq:cancel},
+\[
+ \log |T(q^k)|\le
+ m\log(1+\ee^{-k})+\sum_{v\ge1}-\log(1-\ee^{-kv/m})
+ \le m\log(1+\ee^{-k})+\frac{\pi^2m}{6k}.
+\]
+The last estimate integrates the decreasing summand from zero.
+Since \(D\le m^2\), the limsup of \(m^{-1}\log(\ee^{D\sigma/2}|T(q)|)\)
+is at most \(1/2\) in the first case and at most
+\[
+ \frac12+\frac{\log(1+\ee^{-k})}{k}+\frac{\pi^2}{6k^2}
+ \le\frac12+\frac{\ee^{-2}}2+\frac{\pi^2}{24}<1
+\]
+in the rational case. This completes the subsequence argument.
+\end{proof}
+
+\subsection{The inner arc and the remainder}
+
+\begin{proof}[Proof of Lemma~\ref{lem:exp}]
+In the sinc product for \(\phi(\omega/M)\) obtained from
+\eqref{eq:cancel}, replace \(1\in V\) by zero, pair the original
+numerator indices with the modified denominator indices in any
+order, and append the pair \((b,0)\). On \(0\le \omega<\pi M/m\),
+the product of \(\sinc(u\omega/(2M))/\sinc(v\omega/(2M))\) over these
+pairs is \(H(\omega)\). Each \(u>v\), and the sum of \(u^{2r}-v^{2r}\)
+is \(C_{2r}\). For the power sums in the cumulants of the original
+product see Hwang and Zacharovas \cite[\S4.1]{hz} and
+Billey and Swanson \cite[Theorem~9]{bs}.
+By \eqref{eq:faulhaber} and \eqref{eq:lambda_def}, we obtain
+\begin{equation}\label{eq:log}
+ -\log H(\omega)=\frac{\omega^2}2+\sum_{r\ge2}
+ t^{r-1}\lambda_r\,\frac{A_r(x,t)}{A_1(x,t)^r}\omega^{2r}.
+\end{equation}
+All summands in \eqref{eq:log} are nonnegative. Thus
+\(0\le H(\omega)\le\ee^{-\omega^2/2}\), including the endpoint by continuity.
+
+Write \(P_j(S)=[t^j]E\) with \(X=x\) in \eqref{eq:E}.
+In the integral \(S=\omega^2\). Differentiating the identity
+\(\int_0^\infty\cos(z\omega)\ee^{-\omega^2/2}\dd \omega=I\ee^{-z^2/2}\)
+a total of \(2k+2\) times gives
+\[
+ \frac1I\int_0^\infty \omega^{2k+2}\cos(z\omega)\ee^{-\omega^2/2}\dd \omega
+ = -\ee^{-z^2/2}(-1)^k\He_{2k+2}(z).
+\]
+Thus, with \(\Mm_2\) evaluated at the numerical \(z\),
+\begin{equation}\label{eq:integralexpansion}
+ \frac1I\int_0^{\pi M}\omega^2\cos(z\omega)H(\omega)\dd \omega
+ =-\ee^{-u_*/2}\sum_{j=0}^R\Mm_2(P_j)t^j+O_R(t^{R+1})
+\end{equation}
+with absolute error uniform in real \(z\).
+
+We justify the truncation in \eqref{eq:integralexpansion}.
+Beyond \(\pi M/m\), Lemma~\ref{lem:far} gives \(O(M^3\ee^{-cm})\).
+Between \(m^{1/10}\) and \(\pi M/m\) the Gaussian tail gives
+\(O_R(t^{R+1})\). On the inner interval the \(r\)-th summand in
+\eqref{eq:log} is at most \(C m(C\omega^2/m)^r\) for an absolute \(C\),
+since \(C_{2r}\le(m+1)(2m)^{2r}\) and \(M^2\gg m^3\).
+Here \(C\omega^2/m\le C m^{-4/5}\). Cutting after \(r=R+1\)
+therefore costs \(O_R(t^{R+1}\omega^{2R+4})\) in the exponent.
+The map \(a\mapsto\ee^{-a}\) is 1-Lipschitz for \(a\ge0\).
+The retained sum starting at \(r=2\) is \(O(t\omega^4)\), so expanding
+its negative exponential through degree \(R\) introduces another
+error \(O_R(t^{R+1}\omega^{4R+4})\). Expanding the finitely many
+rational coefficients to the required orders is uniform,
+since \(A_1\) stays away from zero for small \(|t|\) and
+\(x\in[0,1]\). The discarded integrand is bounded by
+\(t^{R+1}\ee^{-\omega^2/2}\) times a fixed polynomial in \(\omega\).
+Extending each retained moment to infinity proves
+\eqref{eq:integralexpansion}.
+
+The error in \eqref{eq:integralexpansion} is absolute. To divide
+by the Gaussian in the full window, first use \(A_1(x,t)\ge7/8\) to get
+\(u_*\le(24K^2/7)\log m\). Take \(R=R_0\) with \(R_0+1>12K^2/7\).
+Then \(t^{R_0+1}\ee^{u_*/2}=o(1)\). Each term of positive order
+in the finite sum is bounded by \(m^{-1}\) times a fixed polynomial
+in \(\log m\). Thus at equality \eqref{eq:int} gives \(u_*=1+o(1)\)
+uniformly. We may now use any fixed \(R\ge0\) in
+\eqref{eq:integralexpansion}, since \(\ee^{u_*/2}=O(1)\).
+
+The polynomial \(\sum_{j=0}^R\Mm_2(P_j)t^j\) in \(u=z^2\)
+has leading term \(u-1\). Its derivative in \(u\) is
+\(1+O_R(t)\) near \(1\). At a tie the polynomial is
+\(O_{K,R}(t^{R+1})\) at \(u=u_*\), and by construction also at
+the truncation through
+order \(R\) of the formal \(z^2\) in \eqref{eq:y}. Both arguments
+approach 1 uniformly. The mean value theorem bounds their difference
+by \(O_{K,R}(t^{R+1})\). Multiplying by \(A_1(x,t)/3\) gives
+\eqref{eq:tie}, since \(A_1u_*/3=d^2/m^3\).
+\end{proof}
+\section{A fourth-order calculation in rational directions}\label{app:rays}
+
+This appendix proves Theorem~\ref{thm:rays} directly from
+Lemma~\ref{lem:exp}. It does not use either transcendence theorem.
+The finite polynomial calculations below are reproduced in
+\texttt{check.py} using rational arithmetic.
+
+\subsection{The four coefficients}
+
+Put \(L=1+X,\ C=2-3X+2X^2,\ F=LC\) and
+\((D_1,D_2,D_3,D_4)=(15,105,2625,144375)\). Then
+\begin{equation}\label{eq:four}
+        y_j=\frac{P_j}{D_j L^{j-1}C^{2j-1}}\qquad (1\le j\le4)
+\end{equation}
+where \(P_j\in\Z[X]\) is reciprocal of degree \(4j\).
+The lists below give the coefficients from degree zero through
+degree \(2j\), including the middle coefficient.
+\begingroup
+\small
+\begin{center}
+\begin{tabular}{@{}ccl@{}}
+\toprule
+\(j\)&\(b\)&Coefficients of \(P_j\) in ascending order, first half\\
+\midrule
+1&1, 2&\(34,-53,55\)\\
+2&1, 2&\(1024,-3040,3680,-536,-2000\)\\
+3&1&\(121088,-658048,1550976,-1564992,\)\\
+&&\(-701424,4549592,-6579248\)\\
+3&2&\(205088,-1120048,2684976,-2929992,\)\\
+&&\(-465174,6379217,-9482498\)\\
+4&1&\(-19856384,96602112,-218221056,289797120,\)\\
+&&\(-287448512,273027200,-111202304,-204457472,362277568\)\\
+4&2&\(-42032384,244442112,-678373056,1126941120,\)\\
+&&\(-1184190512,634311200,447009196,-1551071972,2003301568\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+Here are calculation details for \eqref{eq:four}. Set \(t=\tau F^2\)
+and work modulo \(\tau^5\). Put \(U=z^2\) and
+\(W=A_1/F=1+\tau F(1-X+X^2)+(1+b^2)\tau^3F^5\).
+For \(2\le a\le5\) use
+\[
+  t^{a-1}A_a/A_1^a
+   =\tau^{a-1}F^{a-2} A_a(X,\tau F^2)W^{-a}.
+\]
+Thus we need only polynomial arithmetic in \(X\) over \(\Q\).
+Write \(E=\sum E_{j,k}\tau^j S^k\) and
+\(\log E=\sum_{i\ge1} B_i(S)\tau^i\) from \eqref{eq:E}.
+The recursions, with \(E_0(S)=1,\ E_j(S)=[\tau^j]E\), are
+\begin{align*}
+ jE_j(S)&=\sum_{i=1}^j i B_i(S)E_{j-i}(S),\\
+ U&=1-\sum_{j=1}^4\sum_{k=0}^{2j}
+       (-1)^k E_{j,k}\tau^j\He_{2k+2}(\sqrt U).
+\end{align*}
+Here \(k\le2j\) since \(a\le2(a-1)\) for \(a\ge2\).
+Four iterations from \(U=1\) suffice because the right hand side
+gains a power of \(\tau\) on differences. Finally
+\[
+  [\tau^j]WU/3=F^{2j-1}y_j,\qquad
+  P_j=\frac{D_j}{L^j}[\tau^j]WU/3.
+\]
+The lists are obtained by this exact division. In both parities the
+homogenization \(\widetilde P_3(V,U)=U^{12}P_3(V/U)\) takes values
+\(3,1,4,4,3,3\) modulo 5 at
+\([0:1],[1:1],[2:1],[3:1],[4:1],[1:0]\).
+These are independent of the representatives since \(4\mid12\).
+
+On \(0\le X\le1\) we have
+\begin{equation}\label{eq:bounds}
+ \begin{gathered}
+ |y_1'''|\le28,\qquad y_1'''(1)=0,\qquad |y_1^{(4)}|\le178,\\
+ |y_2''|\le23,\qquad |y_3'|\le7,\qquad |y_4|\le9.
+ \end{gathered}
+\end{equation}
+For a finite sign test, write a derivative as \(P/(D_jL^aC^c)\).
+Further differentiation replaces \(P\) by
+\(P'LC-P(aC+cLC')\) and raises \(a,c\) by 1.
+The third derivative numerator for \(y_1\) vanishes at 1.
+For each of the five bounds \(B'\), form
+\(G=B'D_jL^aC^c\pm P\) for both signs.
+For \(B'=28,178,23,7,9\) take \(n=4,2,1,2,1\), respectively.
+With \(d_G=\deg G\), all coefficients of
+\[
+    \big(n(1+v)\big)^{d_G}
+     G\left(\frac{i+(i+1)v}{n(1+v)}\right),
+        \qquad 0\le i<n,
+\]
+are nonnegative by expansion. This tests the entire interval since
+\(v\ge0\) parametrizes the \(i\)-th part up to its right endpoint,
+which follows by continuity. All denominators are positive there.
+
+\subsection{Separation from an integer}
+
+Write \(\Delta=s-am/h,\ R=|\Delta|,\ S_0=a+h\) and put
+\[
+ H_k(U,V)=U^k y_{3-k}(V/U),\quad
+ P_*=\sum_{k=0}^3 [v^k] H_k(h+vm,a+vs).
+\]
+The identity \((a+vs)/(h+vm)=a/h+v\Delta/(h+vm)\) gives
+\[
+ [v^k]H_k(h+vm,a+vs)
+  =\sum_{i=0}^k m^{k-i}\frac{\Delta^i}{i!}\,
+      y_{3-k}^{(i)}(a/h).
+\]
+Thus we have the Taylor polynomial through order \(k\) of
+\(m^k y_{3-k}(s/m)\) about \(a/h\). For \(k=3\) this is exact.
+
+To see the denominators, set \(\widetilde P_j(V,U)=U^{4j}P_j(V/U)\).
+For \(k=3-j,\ 1\le j\le3\),
+\[
+ H_k(U,V)=\frac{\widetilde P_j(V,U)}
+      {D_j(U+V)^{j-1}(2U^2-3UV+2V^2)^{2j-1}} .
+\]
+In the order \(k=3,2,1,0\) the denominators of the extracted
+coefficients divide respectively
+\[
+             3,\quad 15 C_h^3,\quad
+             105 S_0^2 C_h^4,\quad B=2625 S_0^2 C_h^5 .
+\]
+Indeed in an inverse \(A(v)^{-l}\) for an integral polynomial with
+\(A(0)\ne0\), the coefficient at \(v^q\) has denominator dividing
+\(A(0)^{l+q}\) by binomial expansion for \(l>0\).
+Since \(2625/3,2625/15,2625/105\) are all multiples of 5,
+\(BP_*\) is an integer and
+\[
+            BP_*\equiv \widetilde P_3(a,h)\not\equiv0\pmod5
+\]
+by the table of projective values and \(\gcd(a,h)=1\).
+This uses no division modulo 5. Since \(5\mid B\), we obtain
+\(|d^2-P_*|\ge1/B\).
+
+By \eqref{eq:tie} through order four,
+\[
+ d^2=m^3 y_0(x)+m^2 y_1(x)+m y_2(x)+y_3(x)+m^{-1}y_4(x)
+         +O_K(m^{-2}).
+\]
+Take \(m\) large enough that the last error is at most \(1/m\),
+uniformly for both parities and all \(s\). By \eqref{eq:bounds},
+\[
+ |d^2-P_*|\le\frac1m
+ \left(\frac{28}6R^3+\frac{23}2R^2+7R+9+1\right).
+\]
+This proves \eqref{eq:ray} simultaneously for all \(a/h\).
+At \(a=h=1\), \(B=10500\) and \(y_1'''(1)=0\), so the cubic
+contribution \(28R^3/(6m)\) may be replaced by \(178R^4/(24m^2)\),
+giving \eqref{eq:diag}. Finally take \(a/h=s/m\) in reduced form.
+Then \(R=0,\ S_0\le2h,\ C_h\le2h^2\), so
+\(m\le10B\le3\,360\,000h^{12}\). This proves
+Theorem~\ref{thm:rays}. \hfill\(\square\)
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{allen}
+E.~Allen,
+\href{https://api.figshare.com/v2/file/download/12248243}{\emph{Combinatorial
+interpretations of generalizations of Catalan numbers and
+ballot numbers}}. Ph.D. thesis, Carnegie Mellon University (2014).
+\href{https://doi.org/10.1184/R1/6715193.v1}{doi:10.1184/R1/6715193.v1}.
+
+\bibitem{runge}
+F.~Beukers and Sz.~Tengely,
+\href{https://shrek.unideb.hu/~tengely/BTRunge.pdf}{\emph{An implementation of Runge's method for
+Diophantine equations}}. arXiv:math/0512418v1 (2005).
+
+\bibitem{bs}
+S.~C.~Billey and J.~P.~Swanson,
+\href{https://arxiv.org/pdf/2305.07620v3}{\emph{Cyclotomic
+generating functions}}. arXiv:2305.07620v3 (2024).
+
+\bibitem{bp}
+E.~Bombieri and J.~Pila,
+\href{https://people.maths.ox.ac.uk/pila/Ovals.pdf}{\emph{The number of
+integral points on arcs and ovals}}.
+\mbox{Duke Math. J. \textbf{59} (1989), 337--357.}
+
+\bibitem{gorinov}
+A.~Gorinov, R.~Howard, V.~Johnson and G.~F. McNulty,
+\href{https://armj.math.stonybrook.edu/pdf-Springer-final/020-0147.pdf}{\emph{Maps That Must Be Affine or Conjugate Affine:
+A Problem of Vladimir Arnold}}.
+Arnold Math. J. \textbf{6} (2020), 213--229.
+
+\bibitem{grosu}
+C.~Grosu and C.~Grosu,
+\href{https://arxiv.org/pdf/2007.00065v1}{\emph{The irreducibility of some Wronskian Hermite
+polynomials}}. arXiv:2007.00065v1 (2020). Theorem~31 quotes
+L.~Carlitz, \emph{Congruence properties of polynomials of Hermite,
+Laguerre and Legendre}, Math. Z. \textbf{59} (1954), 474--483.
+
+\bibitem{hab}
+P.~Habegger,
+\href{https://arxiv.org/pdf/1608.04547v1}{\emph{Diophantine
+approximations on definable sets}}. arXiv:1608.04547v1 (2016).
+
+\bibitem{hz}
+H.-K.~Hwang and V.~Zacharovas,
+\href{https://arxiv.org/pdf/1301.2021v1}{\emph{Limit laws of the
+coefficients of polynomials with only unit roots}}.
+arXiv:1301.2021v1 (2013).
+
+\bibitem{kedlaya}
+K.~S.~Kedlaya,
+\href{https://warwick.ac.uk/fac/sci/maths/people/staff/david_loeffler/research/rigidgeom/kedlaya.pdf}{\emph{18.727, Topics in Algebraic Geometry
+(rigid analytic geometry)}}. Fall 2004, Chapter~4, Theorem~4.3(a,b).
+
+\bibitem{rob}
+L.~Kramer, S.~Shelah, K.~Tent and S.~Thomas,
+\href{https://www.uni-muenster.de/AGKramer/linuspub/26.pdf}{\emph{Asymptotic cones of finitely presented groups}}.
+Adv. Math. \textbf{193} (2005), 142--173.
+
+\bibitem{pw}
+J.~Pila and A.~J.~Wilkie,
+\href{https://www.math.ens.psl.eu/~zchatzid/papiers/o-min-21/Pila-WIlkie.pdf}{\emph{The
+rational points of a definable set}}.
+\mbox{Duke Math. J. \textbf{133} (2006), 591--616.}
+
+\bibitem{qin}
+C.~Qin,
+\href{https://arxiv.org/pdf/2611.38062v1}{\emph{Unimodality of the
+\(q\)-super Catalan polynomials}}. arXiv:2611.38062v1 (2026).
+
+\bibitem{rond}
+G.~Rond,
+\href{https://www.journalofsing.org/volume17/rond.pdf}{\emph{Artin approximation}}.
+J. Singul. \textbf{17} (2018), 108--192. Theorem~2.22 is due to
+J.~Denef and L.~Lipshitz,
+\href{https://doi.org/10.1007/BF01457817}{\emph{Ultraproducts and approximation
+in local rings II}}, Math. Ann. \textbf{253} (1980), 1--28.
+
+\bibitem{sambale}
+B.~Sambale,
+\href{https://sambale.be/pdfs/fopose.pdf}{\emph{An invitation to formal
+power series}}, author's version dated September 27, 2026, Appendix.
+
+\bibitem{width}
+\href{https://github.com/zheng-2526/q-polynomial-coefficients/tree/5bb5bf46da6ed2ff7f55e2369e5aa3469d3e82ce/super-catalan-widths}{\emph{Exact multiplier widths for unimodality of
+\(q\)-super Catalan polynomials}}. Research note, revision \texttt{5bb5bf4}.
+
+\bibitem{ties}
+\href{https://github.com/zheng-2526/q-polynomial-coefficients/tree/5bb5bf46da6ed2ff7f55e2369e5aa3469d3e82ce/critical-ties}{\emph{Sparse critical ties for \(q\)-super Catalan
+polynomials}}. Research note, revision \texttt{5bb5bf4}.
+\end{thebibliography}
+\end{document}
