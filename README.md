@@ -74,3 +74,11 @@ Write the zeros as $X_i=q^{S_i}$. How far can $W=aq(1-bq)/(-\log q)$ shrink when
 [Paper](critical-sparsity/sparsity.pdf) · [TeX](critical-sparsity/sparsity.tex) · [Exact calculation](critical-sparsity/check.py)
 
 For every $\varepsilon>0$, the number of [critical ties](critical-ties/) among all pairs $31\le m\le X$, $0\le s\le m$ is $O_\varepsilon(X^\varepsilon)$. This improves the earlier cumulative bound $O_\varepsilon(X^{1/2+\varepsilon})$. Every fixed proper algebraic surface contains only finitely many corresponding triples $(m,s,N)$. For every fixed real algebraic $\alpha$ and $\eta>0$, only finitely many ties satisfy $\lvert s-\alpha m\rvert\le m^{1-\eta}$. Whether any critical tie occurs remains open.
+
+## An effective threshold for multiplier widths of multiset inversion rows
+
+[Paper](multiset-effective/effective.pdf) · [Source](multiset-effective/effective.tex) · [How to reproduce the bounds](multiset-effective/README.md)
+
+This companion to [Critical multiplier widths for multiset inversions](multiset-widths/rounding.tex) proves that 128 letters outside a largest class suffice for the integer width rules and both parity tests, with no restriction on the size of the largest class. Each real comparison has a unique zero on $[0,4\sigma]$ inside its stated window. The paper separates the lower bounds for the integer rules, the sign test at the candidate width and the real crossings. The sharp thresholds remain open.
+
+The [verifier](multiset-effective/verify.py) uses only the Python standard library and exact arithmetic. Its [reference output](multiset-effective/expected.txt) includes six examples at the sufficient bound and three witnesses for the lower bounds.

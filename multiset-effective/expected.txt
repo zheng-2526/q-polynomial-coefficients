@@ -1,0 +1,49 @@
+Elementary bounds on constants, Gaussian signs and derivatives verified.
+Regular tail difference / (r tau^3) < 0.00012895438962 < 129/1000000
+Large-class tail difference / (r tau^3) < 0.00004965126790 < 1/20000
+Discrete fifth tail < 0.00000100704120 < 11/10000000
+Spline fifth tail / tau^5 < 0.00000002176370 < 1/1000000
+Central difference and polynomial tail / (r tau^3) < 0.00085677256899 < 857/1000000
+Full difference / (r tau^3) < 0.00098572695861 < 493/500000
+Spline error 2 / tau^5 < 0.00009526654371 < 3/31250
+Spline error 3 / tau^5 < 0.00063860139549 < 639/1000000
+Absolute error 0 < 0.00000100704215 < 1019/1000000000
+Absolute error 1 < 0.00000100704734 < 1019/1000000000
+Absolute error 2 < 0.00000100708102 < 1019/1000000000
+Absolute error 3 < 0.00000100730454 < 1019/1000000000
+Absolute error 4 < 0.00000100879637 < 1019/1000000000
+Absolute error 5 < 0.00000101895143 < 1019/1000000000
+Gaussian comparison 0 < 0.00226371202689 < 3/1000
+Gaussian comparison 2 < 0.01151165959252 < 3/250
+Gaussian comparison 3 < 0.02976948507216 < 31/1000
+Hermite quotient derivative 0 < 0.01151045959252 < 3/250
+Hermite quotient derivative 1 < 0.02149532390840 < 11/500
+Hermite quotient derivative 2 < 0.02618027927498 < 27/1000
+Hermite quotient derivative 3 < 0.04103585501088 < 21/500
+Signed orders 3..5: 48 coefficient tests passed, margin >= 19/1000.
+Spline residual / tau^5 < 0.32777803903057 < 33/100
+b = 1, lower, orders 6..12 < 0.00778575232696 < 779/100000
+b = 1, lower, orders > 12 < 0.00000206827500 < 21/10000000
+b = 1, upper, orders 6..12 < 0.00778671548969 < 779/100000
+b = 1, upper, orders > 12 < 0.00000207111258 < 21/10000000
+b = 2, lower, orders 6..12 < 0.00790808601948 < 791/100000
+b = 2, lower, orders > 12 < 0.00000208651474 < 21/10000000
+b = 2, upper, orders 6..12 < 0.00790984741341 < 791/100000
+b = 2, upper, orders > 12 < 0.00000208935694 < 21/10000000
+|Z_b - 1| < 0.00610758813151 < 7/1000
+|s_b| / (r tau) < 0.87079659419643 < 1
+First derivative / (r tau) < 3.84941130341201 < 4
+Spline second derivative < 2.02590071581989 < 3
+Total loss / (r tau^3) < 0.01008634072114 < 11/1000
+All four endpoint margins exceed 0.008 r tau^3 after Gaussian rescaling.
+K = 128: (64, 60, 48, 20), d0 = 855, b = 2, below, sign = +1.
+K = 128: (64, 58, 51, 19), d0 = 855, b = 1, above, sign = -1.
+K = 128: (64, 48, 44, 36), d0 = 861, b = 2, above, sign = -1.
+K = 128: (68, 63, 62, 3), d0 = 871, b = 1, below, sign = +1.
+K = 128: (77, 71, 42, 15), d0 = 933, b = 1, inside, sign = +1.
+K = 128: (120, 56, 38, 34), d0 = 1221, b = 2, inside, sign = +1.
+K = 22: 122.0012 < Y < 122.0059, delta(122) = -6291.
+K = 55: b = 2, positive at 336 and negative at the lower endpoint.
+K = 20: 8207-digit n, odd d0, 0 < sigma(d0-Y) < 9/20.
+delta(d0) is negative, magnitude 408844 bits, residue 718645296 mod 1000000007.
+All finite certificates passed.
